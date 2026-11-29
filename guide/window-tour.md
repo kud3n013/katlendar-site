@@ -48,6 +48,16 @@ On the calendar you see three kinds of [block](blocks):
 
 Tasks that are due but not yet scheduled appear in the all-day row with a flag.
 
+## The tray icon
+
+While Katlendar runs, its icon sits in the system tray. Click it to show the window, or to hide it when it shows. Its menu has:
+
+- **Open Katlendar**
+- **New event** and **New task**, the same as {C} and {Ctrl+T}
+- **Quit**, which closes Katlendar for good
+
+Closing the window hides it to the tray; [Close to tray](settings-general#close-to-tray) turns that off. On GNOME the icon needs the *AppIndicator and KStatusNotifierItem Support* extension; without a tray, closing the window quits.
+
 ## Dark mode
 
 Press {\} to switch between light and dark, or choose under [Theme](appearance#theme).

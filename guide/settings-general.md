@@ -78,3 +78,9 @@ Keep tasks that already have a session in the task panel. Off, the panel lists o
 ### Due dates on the calendar
 
 Show a flag in the all-day row on the due day of each task with no session. See [Tasks](tasks#due-dates-and-the-calendar).
+
+## The window
+
+### Close to tray
+
+Closing the window keeps Katlendar running behind its [tray icon](window-tour#the-tray-icon). Quit from the icon's menu. **No** makes closing the window quit, as does a desktop with no tray.
