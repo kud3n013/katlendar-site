@@ -1,3 +1,6 @@
 node_modules/
 .wrangler/
 .dev.vars
+# built by scripts/build-guide.mjs; only the pictures are kept
+public/guide/*
+!public/guide/img/
