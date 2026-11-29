@@ -162,14 +162,16 @@
   <p><strong>Signing out.</strong> When you remove an account in Katlendar, its calendars and its secret are deleted from your computer. Katlendar also asks Google to revoke the sign-in, asks Nextcloud to revoke the app password, and ends the Proton session. For Microsoft, you can remove Katlendar's access at <a href="https://account.microsoft.com/privacy/app-access">account.microsoft.com</a>, or in your organisation's account settings. For Todoist, you can reset your API token in Todoist's settings.</p>
 
   <h2 id="google">4. Google user data</h2>
+  <p>Katlendar signs in to Google as its own OAuth client, registered in the Google Cloud project "katlendar". If your organisation allows no outside apps, you can instead enter the client ID of a Google Cloud project of your own; everything below applies the same way.</p>
+  <p>Sign-in happens on Google's page in your browser. Your calendar data then goes straight between your computer and Google. There is no Katlendar server in between.</p>
   <p>Katlendar asks Google for one permission, <code>https://www.googleapis.com/auth/calendar</code>, which lets it see and edit your Google calendars. Google's CalDAV address takes no narrower permission. Katlendar uses it only to show your Google events in the app and to save the changes you make.</p>
   <ul>
     <li><strong>Accessed:</strong> your calendars and their events, and the sign-in tokens Google issues.</li>
     <li><strong>Used:</strong> only to provide the calendar features you see in the app.</li>
     <li><strong>Stored:</strong> on your computer only: events in <code>data.json</code>, the sign-in token in your keyring. The developer never receives them.</li>
     <li><strong>Shared:</strong> with no one. Katlendar does not sell, transfer or disclose Google user data, does not use it for advertising, and does not use it to train AI or machine-learning models.</li>
-    <li><strong>Protected:</strong> sent only over encrypted connections (HTTPS); the token is kept in your desktop's keyring.</li>
-    <li><strong>Deleted:</strong> when you sign out in Katlendar, the events and the token are removed from your computer and Google is asked to revoke the sign-in. You can also revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+    <li><strong>Protected:</strong> sent only over encrypted connections (HTTPS); the token is kept in your desktop's keyring (or, on Linux with no keyring, in <code>secrets.json</code> if you chose that).</li>
+    <li><strong>Deleted:</strong> when you sign out in Katlendar, the events and the token are removed from your computer and Google is asked to revoke the sign-in. You can also remove Katlendar's access yourself at any time: open <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>, choose Katlendar, and remove its access.</li>
   </ul>
   <p>Katlendar's use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
