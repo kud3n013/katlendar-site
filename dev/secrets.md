@@ -21,7 +21,7 @@ Entries are kept under the service name `katlendar`. Entries left under the old 
 | `feed:<id>` | a subscribed calendar's private link |
 | `maps:google` | the person's Google Maps API key (see [Maps](maps#google)) |
 
-For Google, the entry is a small JSON value with the refresh token and the client secret. For Proton, it is the session and what opens its keys, never the password.
+For Google, the entry is a small JSON value with the refresh token and, for a client the person brought, its secret. The built-in client's secret is never stored. For Proton, it is the session and what opens its keys, never the password.
 
 ## Calls
 

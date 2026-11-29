@@ -85,7 +85,7 @@ Pages in `dev/` work like the guide's and are listed in `NAV` in `scripts/build-
 
 `public/privacy/index.html` and `public/terms/index.html` are written by hand, in HTML. They name the developer, say what the app and the site do with data, and say what the terms are.
 
-Microsoft's app registration links to both, and Google's consent screen will too. So they must stay at `/privacy/` and `/terms/`.
+Microsoft's app registration and Google's consent screen link to both. So they must stay at `/privacy/` and `/terms/`.
 
 **Update them whenever data handling changes**, before the change ships. For example:
 
