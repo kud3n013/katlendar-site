@@ -54,7 +54,7 @@
   nav a:hover { color: var(--text); }
 
   .hero { position: relative; isolation: isolate; text-align: center; padding: 48px 0 32px; }
-  /* Rows of "meow" drifting behind the hero; they light up near the pointer. */
+  /* Tilted rows of "meow" drifting behind the hero; they light up near the pointer. */
   #meow {
     position: absolute; top: -90px; height: calc(100% + 130px); z-index: -1; pointer-events: none;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 70%, transparent);
@@ -260,8 +260,8 @@
 })();
 </script>
 <script>
-// The meow field behind the hero: rows of words drift sideways, each row at
-// its own speed and direction, and the words near the pointer glow.
+// The meow field behind the hero: tilted rows of words drift slowly one way,
+// and the words near the pointer light up.
 (function () {
   var canvas = document.getElementById("meow");
   var hero = canvas && canvas.parentElement;
@@ -269,8 +269,10 @@
   var ctx = canvas.getContext("2d");
   var still = matchMedia("(prefers-reduced-motion: reduce)");
   var dark = matchMedia("(prefers-color-scheme: dark)");
-  var WORD = "meow", ROW = 24, GAP = 18, RADIUS = 170, FONT = '600 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
-  var rows = [], w = 0, h = 0, dpr = 1, wordW = 0, muted = "", accent = "";
+  var WORD = "meow", ROW = 24, GAP = 18, RADIUS = 150, SPEED = 9, TILT = -15 * Math.PI / 180;
+  var FONT = '600 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+  var cos = Math.cos(TILT), sin = Math.sin(TILT);
+  var rows = [], w = 0, h = 0, span = 0, dpr = 1, wordW = 0, shift = 0, muted = "", accent = "";
   var pointer = { x: -1e4, y: -1e4, on: false }, glow = 0, last = 0, visible = true, frame = 0;
 
   function colours() {
@@ -281,21 +283,21 @@
 
   function layout() {
     var page = document.documentElement.clientWidth;
-    var box = hero.getBoundingClientRect();
-    canvas.style.left = -box.left + "px";
+    canvas.style.left = -hero.getBoundingClientRect().left + "px";
     canvas.style.width = page + "px";
     w = page; h = canvas.offsetHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.font = FONT; ctx.textBaseline = "middle";
+    ctx.font = FONT;
     wordW = ctx.measureText(WORD).width + GAP;
-    var count = Math.ceil(h / ROW) + 1, per = Math.ceil(w / wordW) + 2;
+    // The tilted field must still cover every corner, so it spans the diagonal.
+    span = Math.sqrt(w * w + h * h);
+    var count = Math.ceil(span / ROW) + 1, per = Math.ceil(span / wordW) + 2;
     rows = [];
     for (var r = 0; r < count; r++) {
       var dim = [];
       for (var i = 0; i < per; i++) dim.push(Math.random() < 0.12 ? 0 : 0.05 + Math.random() * 0.13);
-      rows.push({ y: r * ROW + ROW / 2, speed: (r % 2 ? -1 : 1) * (6 + Math.random() * 14), shift: Math.random() * wordW, dim: dim });
+      rows.push({ y: r * ROW - span / 2 + ROW / 2, offset: Math.random() * wordW, dim: dim });
     }
   }
 
@@ -304,31 +306,35 @@
     var dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     last = now;
     glow += ((pointer.on ? 1 : 0) - glow) * Math.min(1, dt * 6);
+    if (!still.matches) shift = (shift + SPEED * dt) % wordW;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    if (glow > 0.01) {
-      var g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, RADIUS * 1.3);
-      g.addColorStop(0, accent); g.addColorStop(1, "transparent");
-      ctx.globalAlpha = 0.16 * glow; ctx.fillStyle = g;
-      ctx.fillRect(pointer.x - RADIUS * 1.3, pointer.y - RADIUS * 1.3, RADIUS * 2.6, RADIUS * 2.6);
-    }
-    var n = rows.length ? rows[0].dim.length : 0;
+    // Draw in the tilted frame, centred on the canvas; the pointer is turned
+    // into the same frame to measure how close each word is.
+    ctx.translate(w / 2, h / 2); ctx.rotate(TILT);
+    ctx.font = FONT; ctx.textBaseline = "middle";
+    var qx = pointer.x - w / 2, qy = pointer.y - h / 2;
+    var px = qx * cos + qy * sin, py = -qx * sin + qy * cos;
+    var left = -span / 2 - wordW;
     for (var r = 0; r < rows.length; r++) {
-      var row = rows[r];
-      if (!still.matches) row.shift = ((row.shift + row.speed * dt) % wordW + wordW) % wordW;
-      var dy = Math.abs(row.y - pointer.y), near = dy < RADIUS;
-      for (var i = 0; i < n; i++) {
-        var x = (i - 1) * wordW + row.shift, a = row.dim[i], lit = 0;
-        if (near && glow > 0.01) {
-          var dx = x + wordW / 2 - GAP / 2 - pointer.x, d = Math.sqrt(dx * dx + dy * dy);
+      var row = rows[r], dy = Math.abs(row.y - py), near = glow > 0.01 && dy < RADIUS;
+      var base = left + (row.offset + shift) % wordW;
+      for (var i = 0; i < row.dim.length; i++) {
+        var x = base + i * wordW, a = row.dim[i], lit = 0;
+        if (near) {
+          var dx = x + (wordW - GAP) / 2 - px, d = Math.sqrt(dx * dx + dy * dy);
           if (d < RADIUS) lit = Math.pow(1 - d / RADIUS, 2) * glow;
         }
-        if (lit > 0.02) { ctx.fillStyle = accent; ctx.globalAlpha = Math.min(1, a + lit * 0.95); }
-        else if (a > 0) { ctx.fillStyle = muted; ctx.globalAlpha = a; }
-        else continue;
+        if (lit > 0.02) {
+          ctx.fillStyle = accent; ctx.globalAlpha = Math.min(1, a + lit);
+          ctx.shadowColor = accent; ctx.shadowBlur = 10 * lit;
+        } else if (a > 0) {
+          ctx.fillStyle = muted; ctx.globalAlpha = a; ctx.shadowBlur = 0;
+        } else continue;
         ctx.fillText(WORD, x, row.y);
       }
     }
-    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0; ctx.globalAlpha = 1;
     var fading = pointer.on ? glow < 0.99 : glow > 0.01;
     if (visible && (!still.matches || fading)) frame = requestAnimationFrame(draw);
   }
