@@ -10,8 +10,12 @@ Copies of Katlendar that are already installed call these addresses. **They must
 |---|---|---|
 | `/releases.json` | GitHub's release list, trimmed and cached for 10 minutes | `update::FEED`, the app's update check |
 | `/download` | the download section of the home page | `update::RELEASES_PAGE` |
-| `/help/google` | the Google sign-in setup guide | Settings › Accounts |
-| `/help/microsoft` | the Microsoft sign-in setup guide | Settings › Accounts |
+| `/help/google` | sends on to `/guide/google-calendar/` | older copies, Settings › Calendars |
+| `/help/microsoft` | sends on to `/guide/microsoft-365/` | older copies, Settings › Calendars |
+| `/guide/` | the guide's home | the Guide button beside the settings cog |
+| `/guide/<page>/#<heading>` | a guide page, at a heading | each (i) in the app (`src/guide.rs`) |
+
+The (i) next to a setting opens the heading named like that setting. So the guide pages the app names in `src/guide.rs` never get renamed, and their headings keep their words. `scripts/build-guide.mjs` lists them in `REQUIRED` and fails the build if one goes missing.
 
 The site also offers `/download/windows`, `/download/macos`, `/download/linux`, `/download/deb` and `/download/checksums`. Each one is a direct link to that file in the newest release, so it never goes stale.
 
@@ -20,15 +24,25 @@ If the app gains a new link, add its address to this table and to the app's `CLA
 ## Layout
 
 - `public/`: the pages, served as they are. `_redirects` sends the help addresses on and `_headers` adds security headers.
+- `guide/`: the guide, one Markdown page each. `scripts/build-guide.mjs` turns it into `public/guide/` (not kept in git); the pictures live in `public/guide/img/`.
 - `src/worker.js`: `/releases.json` and `/download*`
-- `docs/`: the sign-in guide. For now `/help/*` points to it here on GitHub. It moves to `docs.katlendar.date` once that site exists.
 - `wrangler.jsonc`: the Worker's settings
 
 ## Run it locally
 
 ```bash
+node scripts/build-guide.mjs
+```
+
+```bash
 npx wrangler dev
 ```
+
+## Writing the guide
+
+Each page in `guide/` starts with a `title` and `description`, and must be listed in `NAV` in `scripts/build-guide.mjs`. Besides plain Markdown it understands `> [!tip]`, `> [!note]` and `> [!warning]` callouts, `{Ctrl+T}` for keys, a term followed by a `: meaning` line, and links to other pages written as `page#heading`. The build stops on a link to a missing page, heading or picture.
+
+Pictures are taken from the app with `KATLENDAR_SHOW_SETTINGS=… cargo run -- --screenshot` (see the app's `src/testaid.rs`), cropped and marked with ffmpeg, and saved as WebP in `public/guide/img/`.
 
 ## Deploying
 
@@ -74,6 +88,10 @@ curl -sI https://katlendar.date/download
 
 ```bash
 curl -sI https://katlendar.date/help/google
+```
+
+```bash
+curl -sI https://katlendar.date/guide/frames/
 ```
 
 ## License

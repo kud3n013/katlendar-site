@@ -1,0 +1,33 @@
+---
+title: Calendar views
+description: Day, week, two weeks, month and agenda, and how to move through them.
+---
+
+Pick a view from the menu at the top right of the calendar, or press its key.
+
+| View | Key | Shows |
+|---|---|---|
+| Day | {D} | One day, hour by hour |
+| Week | {W} | Seven days, hour by hour |
+| 2 weeks | {X} | Fourteen days, hour by hour |
+| Month | {M} | The month as a grid of days |
+| Agenda | {A} | A list of what is coming, day by day |
+
+The view Katlendar opens in is set under [Initial calendar view](settings-general#initial-calendar-view).
+
+## Move through time
+
+| Key | Does |
+|---|---|
+| {Right} / {Left} | Next or previous week (or day, or month) |
+| {Shift+Right} / {Shift+Left} | One day forward or back |
+| {T} | Back to today |
+
+The arrows at the top of the task panel do the same.
+
+## Fit more on screen
+
+- {[} and {]} change how finely the hours are drawn (see [Time display resolution](settings-general#time-display-resolution)).
+- [Time grid start](settings-general#time-grid-start) and [Time grid end](settings-general#time-grid-end) trim the hours you never use.
+- [Show weekends](settings-general#show-weekends) hides Saturday and Sunday.
+- In the month view, [Limit events per day](settings-general#limit-events-per-day) sets how many show before "+ more".

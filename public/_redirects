@@ -1,5 +1,4 @@
 # Addresses built into the app. They must never stop working: change only
-# where they point. (Until docs.katlendar.date is up, the guide is read on
-# GitHub.)
-/help/google     https://github.com/kud3n013/katlendar-site/blob/main/docs/connect-google-and-microsoft.md#google-calendar  302
-/help/microsoft  https://github.com/kud3n013/katlendar-site/blob/main/docs/connect-google-and-microsoft.md#microsoft-365-and-outlookcom  302
+# where they point.
+/help/google     /guide/google-calendar/  302
+/help/microsoft  /guide/microsoft-365/    302
