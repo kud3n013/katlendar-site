@@ -37,7 +37,7 @@ const REQUIRED = {
   tags: ["Block colours", "Tags", "Colours", "Colour priority"],
   calendars: ["Default calendar"],
   accounts: [],
-  "google-calendar": [],
+  "google-calendar": ["Use your own app registration"],
   "microsoft-365": ["Use your own app registration"],
   places: ["Open places in", "Find places with", "Photon server", "Google API key"],
   shortcuts: [],
