@@ -89,12 +89,13 @@ These are made once and are not stored in this repo:
 - **www:** add a proxied `AAAA www 100::` record. Then go to Rules → Redirect Rules and add a rule that sends `www.katlendar.date/*` to `https://katlendar.date/${1}` with a 301.
 - **DNSSEC:** under DNS → Settings, enable it. The registrar is Cloudflare, so there is nothing else to do.
 - **HTTPS:** under SSL/TLS, set the mode to *Full (strict)* and turn on *Always Use HTTPS*.
-- **Email:**
-  - If you want mail at the domain, set up Email Routing to forward it to your inbox.
-  - If you don't, publish records that say the domain never sends mail. `.date` domains are often spoofed, so this matters:
-    - `TXT @ "v=spf1 -all"`
-    - `TXT _dmarc "v=DMARC1; p=reject"`
-  - If you do use Email Routing, use the SPF record it suggests instead of `-all`, and keep the DMARC `p=reject`.
+- **Email:** mail at the domain is Proton Mail; `contact@katlendar.date` is the address the terms and privacy pages give. The records, all DNS only:
+  - `TXT @ "protonmail-verification=…"`: Proton's ownership check. Keep it, Proton checks again from time to time.
+  - `MX @ mail.protonmail.ch` (10) and `MX @ mailsec.protonmail.ch` (20).
+  - `TXT @ "v=spf1 include:_spf.protonmail.ch ~all"`: the only SPF record, since a domain may have one.
+  - `CNAME protonmail._domainkey`, `protonmail2._domainkey` and `protonmail3._domainkey`, pointing to the `…domains.proton.ch` names in Proton's DKIM tab.
+  - `TXT _dmarc "v=DMARC1; p=quarantine"`.
+  - `TXT @ "google-site-verification=…"` belongs to Google Search Console, not to mail.
 - **Account:** turn on two-factor sign-in for the Cloudflare account and the GitHub account.
 
 ## Checklist before the next app release
