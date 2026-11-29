@@ -9,10 +9,6 @@ Katlendar has no sign-in registration of its own with Google. You make one, once
 
 You need a Google account. No billing account is needed.
 
-
-You need a Google account and about five minutes. Nothing here costs
-money and no billing account is needed.
-
 ## 1. Make a project
 
 1. Open the [Google Cloud console](https://console.cloud.google.com/) and
