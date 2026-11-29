@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of service · Katlendar</title>
+<meta name="description" content="The terms for using Katlendar, a free and open-source desktop calendar and task planner, its website and its sign-in with Microsoft and Google.">
+<link rel="icon" type="image/png" href="/img/icon.png">
+<!--
+  This address goes into Katlendar's Microsoft Entra app registration and
+  Google's OAuth consent screen. It must never change.
+-->
+<style>
+  :root {
+    --bg: #fbfbfd;
+    --surface: #ffffff;
+    --surface-2: #f2f2f7;
+    --text: #1c1c24;
+    --muted: #62626f;
+    --border: #e3e3ea;
+    --accent: #625efc;
+    --accent-soft: #ecebff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141419;
+      --surface: #1c1c23;
+      --surface-2: #23232c;
+      --text: #ececf2;
+      --muted: #a0a0ae;
+      --border: #30303b;
+      --accent: #7f7cff;
+      --accent-soft: #26254a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+
+  article { max-width: 720px; margin: 0 auto; padding: 32px 0 0; }
+  h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -.02em; }
+  .meta { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
+  h2 { font-size: 22px; letter-spacing: -.01em; margin: 40px 0 8px; scroll-margin-top: 16px; }
+  h2 a.anchor { color: var(--border); text-decoration: none; margin-left: 6px; font-weight: 400; }
+  h2:hover a.anchor { color: var(--muted); }
+  p, li { margin: 0 0 12px; }
+  ul { padding-left: 22px; margin: 0 0 12px; }
+  code {
+    background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: 14px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere;
+  }
+  .note {
+    margin: 0 0 24px; padding: 14px 18px; border-radius: 12px;
+    background: var(--accent-soft); color: var(--text); font-size: 15px;
+  }
+  .note p:last-child { margin-bottom: 0; }
+  .toc { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin: 0 0 8px; font-size: 15px; }
+  .toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  .toc li { margin: 0 0 4px; break-inside: avoid; }
+  @media (max-width: 560px) { .toc ol { columns: 1; } }
+  mark.ph { background: #fff1a8; color: #1c1c24; padding: 0 4px; border-radius: 4px; font-weight: 600; }
+
+  footer { margin-top: 72px; padding: 28px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+
+  @media (max-width: 560px) {
+    nav a:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt="">Katlendar</a>
+    <nav>
+      <a href="/#features">Features</a>
+      <a href="/#download">Download</a>
+      <a href="/guide/">Guide</a>
+      <a href="https://github.com/kud3n013/katlendar">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>Terms of service</h1>
+      <p class="meta">Effective 29 November 2026</p>
+
+      <div class="note">
+        <p><strong>The short version.</strong> Katlendar is free, open-source software that runs on your own computer. Your calendars and tasks stay there. When you connect an account, such as Google or Microsoft, Katlendar talks to that service directly, and that service's own terms apply. Keep backups. Katlendar comes with no warranty, except where the law where you live says otherwise. Nothing here takes away the rights the law gives you as a consumer.</p>
+      </div>
+
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#who">Who we are</a></li>
+          <li><a href="#what">What these terms cover</a></li>
+          <li><a href="#licence">The licence comes first</a></li>
+          <li><a href="#local">Free software that runs on your computer</a></li>
+          <li><a href="#services">Other services you connect</a></li>
+          <li><a href="#sign-in">Signing in with Microsoft and Google</a></li>
+          <li><a href="#you">What you are responsible for</a></li>
+          <li><a href="#beta">Beta software</a></li>
+          <li><a href="#warranty">No warranty</a></li>
+          <li><a href="#liability">Liability</a></li>
+          <li><a href="#rights">Your rights as a consumer</a></li>
+          <li><a href="#stopping">Stopping</a></li>
+          <li><a href="#changes">Changes to these terms</a></li>
+          <li><a href="#law">Law and courts</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="who">1. Who we are<a class="anchor" href="#who" aria-label="Link to this section">#</a></h2>
+      <p>Katlendar is made by Kha Tran, a private individual living in Belgium. In these terms, “we” and “us” mean that person. “You” means anyone who downloads, installs or uses Katlendar, or visits this website.</p>
+      <p>Katlendar is a hobby project. It is not run by a company and it does not make money.</p>
+
+      <h2 id="what">2. What these terms cover<a class="anchor" href="#what" aria-label="Link to this section">#</a></h2>
+      <p>These terms cover:</p>
+      <ul>
+        <li>the Katlendar desktop app, as published by us at <a href="https://github.com/kud3n013/katlendar">github.com/kud3n013/katlendar</a> and on this website;</li>
+        <li>this website, <a href="https://katlendar.date/">katlendar.date</a>, including the guide and the release list the app reads to tell you about updates;</li>
+        <li>Katlendar's own app registration with Microsoft, which lets the app ask you to sign in with your Microsoft account, and any registration with Google we add later.</li>
+      </ul>
+      <p>By using any of these, you agree to these terms. If you don't agree, please don't use them. You can still use the source code under its licence, as the next section explains.</p>
+
+      <h2 id="licence">3. The licence comes first<a class="anchor" href="#licence" aria-label="Link to this section">#</a></h2>
+      <p>Katlendar's source code is released under the <a href="https://github.com/kud3n013/katlendar/blob/main/LICENSE">GNU General Public License, version 2 only</a> (GPL-2.0). The licence gives you the right to run, copy, study, change and share Katlendar. These terms take none of those rights away and add no restrictions to them. If these terms and the licence ever seem to disagree about what you may do with the software, the licence wins.</p>
+      <p>The licence also says Katlendar comes without warranty and limits liability, to the extent the law allows. Sections <a href="#warranty">9</a> and <a href="#liability">10</a> explain this in plain words. They don't change the licence.</p>
+      <p>Someone else may share a changed version of Katlendar. These terms cover only what we publish. We are not responsible for other people's versions.</p>
+
+      <h2 id="local">4. Free software that runs on your computer<a class="anchor" href="#local" aria-label="Link to this section">#</a></h2>
+      <p>Katlendar is free of charge. There is no account with us, no subscription and no advertising. We don't ask for your personal data, and we don't receive your calendars, tasks or passwords.</p>
+      <p>Katlendar keeps your calendars and tasks in a file on your computer. It goes online only:</p>
+      <ul>
+        <li>to sync with the accounts and calendar links you connect yourself;</li>
+        <li>to show maps and look up places, when you use a Location field or a map;</li>
+        <li>to check whether a newer version is out, unless you turn that off under Settings › Info.</li>
+      </ul>
+      <p>When the app syncs, it talks to the service you chose directly. Nothing passes through us. Passwords and sign-in tokens are kept in your computer's keyring, or in a file if you choose that option. The <a href="/privacy/">privacy statement</a> explains this in detail.</p>
+
+      <h2 id="services">5. Other services you connect<a class="anchor" href="#services" aria-label="Link to this section">#</a></h2>
+      <p>Katlendar can sync with services run by other companies and people. When you connect one, you use it under <strong>that service's own terms and privacy policy</strong>, not ours. We don't run these services, and we are not affiliated with, endorsed by or supported by their makers. Their names are their owners' trademarks and are used here only to say what Katlendar works with.</p>
+      <ul>
+        <li><strong>Google Calendar</strong>, under Google's terms.</li>
+        <li><strong>Microsoft 365 and Outlook.com</strong>, under Microsoft's terms, and for a work or school account, your organisation's rules too.</li>
+        <li><strong>Nextcloud and other CalDAV servers</strong>, under the terms of whoever runs the server.</li>
+        <li><strong>Proton Calendar</strong>, under Proton's terms. Proton offers no official way for other calendar programs to connect. Katlendar signs in the way Proton's own apps do. This is unofficial. It may stop working at any time, without warning, and we can't promise to fix it. Before you connect, check that Proton's terms allow it for your account. You use this connection at your own risk.</li>
+        <li><strong>Todoist</strong>, under Todoist's terms, with an API token from your own Todoist account.</li>
+        <li><strong>Calendar links</strong> (<code>.ics</code> and <code>webcal://</code> feeds), under the terms of whoever publishes them.</li>
+        <li><strong>Maps and place search</strong>: OpenStreetMap and a Photon server, or Google Maps with an API key of your own, under the terms of each.</li>
+      </ul>
+      <p>These services can change, limit or end their service, or their rules for programs like Katlendar, at any time. If that happens, a connection may stop working. We will try to keep Katlendar working with them, but we can't promise it.</p>
+      <p>Sync works both ways for most accounts. If you change or delete an event or task in Katlendar, the change is sent to that service too, and the other way round.</p>
+
+      <h2 id="sign-in">6. Signing in with Microsoft and Google<a class="anchor" href="#sign-in" aria-label="Link to this section">#</a></h2>
+      <p>To connect a Microsoft account, Katlendar can use its own registration with Microsoft, or one you create yourself. With Katlendar's registration, Microsoft asks you to let Katlendar read and change your calendars. Microsoft then gives a sign-in token to the app on your computer. We never see that token or your calendars.</p>
+      <p>For Google, you currently create your own registration in Google Cloud and give its details to the app. If we add a Katlendar registration with Google later, the same rules apply to it.</p>
+      <p>You can take back Katlendar's access whenever you like, in your Microsoft or Google account settings (see <a href="#stopping">Stopping</a>).</p>
+      <p>We may change, replace or switch off Katlendar's registrations. This can happen, for example, if Microsoft or Google change their rules, or if a registration is misused. You may then need to sign in again or use a registration of your own.</p>
+      <p>If you share a changed version of Katlendar, we ask you to register your own app with Microsoft and Google rather than use ours. Microsoft and Google hold the publisher of a registration responsible for the apps that use it.</p>
+
+      <h2 id="you">7. What you are responsible for<a class="anchor" href="#you" aria-label="Link to this section">#</a></h2>
+      <ul>
+        <li><strong>Your accounts.</strong> You are responsible for the accounts you connect, for keeping their passwords safe, and for following their rules. Only connect accounts you are allowed to use.</li>
+        <li><strong>Your computer.</strong> Your data, passwords and tokens are only as safe as the computer they are on. Keep it locked and up to date. If you keep passwords in a file instead of a keyring, keep that file private.</li>
+        <li><strong>Your backups.</strong> Keep your own backups of what matters to you. That includes <code>data.json</code>, which holds your calendars and tasks (the guide's <a href="/guide/privacy/#where-your-data-is-kept">privacy page</a> says where it is), and the calendars in the services you sync with.</li>
+        <li><strong>Important dates.</strong> Don't rely on Katlendar alone for anything where a missed or wrong time could cause harm, such as medical, legal or safety-critical appointments.</li>
+        <li><strong>Lawful use.</strong> Use Katlendar and this website lawfully. Don't use them to break into accounts, overload services or harm others.</li>
+      </ul>
+
+      <h2 id="beta">8. Beta software<a class="anchor" href="#beta" aria-label="Link to this section">#</a></h2>
+      <p>Katlendar is in beta. It is still changing, and it may have bugs. A bug in sync could change or delete events or tasks, in Katlendar and in the services you connect. Please back up first and <a href="https://github.com/kud3n013/katlendar/issues">report anything that goes wrong</a>.</p>
+      <p>We may change or remove features, and we may stop working on Katlendar. We don't promise updates, support, or that this website stays online. Any copy you already have keeps working on your computer, and the licence lets anyone carry the code on.</p>
+
+      <h2 id="warranty">9. No warranty<a class="anchor" href="#warranty" aria-label="Link to this section">#</a></h2>
+      <p>Katlendar is given away free of charge. To the extent the law allows, it is provided “as is”, without any warranty, either stated or implied. That includes, for example, that it is fit for a particular purpose, free of errors, or always available. This matches section 11 of the GPL-2.0.</p>
+      <p>Some laws give consumers rights that a contract cannot remove. If such a law applies to you, this section does not take those rights away (see <a href="#rights">Your rights as a consumer</a>).</p>
+
+      <h2 id="liability">10. Liability<a class="anchor" href="#liability" aria-label="Link to this section">#</a></h2>
+      <p>To the extent the law allows, we are not liable for any loss or damage that comes from using Katlendar or this website, or from not being able to use them. That includes lost or wrong data, missed appointments, and problems caused by services you connect.</p>
+      <p>This does <strong>not</strong> limit or exclude our liability:</p>
+      <ul>
+        <li>for death or personal injury caused by our fault;</li>
+        <li>for damage we cause on purpose or through gross negligence;</li>
+        <li>for fraud;</li>
+        <li>under product liability law, or any other law that does not allow liability to be limited or excluded.</li>
+      </ul>
+
+      <h2 id="rights">11. Your rights as a consumer<a class="anchor" href="#rights" aria-label="Link to this section">#</a></h2>
+      <p>If you use Katlendar as a consumer, you keep every right that the law of the country where you live gives you and that cannot be given up by contract. Nothing in these terms limits those rights. If a court finds part of these terms unfair or invalid, the rest still applies.</p>
+
+      <h2 id="stopping">12. Stopping<a class="anchor" href="#stopping" aria-label="Link to this section">#</a></h2>
+      <p>You can stop using Katlendar at any time. To stop completely:</p>
+      <ul>
+        <li>remove your accounts in Katlendar, which also removes their passwords and tokens from your computer;</li>
+        <li>take back Katlendar's access in your account: for a personal Microsoft account at <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>, for a work or school account at <a href="https://myapps.microsoft.com/">myapps.microsoft.com</a>, and for Google at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>;</li>
+        <li>uninstall the app, and delete its data folder if you want your calendars and tasks gone too.</li>
+      </ul>
+
+      <h2 id="changes">13. Changes to these terms<a class="anchor" href="#changes" aria-label="Link to this section">#</a></h2>
+      <p>We may change these terms when there is a good reason: a change in the law, a change in a connected service or its rules, a new or changed feature in Katlendar, or to make the terms clearer.</p>
+      <p>When we change them, we will:</p>
+      <ul>
+        <li>publish the new version on this page, at this same address, with a new effective date;</li>
+        <li>mention the change in the release notes of the next Katlendar release on <a href="https://github.com/kud3n013/katlendar/releases">GitHub</a>;</li>
+        <li>for a change that affects you in an important way, announce it at least 30 days before it takes effect.</li>
+      </ul>
+      <p>Every earlier version stays readable in this website's <a href="https://github.com/kud3n013/katlendar-site/commits/main/public/terms/index.html">public history</a>. If you don't agree with a change, you can stop using Katlendar's sign-in registrations and this website. The licence still lets you use the software.</p>
+
+      <h2 id="law">14. Law and courts<a class="anchor" href="#law" aria-label="Link to this section">#</a></h2>
+      <p>These terms are governed by the law of Belgium. If you are a consumer, you also keep the protection of the mandatory law of the country where you live, and you may bring a claim in the courts where you live.</p>
+      <p>If something goes wrong, please <a href="#contact">contact us</a> first. Most problems can be solved that way.</p>
+
+      <h2 id="privacy">15. Privacy<a class="anchor" href="#privacy" aria-label="Link to this section">#</a></h2>
+      <p>How Katlendar and this website handle personal data is explained in the <a href="/privacy/">privacy statement</a>.</p>
+
+      <h2 id="contact">16. Contact<a class="anchor" href="#contact" aria-label="Link to this section">#</a></h2>
+      <p>Kha Tran, Brussels, Belgium<br>
+      Email: <a href="mailto:kha.tn.trn@pm.me">kha.tn.trn@pm.me</a></p>
+      <p>For bugs and questions about the app, the <a href="https://github.com/kud3n013/katlendar/issues">issue tracker</a> is usually quickest. Please report security problems privately, as <a href="https://github.com/kud3n013/katlendar/blob/main/SECURITY.md">SECURITY.md</a> describes.</p>
+    </article>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Katlendar · GPL-2.0</span>
+    <span><a href="/">Home</a> · <a href="/guide/">Guide</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/kud3n013/katlendar">Source</a></span>
+  </div>
+</footer>
+</body>
+</html>
