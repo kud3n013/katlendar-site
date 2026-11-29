@@ -36,20 +36,39 @@ Someone can type their own client ID in the form that adds a Microsoft account. 
 - `https://katlendar.date/.well-known/microsoft-identity-association.json` names the app's ID. It is in the site's `public/.well-known/`, and `public/_headers` serves it as JSON. Microsoft reads it to show katlendar.date as the publisher's domain.
 - The registration's branding links to the privacy statement and the terms on katlendar.date.
 
-If the client ID ever changes, change it in both places: `graph::CLIENT_ID` and the `.well-known` file.
+If the Microsoft client ID ever changes, change it in both places: `graph::CLIENT_ID` and the `.well-known` file.
 
 ## Google Calendar
 
 `src/sync/google.rs`, through Google's CalDAV address, `https://apidata.googleusercontent.com/caldav/v2/<email>/user`.
 
-katlendar ships **no** registration with Google. The person makes a project in Google Cloud and pastes its client JSON; `from_client_json` reads the ID and secret out of it. The guide's Google Calendar page walks through this.
+katlendar has its own OAuth client with Google, of the type "Desktop app", in the Google Cloud project "katlendar". It works like Microsoft's:
+
+- `google::CLIENT_ID` is the built-in client, and `CLIENT_SECRET`, private to `google.rs`, is its secret.
+- `google::client_id(own)` prefers an ID the person brought, and falls back to the built-in one.
+- `google::app()` uses the built-in secret only when the built-in ID is used. That secret is never kept in the keyring.
+
+The sign-in:
 
 - The scope is `https://www.googleapis.com/auth/calendar`. Google's CalDAV takes nothing narrower.
-- The sign-in asks for `access_type=offline` and `prompt=consent`, so Google always hands back a refresh token.
+- It asks for `access_type=offline` and `prompt=consent`, so Google always hands back a refresh token.
 - Signing out calls `google::revoke`, so the token stops working at Google too.
-- While a project is in Testing mode, Google ends its sign-ins after 7 days. Publishing the project to production fixes that.
 
-A Google client secret for an installed program isn't really secret, but Google still wants it sent. `google::pack` keeps it in the keyring beside the refresh token.
+### The client secret
+
+Google gives a Desktop client a secret but treats it as no secret: every copy of the program carries it, and the sign-in is protected by PKCE and the loopback answer instead. It is in the code on purpose.
+
+GitHub's push protection still flags it. If you change it, allow the push at the unblock address GitHub prints, or through `gh api` on the repo's `secret-scanning/push-protection-bypasses`.
+
+### A Google client of your own
+
+The Google form on Settings › Calendars has a "Use your own app registration" fold, like Microsoft's, for organisations that allow no outside apps. There the person can paste the client JSON of their own Google Cloud project; `from_client_json` reads the ID and secret out of it. A brought secret is kept in the keyring beside the refresh token (`google::pack`). The guide explains this under "Use your own app registration" on its Google Calendar page.
+
+While a project of one's own is in Testing mode, Google ends its sign-ins after 7 days. Publishing the project to production fixes that.
+
+### Verification
+
+Google has not yet verified katlendar's brand and its use of the calendar scope. Until it does, people see an "unverified app" warning when they sign in, and at most 100 people can sign in with the built-in client. Verification needs the privacy statement and terms on katlendar.date (see [The website](website#privacy-statement-and-terms)).
 
 ## Proton
 
