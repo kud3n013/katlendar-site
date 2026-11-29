@@ -1,0 +1,14 @@
+// Cloudflare Worker for dev.katlendar.date: the developer manual, built into
+// public-dev/ by scripts/build-dev.mjs. Files only, no script.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "katlendar-dev",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "public-dev",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "dev.katlendar.date", "custom_domain": true }],
+  "observability": { "enabled": true }
+}

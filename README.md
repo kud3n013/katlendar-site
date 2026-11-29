@@ -17,6 +17,7 @@ Copies of Katlendar that are already installed call these addresses. **They must
 | `/privacy/` | the privacy statement | Microsoft Entra's app branding (Privacy statement URL), later Google's OAuth consent screen |
 | `/.well-known/microsoft-identity-association.json` | names katlendar's Microsoft app registration, so Microsoft accepts katlendar.date as its publisher domain | Microsoft Entra, not the app (`graph::CLIENT_ID`) |
 | `/terms/` | the terms of service | the Terms of service URL of Microsoft Entra's app registration, later Google's OAuth consent screen |
+| `https://dev.katlendar.date/` | the developer manual, for whoever maintains or works on Katlendar | the app's README and contributors; the app itself doesn't link to it yet |
 
 The (i) next to a setting opens the heading named like that setting. So the guide pages the app names in `src/guide.rs` never get renamed, and their headings keep their words. `scripts/build-guide.mjs` lists them in `REQUIRED` and fails the build if one goes missing.
 
@@ -30,6 +31,9 @@ If the app gains a new link, add its address to this table and to the app's `CLA
 - `guide/`: the guide, one Markdown page each. `scripts/build-guide.mjs` turns it into `public/guide/` (not kept in git); the pictures live in `public/guide/img/`.
 - `src/worker.js`: `/releases.json` and `/download*`
 - `wrangler.jsonc`: the Worker's settings
+- `dev/`: the developer manual, one Markdown page each. `scripts/build-dev.mjs` turns it into `public-dev/` (not kept in git), which a second Worker serves on dev.katlendar.date.
+- `wrangler.dev.jsonc`: the second Worker's settings. It only serves files.
+- `scripts/markdown.mjs`: the Markdown both builds share. `scripts/guide.css` is the look both share.
 
 ## Run it locally
 
@@ -41,11 +45,25 @@ node scripts/build-guide.mjs
 npx wrangler dev
 ```
 
+The developer manual:
+
+```bash
+node scripts/build-dev.mjs
+```
+
+```bash
+npx wrangler dev --config wrangler.dev.jsonc
+```
+
 ## Writing the guide
 
 Each page in `guide/` starts with a `title` and `description`, and must be listed in `NAV` in `scripts/build-guide.mjs`. Besides plain Markdown it understands `> [!tip]`, `> [!note]` and `> [!warning]` callouts, `{Ctrl+T}` for keys, a term followed by a `: meaning` line, and links to other pages written as `page#heading`. The build stops on a link to a missing page, heading or picture.
 
 Pictures are taken from the app with `KATLENDAR_SHOW_SETTINGS=… cargo run -- --screenshot` (see the app's `src/testaid.rs`), cropped and marked with ffmpeg, and saved as WebP in `public/guide/img/`.
+
+## Writing the developer manual
+
+Pages in `dev/` work like the guide's and are listed in `NAV` in `scripts/build-dev.mjs`. A link to another page is written as `page#heading`. Check facts against the app repo before writing them down: the manual describes the code, so a change there can make a page wrong.
 
 ## Deploying
 
@@ -56,6 +74,8 @@ Every push to `main` deploys through `.github/workflows/deploy.yml`. Set this up
    - `CLOUDFLARE_API_TOKEN`: the token from step 1
    - `CLOUDFLARE_ACCOUNT_ID`: shown on the dashboard's Workers & Pages page
 3. **First deploy.** Push to `main`, or run the workflow by hand. The `custom_domain` route attaches `katlendar.date` to the Worker and creates its DNS record itself. Remove any existing A, AAAA or CNAME record on the apex first.
+
+   The same run deploys a second Worker, `katlendar-dev`, from `wrangler.dev.jsonc`. Its `custom_domain` route does the same for `dev.katlendar.date`. If there is already a DNS record named `dev`, delete it first. If the deploy can't attach the domain, do it by hand: Workers & Pages → `katlendar-dev` → Settings → Domains & Routes → Add → Custom domain → `dev.katlendar.date`.
 4. **Optional: GitHub token.** Without one, the Worker shares GitHub's limit of 60 unauthenticated requests an hour. Thanks to the cache it needs only about 6, so this is rarely a problem. To raise the limit, create a fine-grained token with no permissions (public repos only), then run:
 
    ```bash

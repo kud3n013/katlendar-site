@@ -4,3 +4,5 @@ node_modules/
 # built by scripts/build-guide.mjs; only the pictures are kept
 public/guide/*
 !public/guide/img/
+# built by scripts/build-dev.mjs
+public-dev/
