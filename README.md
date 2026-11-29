@@ -14,9 +14,9 @@ Copies of Katlendar that are already installed call these addresses. **They must
 | `/help/microsoft` | sends on to `/guide/microsoft-365/` | older copies, Settings › Calendars |
 | `/guide/` | the guide's home | the Guide button beside the settings cog |
 | `/guide/<page>/#<heading>` | a guide page, at a heading | each (i) in the app (`src/guide.rs`) |
-| `/privacy/` | the privacy statement | Microsoft Entra's app branding (Privacy statement URL), later Google's OAuth consent screen |
+| `/privacy/` | the privacy statement | Microsoft Entra's app branding (Privacy statement URL) and Google's OAuth consent screen |
 | `/.well-known/microsoft-identity-association.json` | names katlendar's Microsoft app registration, so Microsoft accepts katlendar.date as its publisher domain | Microsoft Entra, not the app (`graph::CLIENT_ID`) |
-| `/terms/` | the terms of service | the Terms of service URL of Microsoft Entra's app registration, later Google's OAuth consent screen |
+| `/terms/` | the terms of service | the Terms of service URL of Microsoft Entra's app registration and Google's OAuth consent screen |
 | `https://dev.katlendar.date/` | the developer manual, for whoever maintains or works on Katlendar | the app's README and contributors; the app itself doesn't link to it yet |
 
 The (i) next to a setting opens the heading named like that setting. So the guide pages the app names in `src/guide.rs` never get renamed, and their headings keep their words. `scripts/build-guide.mjs` lists them in `REQUIRED` and fails the build if one goes missing.
