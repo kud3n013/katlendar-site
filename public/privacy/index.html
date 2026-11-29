@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy statement · Katlendar</title>
+<meta name="description" content="What personal data Katlendar and katlendar.date handle, where it goes, and your rights.">
+<link rel="icon" type="image/png" href="/img/icon.png">
+<style>
+  :root {
+    --bg: #fbfbfd;
+    --surface: #ffffff;
+    --surface-2: #f2f2f7;
+    --text: #1c1c24;
+    --muted: #62626f;
+    --border: #e3e3ea;
+    --accent: #625efc;
+    --accent-soft: #ecebff;
+    --todo: #fff1b8;
+    --todo-text: #5c4500;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141419;
+      --surface: #1c1c23;
+      --surface-2: #23232c;
+      --text: #ececf2;
+      --muted: #a0a0ae;
+      --border: #30303b;
+      --accent: #7f7cff;
+      --accent-soft: #26254a;
+      --todo: #4a3b00;
+      --todo-text: #ffe38a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .page { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+
+  h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.15; margin: 32px 0 8px; letter-spacing: -.02em; }
+  .meta { color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 24px; letter-spacing: -.01em; margin: 44px 0 10px; padding-top: 8px; }
+  h3 { font-size: 18px; margin: 28px 0 6px; }
+  p, ul, ol { margin: 0 0 14px; }
+  li { margin: 4px 0; }
+  code {
+    background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: 14px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere;
+  }
+  .summary {
+    background: var(--accent-soft); border-radius: 12px; padding: 16px 20px; margin: 0 0 8px;
+  }
+  .summary ul { margin: 0; padding-left: 20px; }
+  .table { overflow-x: auto; margin: 0 0 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-2); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  mark.todo { background: var(--todo); color: var(--todo-text); padding: 0 4px; border-radius: 4px; font-weight: 600; }
+  .toc { columns: 2 240px; padding-left: 20px; }
+
+  footer { margin-top: 72px; padding: 28px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+
+  @media (max-width: 560px) {
+    nav a:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt="">Katlendar</a>
+    <nav>
+      <a href="/#download">Download</a>
+      <a href="/guide/">Guide</a>
+      <a href="https://github.com/kud3n013/katlendar">GitHub</a>
+    </nav>
+  </header>
+</div>
+
+<main class="page">
+  <h1>Privacy statement</h1>
+  <p class="meta">Effective 29 November 2026</p>
+
+  <p>This statement covers two things: the Katlendar app, a calendar and task planner that runs on your computer, and this website, <code>katlendar.date</code>. It says what personal data each one handles, where that data goes, and what rights you have.</p>
+
+  <div class="summary">
+    <ul>
+      <li>Katlendar has no account and no server of its own. Your calendars, tasks and passwords stay on your computer.</li>
+      <li>The developer never receives your calendar data, your tasks or your passwords.</li>
+      <li>When you connect an account, Katlendar talks to that service directly. Nothing passes through the developer.</li>
+      <li>There are no usage statistics, no crash reports, no ads and no tracking.</li>
+      <li>The only thing the app sends to the developer's website is the update check, which you can turn off.</li>
+    </ul>
+  </div>
+
+  <h2 id="contents">Contents</h2>
+  <ol class="toc">
+    <li><a href="#who">Who is responsible</a></li>
+    <li><a href="#on-your-computer">What stays on your computer</a></li>
+    <li><a href="#accounts">Accounts you connect</a></li>
+    <li><a href="#google">Google user data</a></li>
+    <li><a href="#microsoft">Microsoft user data</a></li>
+    <li><a href="#maps">Maps and place search</a></li>
+    <li><a href="#updates">The update check</a></li>
+    <li><a href="#nothing-else">What Katlendar does not do</a></li>
+    <li><a href="#website">This website</a></li>
+    <li><a href="#contact-data">When you contact the developer</a></li>
+    <li><a href="#rights">Your rights</a></li>
+    <li><a href="#changes">Changes to this statement</a></li>
+  </ol>
+
+  <h2 id="who">1. Who is responsible</h2>
+  <p>Katlendar is free, open-source software (GPL-2.0), made by one person:</p>
+  <p>Kha Tran<br>
+     Brussels, Belgium<br>
+     Email: <a href="mailto:kha.tn.trn@pm.me">kha.tn.trn@pm.me</a></p>
+  <p>The developer is the controller under the EU General Data Protection Regulation (GDPR) for the little personal data this statement says the developer receives: the update check, the website, and messages you send. There is no data protection officer, as the law does not require one here.</p>
+  <p>The developer is not the controller of the data you keep in Katlendar. The app runs on your computer and the developer has no access to it. Each service you connect is responsible for the data it holds.</p>
+
+  <h2 id="on-your-computer">2. What stays on your computer</h2>
+  <p>Katlendar keeps everything in files on your own computer:</p>
+  <div class="table"><table>
+    <tr><th>What</th><th>Where</th></tr>
+    <tr><td>Calendars, events, tasks, and the accounts you connected (server address and user name)</td><td><code>data.json</code></td></tr>
+    <tr><td>Settings and shortcuts</td><td><code>config.json</code></td></tr>
+    <tr><td>Passwords, sign-in tokens, API keys and private calendar links</td><td>Your desktop's keyring: GNOME Keyring or KWallet on Linux, the Keychain on macOS, Credential Manager on Windows</td></tr>
+    <tr><td>Map pictures from OpenStreetMap, so they need not be downloaded again</td><td>A <code>tiles</code> folder beside <code>data.json</code></td></tr>
+  </table></div>
+  <p>If you make a folder named like the program with <code>.home</code> after it (for example <code>katlendar.exe.home</code>), Katlendar keeps all of this in that folder instead.</p>
+  <p>On Linux with no keyring running, you can choose to keep secrets in a file, <code>secrets.json</code>, beside <code>data.json</code>. Only your user account can read it.</p>
+  <p>These files never leave your computer unless you copy them. To delete everything, remove the folders and the Katlendar entries in your keyring. The guide's page <a href="/guide/privacy/">Privacy and your data</a> shows the exact folders on each system.</p>
+
+  <h2 id="accounts">3. Accounts you connect</h2>
+  <p>You choose which accounts to connect. Katlendar then exchanges your events and tasks with that service directly, over an encrypted connection (HTTPS). The service sees what any calendar app would show it: your account, your computer's IP address, and the events or tasks being read or written. Katlendar names itself to each service as <code>katlendar</code>.</p>
+  <p>Katlendar uses this data only to show, edit and sync your calendars and tasks. Nothing is sent to the developer or to anyone else.</p>
+  <div class="table"><table>
+    <tr><th>Service</th><th>What Katlendar sends and receives</th><th>Its privacy policy</th></tr>
+    <tr><td>Google Calendar</td><td>Signs in through Google's page in your browser, then reads and writes your calendars over Google's CalDAV address.</td><td><a href="https://policies.google.com/privacy">Google Privacy Policy</a></td></tr>
+    <tr><td>Microsoft 365 and Outlook.com</td><td>Signs in through Microsoft's page in your browser, then reads and writes your calendars through Microsoft Graph.</td><td><a href="https://www.microsoft.com/privacy/privacystatement">Microsoft Privacy Statement</a></td></tr>
+    <tr><td>Nextcloud or another CalDAV server</td><td>Reads and writes your calendars and tasks on the server you name. Nextcloud sign-in goes through the server's own page, which gives Katlendar an app password of its own.</td><td>The policy of whoever runs that server</td></tr>
+    <tr><td>Proton Calendar</td><td>Signs in with your Proton password the way Proton's own apps do. Your events are decrypted and encrypted on your computer. Your password is not kept.</td><td><a href="https://proton.me/legal/privacy">Proton Privacy Policy</a></td></tr>
+    <tr><td>Todoist</td><td>Uses the API token you paste to read and write your projects and tasks.</td><td><a href="https://doist.com/privacy">Doist Privacy Policy</a></td></tr>
+    <tr><td>Calendar feeds (ICS links)</td><td>Downloads the calendar at the link you paste. Katlendar only reads it.</td><td>The policy of whoever publishes that link</td></tr>
+  </table></div>
+  <p>Katlendar is not made by, affiliated with or endorsed by Google, Microsoft, Proton, Doist or Nextcloud. The Proton connection is unofficial: Proton publishes no calendar API for other apps.</p>
+  <p><strong>Signing out.</strong> When you remove an account in Katlendar, its calendars and its secret are deleted from your computer. Katlendar also asks Google to revoke the sign-in, asks Nextcloud to revoke the app password, and ends the Proton session. For Microsoft, you can remove Katlendar's access at <a href="https://account.microsoft.com/privacy/app-access">account.microsoft.com</a>, or in your organisation's account settings. For Todoist, you can reset your API token in Todoist's settings.</p>
+
+  <h2 id="google">4. Google user data</h2>
+  <p>Katlendar asks Google for one permission, <code>https://www.googleapis.com/auth/calendar</code>, which lets it see and edit your Google calendars. Google's CalDAV address takes no narrower permission. Katlendar uses it only to show your Google events in the app and to save the changes you make.</p>
+  <ul>
+    <li><strong>Accessed:</strong> your calendars and their events, and the sign-in tokens Google issues.</li>
+    <li><strong>Used:</strong> only to provide the calendar features you see in the app.</li>
+    <li><strong>Stored:</strong> on your computer only: events in <code>data.json</code>, the sign-in token in your keyring. The developer never receives them.</li>
+    <li><strong>Shared:</strong> with no one. Katlendar does not sell, transfer or disclose Google user data, does not use it for advertising, and does not use it to train AI or machine-learning models.</li>
+    <li><strong>Protected:</strong> sent only over encrypted connections (HTTPS); the token is kept in your desktop's keyring.</li>
+    <li><strong>Deleted:</strong> when you sign out in Katlendar, the events and the token are removed from your computer and Google is asked to revoke the sign-in. You can also revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+  </ul>
+  <p>Katlendar's use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2 id="microsoft">5. Microsoft user data</h2>
+  <p>Katlendar signs in to Microsoft as its own app registration. It asks for two delegated permissions:</p>
+  <ul>
+    <li><code>Calendars.ReadWrite</code>, to read and edit your calendars;</li>
+    <li><code>offline_access</code>, so Katlendar can stay signed in without asking you every hour.</li>
+  </ul>
+  <p>Katlendar reads your calendars and events, and writes the ones you change. The data goes straight between your computer and Microsoft. Events are kept in <code>data.json</code> and the sign-in token in your keyring. The developer never receives them.</p>
+
+  <h2 id="maps">6. Maps and place search</h2>
+  <p>Katlendar can show an event's place on a map and look up addresses. You choose the service under <strong>Settings › Maps</strong>.</p>
+  <ul>
+    <li><strong>OpenStreetMap (the default).</strong> Map pictures come from the OpenStreetMap Foundation's tile servers. They see your IP address and which part of the map you look at. See the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation's privacy policy</a>.</li>
+    <li><strong>Place search with Photon.</strong> What you type in a <strong>Location</strong> field, your system's language, and the rough centre of the map (rounded to about a kilometre) go to komoot's public Photon server. When you pick a spot on the map, its exact position is sent to look up the address. See <a href="https://www.komoot.com/privacy">komoot's privacy policy</a>. You can name a Photon server of your own instead.</li>
+    <li><strong>Google Maps.</strong> Used only if you enter a Google Maps API key of your own. Your searches, the rough map centre, your language and country, and the map pictures then go to Google under your key. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+  </ul>
+  <p>Clicking a place to open it in OpenStreetMap, Google Maps or Apple Maps opens that website in your browser, with the place in the link. Apple's policy: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
+
+  <h2 id="updates">7. The update check</h2>
+  <p>When <strong>Check for updates</strong> is on (it is by default), Katlendar asks once on start, and every 12 hours after, whether a newer version is out. It downloads the list of releases from <code>katlendar.date/releases.json</code>. If this website can't be reached, it asks GitHub's API (<code>api.github.com</code>) instead.</p>
+  <p>The request carries nothing about you or your calendars. Like any web request, it reveals your IP address and the Katlendar version you run, which the app sends in its <code>User-Agent</code> header. How this website handles that is explained <a href="#website">below</a>. A request to GitHub is handled under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+  <p>Legal basis: legitimate interest (Article 6(1)(f) GDPR) in telling you about fixes and new versions. You can turn the check off at any time under <strong>Settings › Info</strong>.</p>
+
+  <h2 id="nothing-else">8. What Katlendar does not do</h2>
+  <ul>
+    <li>No usage statistics, analytics or telemetry.</li>
+    <li>No crash reports.</li>
+    <li>No advertising, and no selling or sharing of data.</li>
+    <li>No account with the developer.</li>
+    <li>No AI or machine-learning features that send your data anywhere.</li>
+  </ul>
+  <p>Katlendar's source code is public at <a href="https://github.com/kud3n013/katlendar">github.com/kud3n013/katlendar</a>, so anyone can check this.</p>
+
+  <h2 id="website">9. This website</h2>
+  <p><code>katlendar.date</code> is run on Cloudflare Workers. Cloudflare, Inc. acts as the developer's processor, under its <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Data Processing Addendum</a>. See also the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</p>
+  <ul>
+    <li><strong>What is processed.</strong> To deliver a page, Cloudflare handles your IP address, the address you asked for, and your browser's request headers, such as its User-Agent.</li>
+    <li><strong>Logs.</strong> Requests that run the site's script (the release list, the download links, and pages that don't exist) are logged with the request's details, so the developer can find errors. These logs are deleted after at most 7 days.</li>
+    <li><strong>Why.</strong> To deliver the site, keep it secure and fix faults. Legal basis: legitimate interest (Article 6(1)(f) GDPR).</li>
+    <li><strong>No cookies, no analytics.</strong> The site sets no cookies, uses no analytics or tracking scripts, and loads nothing from other websites. It stores nothing on your device.</li>
+    <li><strong>Downloads.</strong> The download links send you on to GitHub, where the files are kept. GitHub then handles your request under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</li>
+  </ul>
+  <p><strong>Transfers outside the EU.</strong> Cloudflare and GitHub are based in the United States. Cloudflare's transfers are covered by the EU–US Data Privacy Framework and by standard contractual clauses in its Data Processing Addendum.</p>
+
+  <h2 id="contact-data">10. When you contact the developer</h2>
+  <p>If you email the developer, your email address and message are used only to answer you. They are kept as long as needed for that, and deleted within 2 years after the conversation ends. Legal basis: legitimate interest in answering you (Article 6(1)(f) GDPR).</p>
+  <p>Issues and discussions on GitHub are public. Don't post personal data there.</p>
+
+  <h2 id="rights">11. Your rights</h2>
+  <p>Under the GDPR you have the right to:</p>
+  <ul>
+    <li>access the personal data the developer holds about you (Article 15);</li>
+    <li>have it corrected (Article 16) or deleted (Article 17);</li>
+    <li>restrict its use (Article 18);</li>
+    <li>receive it in a portable form (Article 20);</li>
+    <li>object to its use where it rests on legitimate interest (Article 21).</li>
+  </ul>
+  <p>To use them, write to <a href="mailto:kha.tn.trn@pm.me">kha.tn.trn@pm.me</a>. You will get an answer within one month.</p>
+  <p>The developer holds very little: short-lived server logs that are not linked to a name. The developer may therefore be unable to find data about you without more information from you (Article 11 GDPR). Data in the services you connect is held by those services: ask them directly.</p>
+  <p>You also have the right to complain to a data protection supervisory authority, in particular in the EU country where you live or work (Article 77 GDPR). The developer lives in Belgium, where the authority is the <a href="https://www.dataprotectionauthority.be/">Belgian Data Protection Authority</a> (Gegevensbeschermingsautoriteit / Autorité de protection des données).</p>
+  <p>No decisions about you are made by automated means, and no profiles are built.</p>
+
+  <h2 id="changes">12. Changes to this statement</h2>
+  <p>If Katlendar or this website start handling data differently, this page will be updated first and its effective date changed. Earlier versions are kept in the website's <a href="https://github.com/kud3n013/katlendar-site/commits/main/public/privacy/index.html">public history</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Katlendar · GPL-2.0</span>
+    <span><a href="/">Home</a> · <a href="/guide/">Guide</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/kud3n013/katlendar">Source</a></span>
+  </div>
+</footer>
+</body>
+</html>
