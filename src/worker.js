@@ -58,16 +58,27 @@ export default {
 /// The releases, newest first, in the shape of GitHub's list with only the
 /// fields the app and the site read. Null when GitHub can't be reached.
 async function releases(env, ctx) {
-  const key = new Request(`https://katlendar.date/__releases`);
+  const fresh = new Request("https://katlendar.date/__releases");
+  // the last list GitHub gave, kept for a day to answer with when GitHub refuses
+  const kept = new Request("https://katlendar.date/__releases-kept");
   const cache = typeof caches !== "undefined" ? caches.default : null;
-  const hit = cache && (await cache.match(key));
+  const hit = cache && (await cache.match(fresh));
   if (hit) return hit.json();
 
   const headers = { accept: "application/vnd.github+json", "user-agent": "katlendar.date" };
   // a token (a secret named GITHUB_TOKEN) raises GitHub's limit from 60 to 5,000 an hour
   if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
-  const resp = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers });
-  if (!resp.ok) return null;
+  let resp;
+  try {
+    resp = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers });
+  } catch (e) {
+    resp = null;
+  }
+  if (!resp || !resp.ok) {
+    console.log("GitHub refused the release list", resp && resp.status, resp && (await resp.text()).slice(0, 200));
+    const old = cache && (await cache.match(kept));
+    return old ? old.json() : null;
+  }
   const list = (await resp.json()).map((r) => ({
     tag_name: r.tag_name,
     name: r.name,
@@ -79,8 +90,9 @@ async function releases(env, ctx) {
   }));
 
   if (cache) {
-    const stored = new Response(JSON.stringify(list), { headers: { "cache-control": `max-age=${CACHE_S}` } });
-    ctx.waitUntil(cache.put(key, stored));
+    const body = JSON.stringify(list);
+    ctx.waitUntil(cache.put(fresh, new Response(body, { headers: { "cache-control": `max-age=${CACHE_S}` } })));
+    ctx.waitUntil(cache.put(kept, new Response(body, { headers: { "cache-control": "max-age=86400" } })));
   }
   return list;
 }
