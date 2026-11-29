@@ -20,7 +20,7 @@ The planner counts them as busy, like any other event.
 
 ## Google and Microsoft
 
-If you can't make a sign-in registration for [Google](google-calendar) or [Microsoft](microsoft-365), both give you a private link to your calendar.
+If you can't sign in to [Google](google-calendar) or [Microsoft](microsoft-365) from Katlendar, both give you a private link to your calendar.
 
 **Google:** open [Google Calendar settings](https://calendar.google.com/calendar/r/settings), pick the calendar on the left, and copy **Secret address in iCal format**.
 
