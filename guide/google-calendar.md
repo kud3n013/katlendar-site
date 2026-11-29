@@ -3,11 +3,33 @@ title: Google Calendar
 description: Connect your Google calendars so they sync both ways.
 ---
 
-Katlendar has no sign-in registration of its own with Google yet. Until it has, you make one, once, in your own Google account, and paste its ID into Katlendar, as [Use your own app registration](#use-your-own-app-registration) shows. It takes about five minutes and costs nothing. Your calendar data still goes only between your computer and Google: the registration just tells Google's sign-in page which program is asking.
+Works for Gmail and Google Workspace accounts. Events you add or change in Katlendar show up in Google Calendar, and the other way round.
 
-> [!tip] In a hurry? A [read-only link](subscriptions#google-and-microsoft) needs no registration, but changes made in Katlendar don't go back to Google.
+## Sign in
+
+1. Open **Settings › Calendars** and, under **Integrate your calendars**, click **Google**.
+2. Type your Google address.
+3. Click **Sign in with Google…**. Google's own sign-in page opens in your browser.
+4. Sign in and allow Katlendar to see and edit your calendars.
+
+Back in Katlendar, your Google calendars appear under **Manage integrations** and in the calendar list. The sign-in is kept in your desktop's keyring, so you don't sign in again. Removing the account in Katlendar also tells Google to forget it.
+
+> [!note] If your copy of Katlendar asks for a **client ID** and has no **Use your own app registration** fold, it comes from before Katlendar had its own registration with Google. [Update](https://katlendar.date/download), or follow [Use your own app registration](#use-your-own-app-registration).
+
+## When it goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| *"Google hasn't verified this app"* | Google is still reviewing Katlendar. Click **Advanced** → **Go to Katlendar (unsafe)** to go on; Katlendar still gets only your calendars. |
+| "Access blocked" or "This app is blocked" | Your organisation decides which apps may read work calendars. Ask your Google Workspace admin to allow Katlendar, or use a [read-only link](subscriptions#google-and-microsoft). |
+| The browser page says it can't reach `127.0.0.1` after you allow access | Go back to Katlendar and click **Sign in with Google…** again; a firewall or VPN may have blocked the hand-over. |
+| Signed in, but no calendars | Remove the account under **Manage integrations** and sign in again, ticking the calendar permission if Google shows a box for it. |
+
+> [!tip] No sign-in at all? A [read-only link](subscriptions#google-and-microsoft) shows your Google calendar in Katlendar, but changes made in Katlendar don't go back to Google.
 
 ## Use your own app registration
+
+You don't need this to use Katlendar. It is for organisations that allow only apps they set up themselves, and for copies of Katlendar from before it had its own registration. It takes about five minutes and costs nothing.
 
 You need a Google account. No billing account is needed.
 
@@ -63,7 +85,7 @@ weekly.
 
 ### 6. Sign in from Katlendar
 
-1. In Katlendar: **Settings › Calendars**, under **Integrate your calendars**, click **Google**. If your copy shows a **Use your own app registration** fold, open it.
+1. In Katlendar: **Settings › Calendars** → **Google**, and open **Use your own app registration** (older copies show the boxes straight away).
 2. Fill in your Google address. Paste the client ID and client secret,
    or paste the whole downloaded JSON file into the client ID box; Katlendar
    takes both values out of it.
@@ -87,8 +109,4 @@ Katlendar also tells Google to forget it.
 | Katlendar asks you to sign in again after a week | The app is still in Testing | Publish it (step 4), then sign in once more |
 | `invalid_client` | The ID or secret was cut off when copying | Paste the downloaded JSON instead |
 
-### Why make your own
-
-A registration built into the app has to be reviewed by Google before everyone can use it, and Google could switch it off for everyone at once. One of your own answers only to you. The same client can sign in several of your Google accounts: publish the app, or add each address as a test user.
-
-The client ID is kept in Katlendar's data file. The sign-in itself (and the client secret) is kept in your desktop's keyring.
+The same client can sign in several of your Google accounts: publish the app, or add each address as a test user. The client ID is kept in Katlendar's data file. The sign-in itself (and the client secret) is kept in your desktop's keyring.
