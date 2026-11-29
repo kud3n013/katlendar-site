@@ -62,8 +62,9 @@ current account type is not supported"*:
 
 1. **New registration**.
 2. Name: `katlendar`.
-3. Supported account types: **Accounts in any organizational directory
-   and personal Microsoft accounts**. Pick this even if you only have one
+3. Supported account types: **Any Entra ID Tenant + Personal Microsoft
+   accounts** (older pages call it *Accounts in any organizational
+   directory and personal Microsoft accounts*). Pick this even if you only have one
    kind of account; the narrower choices fail with `AADSTS700016` or
    `AADSTS50020` for the other kind.
 4. Redirect URI: platform **Public client/native (mobile & desktop)**,
