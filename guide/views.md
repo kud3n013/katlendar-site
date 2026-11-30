@@ -31,3 +31,4 @@ The arrows at the top of the task panel do the same.
 - [Time grid start](settings-general#time-grid-start) and [Time grid end](settings-general#time-grid-end) trim the hours you never use.
 - [Show weekends](settings-general#show-weekends) hides Saturday and Sunday.
 - In the month view, [Limit events per day](settings-general#limit-events-per-day) sets how many show before "+ more".
+- In a week, the all-day row keeps to three rows. When more all-day events meet on a day, the last row shows "+N more" there, and clicking it opens that day, which shows them all.
