@@ -21,11 +21,11 @@ The planner never moves events, and never moves task sessions you placed yoursel
 
 ## Split long tasks
 
-**Yes** lets a task of two hours or more be cut into several sessions, none shorter than 30 minutes. **No** keeps each task in one piece, so a long task waits for a gap long enough for all of it.
+**On**, it lets a task of two hours or more be cut into several sessions, none shorter than 30 minutes. **Off** keeps each task in one piece, so a long task waits for a gap long enough for all of it.
 
 ## Schedule tasks with no due date
 
-**Yes** plans tasks without a due date too, after those that have one. **No** leaves them in your list.
+**On**, it plans tasks without a due date too, after those that have one. **Off** leaves them in your list.
 
 ## Flexible tasks
 
