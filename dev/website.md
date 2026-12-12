@@ -17,16 +17,21 @@ The website lives in its own repo, `kud3n013/katlendar-site`. The app repo's `si
 | `dev/` | this manual, one Markdown page each |
 | `scripts/build-guide.mjs`, `scripts/build-dev.mjs` | turn them into HTML |
 | `scripts/markdown.mjs`, `scripts/guide.css` | the Markdown and the look both builds share |
-| `src/worker.js` | the script that answers the release addresses |
+| `src/worker.js` | the script that answers the release and feedback addresses |
 | `wrangler.jsonc`, `wrangler.dev.jsonc` | the two Workers' settings |
 
 ## The Worker
 
-katlendar.date is a Cloudflare Worker, `katlendar-site`. It serves the files in `public/`. Its script, `src/worker.js`, only answers the addresses that depend on the newest release:
+katlendar.date is a Cloudflare Worker, `katlendar-site`. It serves the files in `public/`. Its script, `src/worker.js`, answers the addresses that depend on the newest release:
 
 - `/releases.json`: GitHub's release list, trimmed, for the update check;
 - `/download`: on to the download section of the home page;
 - `/download/<system>`: the newest release's file for that system.
+
+and the two the app's feedback window uses:
+
+- `/api/feedback`: takes a report and mails it to the developer (see [Feedback endpoint](feedback));
+- `/issues/new`: on to GitHub's new-issue form, keeping `title` and `body`.
 
 [Releases](releases#how-people-get-it) lists them. Everything else is a plain file.
 

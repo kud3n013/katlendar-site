@@ -10,6 +10,11 @@
 
 const REPO = "kud3n013/katlendar";
 const CACHE_S = 600;
+const FEEDBACK_MAX_BYTES = 5 * 1024 * 1024;
+const FEEDBACK_MAX_MESSAGE = 20_000;
+const FEEDBACK_MAX_EMAIL = 320;
+const FEEDBACK_CATEGORIES = new Set(["bug", "suggestion", "question"]);
+const FEEDBACK_MAX_ATTACHMENT_BASE64 = 4 * 1024 * 1024;
 
 // /download/<key> → the end of that system's file name on a release
 const FILES = {
@@ -37,6 +42,15 @@ export default {
       });
     }
 
+    if (path === "/api/feedback") {
+      return feedback(request, env);
+    }
+
+    // the feedback window's fallback, with GitHub's title and body kept
+    if (path === "/issues/new") {
+      return Response.redirect(`https://github.com/${REPO}/issues/new${url.search}`, 302);
+    }
+
     if (path === "/download") {
       return Response.redirect(`${url.origin}/#download`, 302);
     }
@@ -54,6 +68,115 @@ export default {
     return env.ASSETS.fetch(request);
   },
 };
+
+async function feedback(request, env) {
+  const headers = {
+    "access-control-allow-headers": "content-type",
+    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-origin": "https://katlendar.date",
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff",
+  };
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, headers);
+  if (!env.EMAIL || !env.FEEDBACK_TO || !env.FEEDBACK_FROM) {
+    console.error("feedback email binding or addresses are not configured");
+    return json({ error: "feedback_unavailable" }, 503, headers);
+  }
+
+  const contentType = request.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().startsWith("application/json")) {
+    return json({ error: "content_type_required" }, 415, headers);
+  }
+  const length = Number(request.headers.get("content-length"));
+  if (Number.isFinite(length) && length > FEEDBACK_MAX_BYTES) {
+    return json({ error: "request_too_large" }, 413, headers);
+  }
+
+  let raw;
+  try {
+    raw = await request.text();
+  } catch {
+    return json({ error: "invalid_request" }, 400, headers);
+  }
+  if (new TextEncoder().encode(raw).byteLength > FEEDBACK_MAX_BYTES) {
+    return json({ error: "request_too_large" }, 413, headers);
+  }
+
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return json({ error: "invalid_json" }, 400, headers);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ error: "invalid_request" }, 400, headers);
+  }
+  const category = String(body.category || "");
+  const message = String(body.message || "").trim();
+  const email = String(body.email || "").trim();
+  if (!FEEDBACK_CATEGORIES.has(category) || !message || message.length > FEEDBACK_MAX_MESSAGE || email.length > FEEDBACK_MAX_EMAIL) {
+    return json({ error: "invalid_request" }, 400, headers);
+  }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return json({ error: "invalid_email" }, 400, headers);
+  }
+  const attachment = body.attachment;
+  if (attachment != null && (!attachment || attachment.content_type !== "image/png" || attachment.filename !== "feedback-picture.png" || typeof attachment.data_base64 !== "string" || attachment.data_base64.length > FEEDBACK_MAX_ATTACHMENT_BASE64 || !/^[A-Za-z0-9+/]*={0,2}$/.test(attachment.data_base64))) {
+    return json({ error: "invalid_attachment" }, 400, headers);
+  }
+
+  const id = `KAT-${crypto.randomUUID().replaceAll("-", "").slice(0, 8).toUpperCase()}`;
+  const lines = [
+    `Report: ${id}`,
+    `Category: ${category}`,
+    `Reply email: ${email || "not provided"}`,
+    "",
+    message,
+    "",
+    "Technical details:",
+    ...technicalDetails(body),
+  ];
+  let sent;
+  try {
+    sent = await env.EMAIL.send({
+      from: env.FEEDBACK_FROM,
+      to: env.FEEDBACK_TO,
+      ...(email ? { replyTo: email } : {}),
+      subject: `[${category}] ${id}`,
+      text: lines.join("\n"),
+      ...(attachment ? { attachments: [{ filename: attachment.filename, type: attachment.content_type, disposition: "attachment", content: Uint8Array.from(atob(attachment.data_base64), (c) => c.charCodeAt(0)) }] } : {}),
+    });
+  } catch (error) {
+    console.error("feedback delivery failed", String(error).slice(0, 200));
+    return json({ error: "feedback_unavailable" }, 503, headers);
+  }
+  if (!sent || !sent.messageId) {
+    console.error("feedback delivery returned no message id");
+    return json({ error: "feedback_unavailable" }, 503, headers);
+  }
+  return json({ ok: true, report_id: id }, 202, headers);
+}
+
+function technicalDetails(body) {
+  const fields = [
+    ["App version", body.app_version],
+    ["OS", body.os],
+    ["Architecture", body.architecture],
+    ["Locale", body.locale],
+    ["View", body.view],
+    ["Context", body.report_context],
+    ["Provider", body.sync_provider],
+  ];
+  return fields.filter(([, value]) => value != null && String(value).length > 0).map(([name, value]) => `${name}: ${String(value).slice(0, 500)}`);
+}
+
+function json(value, status, headers) {
+  return new Response(JSON.stringify(value), {
+    status,
+    headers: { ...headers, "content-type": "application/json; charset=utf-8" },
+  });
+}
 
 /// The releases, newest first, in the shape of GitHub's list with only the
 /// fields the app and the site read. Null when GitHub can't be reached.

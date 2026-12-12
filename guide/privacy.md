@@ -30,6 +30,7 @@ To back up, copy the two files. To move to another computer, copy them over and 
 - **Your accounts.** Events and tasks go between your computer and the accounts you connected, and nowhere else.
 - **Place search.** What you type in a **Location** field, and the area the map shows, go to the search service you chose. See [Places](places).
 - **Updates.** See below.
+- **Feedback.** Only when you press **Send report**. See [Send feedback](#send-feedback).
 
 Nothing else: no usage statistics, no crash reports.
 
@@ -38,3 +39,15 @@ Nothing else: no usage statistics, no crash reports.
 When on, Katlendar asks on start and twice a day whether a newer version is out. It fetches only the list of releases, from `katlendar.date` (or GitHub when that can't be reached); nothing about you or your calendars is sent. When there is one, a note offers to open the [download page](https://katlendar.date/download).
 
 Turn it off under **Settings › Info**.
+
+## Send feedback
+
+**Send feedback** in the help (?) menu opens a form to report a problem, suggest an improvement or ask a question. Nothing is sent until you press **Send report**. Then what you wrote goes to `katlendar.date`, which emails it to the developer, together with:
+
+- the email address you gave, if any, so the developer can reply;
+- a picture, if you attached or pasted one;
+- if **Include technical details** is ticked: the Katlendar version, your operating system, your language and the view you were in.
+
+Never your calendars, events, tasks or accounts. Each report gets a reference such as `KAT-7F3M2Q`; quote it if you write again.
+
+If the report can't be sent, your text stays in the form. You can copy it, open it as an email draft, or open it as a GitHub issue. GitHub issues are public, so leave out anything personal.

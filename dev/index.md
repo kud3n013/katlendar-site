@@ -19,6 +19,7 @@ The code lives in two repositories:
 - [Conventions](conventions): the house rules every change follows.
 - [Testing](testing): `cargo test`, the headless layout test and screenshots.
 - [Releases](releases): tagging a version and what the update check sees.
+- [Feedback endpoint](feedback): how the app's private feedback report is delivered.
 
 ## The short version
 

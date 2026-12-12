@@ -21,7 +21,7 @@ const NAV = [
   ["Start", ["index", "getting-started"]],
   ["How it works", ["architecture", "data", "sync", "secrets", "maps", "update-check", "guide-links"]],
   ["Working on it", ["conventions", "testing", "releases"]],
-  ["Outside", ["integrations", "website"]],
+  ["Outside", ["integrations", "website", "feedback"]],
 ];
 
 function href(target) {
