@@ -15,6 +15,8 @@ Copies of Katlendar that are already installed call these addresses. **They must
 | `/guide/` | the guide's home | the Guide button beside the settings cog |
 | `/guide/<page>/#<heading>` | a guide page, at a heading | each (i) in the app (`src/guide.rs`) |
 | `/privacy/` | the privacy statement | Microsoft Entra's app branding (Privacy statement URL) and Google's OAuth consent screen |
+| `/api/feedback` | takes a report from the feedback window and mails it to the developer (see `dev/feedback.md`) | `feedback::ENDPOINT`, Send feedback in the help menu |
+| `/issues/new` | sends on to GitHub's new-issue form, keeping `title` and `body` | `feedback::GITHUB_ISSUES`, the feedback window's Open GitHub issue when a report could not be sent |
 | `/.well-known/microsoft-identity-association.json` | names katlendar's Microsoft app registration, so Microsoft accepts katlendar.date as its publisher domain | Microsoft Entra, not the app (`graph::CLIENT_ID`) |
 | `/terms/` | the terms of service | the Terms of service URL of Microsoft Entra's app registration and Google's OAuth consent screen |
 | `https://dev.katlendar.date/` | the developer manual, for whoever maintains or works on Katlendar | the app's README and contributors; the app itself doesn't link to it yet |
@@ -29,7 +31,7 @@ If the app gains a new link, add its address to this table and to the app's `CLA
 
 - `public/`: the pages, served as they are. `_redirects` sends the help addresses on and `_headers` adds security headers.
 - `guide/`: the guide, one Markdown page each. `scripts/build-guide.mjs` turns it into `public/guide/` (not kept in git); the pictures live in `public/guide/img/`.
-- `src/worker.js`: `/releases.json` and `/download*`
+- `src/worker.js`: `/releases.json`, `/download*`, `/api/feedback` and `/issues/new`
 - `wrangler.jsonc`: the Worker's settings
 - `dev/`: the developer manual, one Markdown page each. `scripts/build-dev.mjs` turns it into `public-dev/` (not kept in git), which a second Worker serves on dev.katlendar.date.
 - `wrangler.dev.jsonc`: the second Worker's settings. It only serves files.

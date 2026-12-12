@@ -70,6 +70,8 @@ The app links only to addresses on `katlendar.date`. Copies already installed ke
 | `https://katlendar.date/help/google`, `/help/microsoft` | older copies' sign-in guides; the site sends them to the guide |
 | `https://katlendar.date/guide/` | `guide::HOME` |
 | `https://katlendar.date/guide/<page>/#<heading>` | `guide::url` |
+| `https://katlendar.date/api/feedback` | `feedback::ENDPOINT` |
+| `https://katlendar.date/issues/new` | `feedback::GITHUB_ISSUES` |
 
 A new link in the app gets a new address on katlendar.date, a line in the app's `CLAUDE.md` and a row in the site's README.
 
