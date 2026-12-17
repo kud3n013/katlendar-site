@@ -58,6 +58,8 @@ While Katlendar runs, its icon sits in the system tray. Click it to show the win
 
 Closing the window hides it to the tray; [Close to tray](settings-general#close-to-tray) turns that off. On GNOME the icon needs the *AppIndicator and KStatusNotifierItem Support* extension; without a tray, closing the window quits.
 
+Opening Katlendar again while it runs, from the app menu or a shortcut, takes over from the copy that runs: that copy saves and quits, and a fresh window opens. If something is being edited there (an editor, a task being typed), it stays and comes to the front instead, with a note to finish there first.
+
 ## Dark mode
 
 Press {\} to switch between light and dark, or choose under [Theme](appearance#theme).

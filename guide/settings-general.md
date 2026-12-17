@@ -73,7 +73,7 @@ Keep the sessions of ticked-off tasks on the calendar, struck through.
 
 ### Show scheduled tasks in the list
 
-Keep tasks that already have a session in the task panel. Off, the panel lists only what still needs time.
+Keep tasks that already have a session in their lists in the task panel, marked *scheduled*. On unless you turn it off; off, a task leaves its list once it is on the calendar, and the panel lists only what still needs time. The same switch is in the panel's options menu as **Show scheduled tasks**.
 
 ### Due dates on the calendar
 

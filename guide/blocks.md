@@ -35,6 +35,12 @@ Blocks snap to 15 minutes. Change that with [Time dragging resolution](settings-
 
 {Ctrl+Z} undoes the last change.
 
+## Details at a click
+
+Click a block once to see its details in a small card beside it: its name, when it is, and where, its calendar (or for a task session its list, due date, priority and tags), and its notes. The buttons at the top **Edit** it, **Duplicate** an event into a new one, and **Delete** it; for a task session they **Unschedule session** or delete the task. Click elsewhere or press {Esc} to close the card.
+
+Double-click a block to go straight to its editor.
+
 ## The block menu
 
 Right-click a block to see what you can do with it. For a task session:
