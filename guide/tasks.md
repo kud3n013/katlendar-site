@@ -22,17 +22,50 @@ A **task** is something you have to do. It lives in the task panel until you tic
 | **Tags** | Words such as `#admin` for grouping across lists. See [Tags](tags). |
 | **Location** | A place; see [Places](places). |
 | **Repeat** | A task that comes back: once you tick it off, its due date moves on and it opens again. |
-| **Notes** | Anything else. |
+| **Notes** | Anything else, written in Markdown. Its checklist is the task's [subtasks](#subtasks). |
 | **Earliest start** | See [below](#earliest-start). |
 | **Flexible** | See [Flexible tasks](planner#flexible-tasks). |
 
-Click a task in the panel to open it. Tick the round box to complete it.
+Click a task in the panel to see its details beside it: its list, due date, length, when it is planned, priority, tags and notes. Click its three dots, or right-click it and choose **Edit**, to open it. Tick its box to complete it.
+
+Double-click a task's name to rename it right there: type the new name and press {Enter}, or {Esc} to keep the old one. Clicking elsewhere keeps what you typed.
+
+## Order your tasks
+
+Drag a task by its name up or down its list: it lifts out of its place and a space opens where it will land. Let go there and the list keeps that order. Let it go among another list's tasks to move it to that list, at that place; let it go on the list's name to just move it there. Drag it onto the calendar instead to book a session.
+
+Your order shows while the panel's options menu sorts by **My order**, the way it opens. Sorted by due date or importance, the lists follow those instead and dragging only moves tasks between lists and onto the calendar.
 
 ## Earliest start
 
 The planner leaves a task alone until this day. Use it for work you cannot start yet: *Write the summary* once the meeting on Thursday is over, or *Renew passport* no sooner than a month before it expires.
 
 The task still shows in your list, and you can still put it on the calendar yourself.
+
+## Notes
+
+A task's notes, and an event's, are Markdown. In the editor, the details card and the task panel they show formatted: `**bold**`, `*italic*`, `~~struck~~`, code between backticks, headings (`# Title`), lists, quotes (`> …`), code blocks and links. Click the notes in the editor to change the text; click anywhere else and they show formatted again.
+
+While you type, pressing {Enter} at the end of a list item starts the next one, and {Enter} on an empty item ends the list. {Shift+Enter} starts a plain new line.
+
+### Subtasks
+
+Each line of a task's notes written as a checklist item is a **subtask**:
+
+```
+- [ ] Count the hours
+- [x] Fill in the template
+```
+
+A `[ ]` at the start of a line works too, as do `*`, `+` and numbered items. The box needs some words after it.
+
+- In the editor, click **+ Add subtask** under the notes to start a new one, or type the line yourself.
+- Tick a subtask's box in the editor, in the details card, or in the task panel: the `1/3` chip under a task unfolds its subtasks there.
+- Drag a subtask up or down, in any of those places, to put it in another order. The lines indented under it go along.
+- Double-click a subtask's words in the task panel to change them, as you rename a task.
+- A repeating task's next time starts with its subtasks unticked.
+
+Subtasks are kept as plain text in the notes, so every service the task syncs with keeps them, and ticking one changes only its `[ ]` to `[x]`.
 
 ## Due dates and the calendar
 

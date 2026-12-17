@@ -33,7 +33,7 @@ const REQUIRED = {
   frames: ["Plan into frames", "When no frame fits", "When today's frames are full", "Frame time goes first to", "Chosen tags", "Tasks it takes", "Keep other tasks out"],
   planner: ["Split long tasks", "Schedule tasks with no due date", "Buffer time", "Tasks in buffers", "Flexible tasks"],
   "quick-add": ["Preset", "Understand plain dates and times", "Numeric dates", "Tag", "List", "Priority", "Date", "Time", "Duration", "Abbreviations", "Try it"],
-  tasks: ["Default task list", "Earliest start"],
+  tasks: ["Default task list", "Earliest start", "Subtasks"],
   tags: ["Block colours", "Tags", "Colours", "Colour priority"],
   calendars: ["Default calendar"],
   accounts: [],
