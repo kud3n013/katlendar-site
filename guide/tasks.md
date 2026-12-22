@@ -69,7 +69,7 @@ Subtasks are kept as plain text in the notes, so every service the task syncs wi
 
 ## Due dates and the calendar
 
-- A task with a due date but no session shows in the all-day row of its due day, with a flag. Turn that off with [Due dates on the calendar](settings-general#due-dates-on-the-calendar).
+- An open task with a due date shows in the all-day row of that day, with a flag, whether it has a session or not. Turn that off with [Due dates on the calendar](settings-general#due-dates-on-the-calendar).
 - Drag that flag to another day to change the due date, or into the day's hours to book a session.
 - When you put a session after the due date, Katlendar can move the due date for you; see [Move task due date](settings-general#move-task-due-date).
 

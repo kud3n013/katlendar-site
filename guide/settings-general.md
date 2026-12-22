@@ -77,7 +77,7 @@ Keep tasks that already have a session in their lists in the task panel, marked 
 
 ### Due dates on the calendar
 
-Show a flag in the all-day row on the due day of each task with no session. See [Tasks](tasks#due-dates-and-the-calendar).
+Show a flag in the all-day row on the due day of each open task. See [Tasks](tasks#due-dates-and-the-calendar).
 
 ## The window
 
