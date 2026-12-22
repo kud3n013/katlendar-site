@@ -23,7 +23,7 @@ The view Katlendar opens in is set under [Initial calendar view](settings-genera
 | {Shift+Right} / {Shift+Left} | One day forward or back |
 | {T} | Back to today |
 
-The arrows at the top of the task panel do the same.
+The arrows and **Today** at the top of the calendar do the same. Click the dates beside them to go to another date.
 
 ## Fit more on screen
 
