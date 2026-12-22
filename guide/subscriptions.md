@@ -7,7 +7,7 @@ Many services give out a calendar as a link ending in `.ics` (also called an iCa
 
 ## Subscribe
 
-1. **Settings › Calendars**, under **Integrate your calendars**, click **Calendar feed**. Or click **Subscribe by link…** on **Settings › Active calendars**.
+1. **Settings › Calendars**, at the top, click **Calendar feed**. Or click **Subscribe by link…** on **Settings › Active calendars**.
 2. Paste the link, give it a name if you like, and click **Subscribe**.
 
 **Refresh** fetches it again at once; {R} refreshes all of them. **Unsubscribe** removes it.

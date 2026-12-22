@@ -10,7 +10,7 @@ An event is an appointment in one of your [calendars](calendars). Events stay wh
 - Press {C}.
 - Or draw on the calendar and pick **Event**.
 
-Give it a title, a time (or tick **All day**), a **Calendar**, and optionally a **Colour**, **Location**, **Repeat** and **Notes**. {Ctrl+Enter} saves, {Esc} cancels.
+Give it a title, a time (or tick **All day**), a **Calendar**, and optionally a **Colour**, **Location**, **Repeat** and **Notes**. An event can end after midnight: an end before the start is on the next day. {Ctrl+Enter} saves, {Esc} cancels; with unsaved changes, Katlendar [asks first](blocks#the-editors).
 
 ## Repeat
 
@@ -18,7 +18,7 @@ Choose **Repeat**: every day, every weekday, every week, every month, every year
 
 ## Skip one time
 
-**Skip** keeps an event on the calendar, greyed, and lets other blocks go over it. The planner treats its time as free. Use it for the weekly meeting you will miss this once. **Unskip** brings it back.
+**Skip event** keeps an event on the calendar, greyed, and lets other blocks go over it. The planner treats its time as free. Use it for the weekly meeting you will miss this once. **Unskip event** brings it back.
 
 ## Delete
 

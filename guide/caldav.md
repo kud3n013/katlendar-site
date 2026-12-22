@@ -11,7 +11,7 @@ CalDAV is the open standard most calendar servers speak. Katlendar brings their 
 
 For Fastmail, Radicale, Baïkal, mailbox.org, iCloud and other servers.
 
-1. **Settings › Calendars**, under **Integrate your calendars**, click **CalDAV**.
+1. **Settings › Calendars**, at the top, click **CalDAV**.
 2. Fill in the server address, your user name and a password.
 3. Click **Connect**.
 

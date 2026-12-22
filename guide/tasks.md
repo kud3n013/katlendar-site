@@ -15,7 +15,7 @@ A **task** is something you have to do. It lives in the task panel until you tic
 
 | Field | What it is for |
 |---|---|
-| **Due** | The day it must be done by. The task panel groups tasks by it, and the [planner](planner) plans the soonest first. |
+| **Due** | The day it must be done by: type it, pick it with the calendar button, or click **Today** or **Tomorrow**. The task panel groups tasks by it, and the [planner](planner) plans the soonest first. |
 | **Priority** | High, medium, low or none. Shown as `!High` on the task. |
 | **Duration** | How long the whole task takes. The planner books this much time. |
 | **List** | The [task list](#task-lists) it belongs to. |
@@ -26,7 +26,7 @@ A **task** is something you have to do. It lives in the task panel until you tic
 | **Earliest start** | See [below](#earliest-start). |
 | **Flexible** | See [Flexible tasks](planner#flexible-tasks). |
 
-Click a task in the panel to see its details beside it: its list, due date, length, when it is planned, priority, tags and notes. Click its three dots, or right-click it and choose **Edit**, to open it. Tick its box to complete it.
+Click a task in the panel to see its details beside it: its list, due date, length, when it is planned, priority, tags and notes. Click its three dots, or right-click it and choose **Edit…**, to open it. Opening another task while one has unsaved changes [asks first](blocks#the-editors). Tick its box to complete it.
 
 Double-click a task's name to rename it right there: type the new name and press {Enter}, or {Esc} to keep the old one. Clicking elsewhere keeps what you typed.
 
@@ -81,10 +81,10 @@ Lists group tasks by area: *Work*, *Home*, *Errands*. **Inbox** is always there 
 
 Under **Settings › Task lists** you can:
 
-- Show or hide a list with the box in front of it.
-- Click its colour to change it; the list's colour can paint its tasks' blocks (see [Colours](tags#colours)).
+- Click a list's icon to change its colour and icon; the list's colour can paint its tasks' blocks (see [Colours](tags#colours)).
 - Rename it by editing its name.
 - Add a list: type a name and click **+ Add list**.
+- Remove a list: point at it and click **Remove**, or use **Remove** in the list's menu in the task panel. Its tasks are kept and go to your [default task list](#default-task-list), or to the Inbox if you removed the default one. A note says how many went where, and offers **Undo**.
 
 A list from a synced account (a [CalDAV](caldav) server or [Todoist](todoist)) syncs both ways. To stop syncing it, untick it under **Settings › Calendars**.
 

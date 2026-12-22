@@ -7,7 +7,7 @@ Works for personal accounts (Outlook.com, Hotmail, Live) and for work or school 
 
 ## Sign in
 
-1. Open **Settings › Calendars** and, under **Integrate your calendars**, click **Microsoft**.
+1. Open **Settings › Calendars** and, at the top, click **Microsoft**.
 2. Type your Microsoft address.
 3. Click **Sign in with Microsoft…**. Microsoft's own sign-in page opens in your browser.
 4. Sign in and click **Accept**. Katlendar asks only to read and change your calendars.

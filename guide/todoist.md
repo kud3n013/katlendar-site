@@ -8,7 +8,7 @@ Each Todoist project comes in as a [task list](tasks#task-lists), and stays in s
 ## Connect
 
 1. In Todoist, open **Settings › Integrations › Developer** and copy your **API token**.
-2. In Katlendar, **Settings › Calendars**, under **Integrate your calendars**, click **Todoist**.
+2. In Katlendar, **Settings › Calendars**, at the top, click **Todoist**.
 3. Paste the token and click **Connect**.
 
 The token is kept in your desktop's keyring. Anyone with it can read and change your tasks, so don't share it.

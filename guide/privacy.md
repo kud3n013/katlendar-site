@@ -42,12 +42,12 @@ Turn it off under **Settings › Info**.
 
 ## Send feedback
 
-**Send feedback** in the help (?) menu opens a form to report a problem, suggest an improvement or ask a question. Nothing is sent until you press **Send report**. Then what you wrote goes to `katlendar.date`, which emails it to the developer, together with:
+**Send feedback…** in the help (?) menu opens a form to report a problem, suggest an improvement or ask a question. Nothing is sent until you press **Send report**. Then what you wrote goes to `katlendar.date`, which emails it to the developer, together with:
 
 - the email address you gave, if any, so the developer can reply;
 - a picture, if you attached or pasted one;
 - if **Include technical details** is ticked: the Katlendar version, your operating system, your language and the view you were in.
 
-Never your calendars, events, tasks or accounts. Each report gets a reference such as `KAT-7F3M2Q`; quote it if you write again.
+Never your calendars, events, tasks or accounts. If you close the form with something you have not sent, it asks **Discard unsaved changes?** first. Each report gets a reference such as `KAT-7F3M2Q`; quote it if you write again.
 
 If the report can't be sent, your text stays in the form. You can copy it, open it as an email draft, or open it as a GitHub issue. GitHub issues are public, so leave out anything personal.
