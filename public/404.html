@@ -3,17 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Not found · Katlendar</title>
+<title>Nothing here · Katlendar</title>
+<meta name="description" content="This address has no page on katlendar.date.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/site.css">
 <style>
-  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fff; color: #1c1c1e; }
-  @media (prefers-color-scheme: dark) { body { background: #17171a; color: #e8e8ea; } a { color: #8ab4ff; } }
-  main { padding: 16px; text-align: center; }
+  main { position: relative; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 88px 24px; }
+  /* rows of "meow", standing still behind the card */
+  .meow { position: absolute; left: 50%; top: 50%; width: 2600px; height: 2200px; margin: -1100px 0 0 -1300px; overflow: hidden; transform: rotate(-15deg); color: var(--fill); font: 600 15px/34px var(--mono); word-spacing: 14px; user-select: none; }
+  .meow p { margin: 0; white-space: nowrap; }
+  .meow p:nth-child(3n+1) { padding-left: 37px; }
+  .meow p:nth-child(3n+2) { padding-left: 16px; }
+  .meow p:nth-child(4n) { margin-left: -22px; }
+  .card { position: relative; width: 100%; max-width: 560px; padding: 48px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .card img { width: 156px; }
+  h1 { margin: 18px 0 0; font-size: 40px; line-height: 1.12; letter-spacing: -.02em; }
+  .card p { margin: 18px 0 0; color: var(--muted); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  @media (max-width: 640px) {
+    main { padding: 56px 16px; }
+    .card { max-width: 340px; padding: 32px 24px; }
+    .card img { width: 120px; }
+    h1 { font-size: 32px; }
+    .buttons { flex-direction: column; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Nothing here</h1>
-  <p><a href="/">Katlendar's home page</a> · <a href="/download">Download</a></p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/cat.webp" width="472" height="322" alt="">Katlendar</a>
+    <nav aria-label="Main">
+      <a class="more" href="/#features">Features</a>
+      <a href="/guide/">Guide</a>
+      <a class="more" href="https://github.com/kud3n013/katlendar">Source code</a>
+      <a class="btn main" href="/#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="meow" aria-hidden="true"></div>
+  <div class="card">
+    <img src="/img/cat.webp" width="472" height="322" alt="">
+    <h1>Nothing here</h1>
+    <p>This address has no page. It may have been mistyped, or the page may have moved. The guide has a search for every topic.</p>
+    <div class="buttons">
+      <a class="btn main" href="/">Go to the home page</a>
+      <a class="btn" href="/guide/">Search the guide</a>
+    </div>
+  </div>
 </main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><img src="/img/cat.webp" width="472" height="322" alt="">Katlendar</a>
+      <p>A hobby project, free and open source under GPL&#8209;2.0. Icons by <a href="https://lucide.dev">Lucide</a>.</p>
+    </div>
+    <div>
+      <h2>Katlendar</h2>
+      <ul>
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#download">Download</a></li>
+        <li><a href="https://github.com/kud3n013/katlendar/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Help</h2>
+      <ul>
+        <li><a href="/guide/">Guide</a></li>
+        <li><a href="https://github.com/kud3n013/katlendar/issues">Report a problem</a></li>
+        <li><a href="https://github.com/kud3n013/katlendar">Source code</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/privacy/">Privacy statement</a></li>
+        <li><a href="/terms/">Terms of service</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function (field) {
+  for (var i = 0; i < 65; i++) {
+    var row = document.createElement("p");
+    row.textContent = Array(60).join("meow ");
+    field.appendChild(row);
+  }
+})(document.querySelector(".meow"));
+</script>
 </body>
 </html>
