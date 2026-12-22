@@ -1,0 +1,57 @@
+---
+title: AI agents and scripts
+description: Let Claude, Codex and other agents read and plan your calendar, and let scripts and widgets read it over HTTP.
+---
+
+Katlendar comes with two helpers beside the app: `katlendar-mcp`, which lets AI agents use your calendar, and `katlendar-cli`, for the terminal. Both work the way the window does. While Katlendar is open they go through it, so what they change shows at once and can be undone. While it is closed they read and write the saved data themselves.
+
+Set them up in **Settings › MCP**.
+
+## Agent
+
+Pick the agent you use, and the page shows what to give it:
+
+- **Claude Code**: a command to run once in a terminal. It adds Katlendar to every project. Start a new session afterwards.
+- **Claude Desktop**, **Codex** and **Google Antigravity**: a snippet to add to the agent's configuration file. The page shows where that file is. Restart the agent after saving it.
+
+Katlendar never edits these files itself. Copy puts the command or snippet on the clipboard.
+
+Once set up, ask the agent things like "what's on tomorrow?", "find me an hour for the report this week" or "move my open tasks to Monday". It can read your agenda, tasks, calendars and lists, find free time, create, rename, move, tick and delete events and tasks, and plan tasks into your frames. A change it makes is one you can undo in the window.
+
+> [!note] An agent sees the titles, times, places and notes of what it reads. Agents that run in the cloud send what they read to their service.
+
+## Local HTTP API
+
+For scripts and desktop widgets that can't use MCP. While it is on, Katlendar answers `GET` requests on `127.0.0.1`, this computer only, with your events, tasks, calendars and lists in JSON. Nothing can be changed through it.
+
+### Serve the local HTTP API
+
+Turns the API on. It runs while Katlendar is open, also while the window is in the tray. To serve it without the window, run `katlendar-cli serve` in a terminal.
+
+### Port
+
+The port the API listens on, `7841` unless you change it. Change it when another program uses that port. `katlendar-cli serve --port 9000` picks one for the terminal server.
+
+### Token
+
+Every request but `/v1/health` sends the token from the file the settings page names, beside your data. On Linux:
+
+```bash
+curl -H "Authorization: Bearer $(cat ~/.local/share/katlendar/api-token)" http://127.0.0.1:7841/v1/agenda
+```
+
+The token is made the first time the API starts. Anyone who can read it can read your calendar, so keep it out of shared folders and scripts you publish. To change it, delete the file and turn the API off and on again.
+
+A web page can't read the API, even one open on this computer: requests from browsers are refused.
+
+### Requests
+
+| Request | Answers with |
+|---|---|
+| `/v1/health` | `{"ok": true, "version": …}`, no token needed |
+| `/v1/agenda?from=2026-12-22&days=7` | the events of those days. `from` is today unless given, `days` 1 to 366, 1 unless given |
+| `/v1/tasks?list=<id>&open=false` | tasks. Only open ones unless `open=false`; all lists unless `list` is given |
+| `/v1/collections` | your calendars and task lists, with their ids and colours |
+| `/v1/free-time?from=2026-12-22T09:00&minutes=60` | when the next free time of that length starts, or `null` when there is none in the planner's reach |
+
+A wrong value answers `400` with an `error` that says which. A missing or wrong token answers `401`.

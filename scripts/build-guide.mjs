@@ -23,7 +23,7 @@ const NAV = [
   ["Planning", ["frames", "planner"]],
   ["Accounts", ["accounts", "google-calendar", "microsoft-365", "caldav", "proton", "todoist", "subscriptions"]],
   ["Customise", ["settings-general", "appearance", "shortcuts"]],
-  ["Reference", ["command-bar", "privacy", "glossary"]],
+  ["Reference", ["command-bar", "mcp", "privacy", "glossary"]],
 ];
 
 // Pages and headings the app links to (src/guide.rs). Settings rows link to
@@ -44,6 +44,7 @@ const REQUIRED = {
   "settings-general": ["Move task due date", "Automatically assign due dates", "Default block length", "Time format", "First day of the week", "Initial calendar view", "Time grid start", "Time grid end", "Time display resolution", "Time dragging resolution", "Limit events per day", "Undo grace period", "Show weekends", "Dim past events", "Show completed tasks", "Show scheduled tasks in the list", "Due dates on the calendar", "Close to tray"],
   appearance: ["Theme", "Task panel position", "Font", "Size", "Main colour", "Animations"],
   privacy: ["Check for updates"],
+  mcp: ["Agent", "Local HTTP API", "Serve the local HTTP API", "Port", "Token"],
 };
 
 function href(target) {
