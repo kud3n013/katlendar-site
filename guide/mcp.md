@@ -12,7 +12,9 @@ Set them up in **Settings › MCP**.
 Pick the agent you use, and the page shows what to give it:
 
 - **Claude Code**: a command to run once in a terminal. It adds Katlendar to every project. Start a new session afterwards.
-- **Claude Desktop**, **Codex** and **Google Antigravity**: a snippet to add to the agent's configuration file. The page shows where that file is. Restart the agent after saving it.
+- **Claude Desktop**, **Codex**, **Cursor**, **Google Antigravity** and **Hermes**: a snippet to add to the agent's configuration file. The page shows where that file is. Restart the agent after saving it.
+
+Another agent works too if it can start a local MCP server: give it the path of `katlendar-mcp` as the command, with no arguments.
 
 Katlendar never edits these files itself. Copy puts the command or snippet on the clipboard.
 
