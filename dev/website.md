@@ -10,13 +10,15 @@ The website lives in its own repo, `kud3n013/katlendar-site`. The app repo's `si
 | Path | What it is |
 |---|---|
 | `public/` | the pages, served as they are: the home page, `privacy/`, `terms/`, `404.html` |
+| `public/site.css` | the look of every page: colours, type, buttons, header and footer |
 | `public/_redirects` | sends `/help/google` and `/help/microsoft` on to the guide |
 | `public/_headers` | security headers, and the JSON type of the `.well-known` file |
 | `public/.well-known/` | `microsoft-identity-association.json` (see [Integrations](integrations)) |
 | `guide/` | the guide, one Markdown page each |
 | `dev/` | this manual, one Markdown page each |
 | `scripts/build-guide.mjs`, `scripts/build-dev.mjs` | turn them into HTML |
-| `scripts/markdown.mjs`, `scripts/guide.css` | the Markdown and the look both builds share |
+| `scripts/shell.mjs` | the header and footer every page has |
+| `scripts/markdown.mjs`, `scripts/guide.css` | the Markdown both builds share, and what both add to `site.css` |
 | `src/worker.js` | the script that answers the release and feedback addresses |
 | `wrangler.jsonc`, `wrangler.dev.jsonc` | the two Workers' settings |
 
@@ -59,6 +61,14 @@ node scripts/build-guide.mjs && npx wrangler dev
 node scripts/build-dev.mjs && npx wrangler dev --config wrangler.dev.jsonc
 ```
 
+## One look
+
+Every page has the same header, footer, colours and buttons, on both addresses. The colours are the app's own, from its `docs/design.md`; check that text keeps a contrast of at least 4.5 to 1 when you change one. There are no web fonts, frameworks, trackers or files from other sites.
+
+The guide and this manual get their header and footer from `scripts/shell.mjs`. The home page, the legal pages and the 404 page are written by hand and hold a copy, and `scripts/build-guide.mjs` stops when a copy differs.
+
+The home page's version, date and file sizes come from `/releases.json`. Its download buttons use `/download/<system>`, so they work without it. The README says how its pictures are made.
+
 ## Addresses that never break
 
 Installed copies of the app call addresses on katlendar.date, and keep calling them for years. The README's first table lists every one: what it does and what uses it. **Never remove one.** You may change where it points.
@@ -78,7 +88,7 @@ The guide at `/guide/` explains every feature to the people who use katlendar. E
 
 The build stops on a link to a missing page, heading or picture, and on a missing heading the app links to (see [Guide links](guide-links)).
 
-Pictures come from the app's `--screenshot` (see [Testing](testing#screenshots)). They are cropped with ffmpeg and saved as WebP in `public/guide/img/`.
+Pictures come from the app's `--screenshot` (see [Testing](testing#screenshots)). They are cropped with ffmpeg and saved as WebP in `public/guide/img/`. Dark mode shows `<name>-dark.webp` where there is one.
 
 A change people can see in the app also needs its guide page updated.
 

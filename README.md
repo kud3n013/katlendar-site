@@ -30,12 +30,14 @@ If the app gains a new link, add its address to this table and to the app's `CLA
 ## Layout
 
 - `public/`: the pages, served as they are. `_redirects` sends the help addresses on and `_headers` adds security headers.
+- `public/site.css`: the look of every page: colours, type, buttons, header and footer. The colours come from the app's `docs/design.md`.
+- `scripts/shell.mjs`: the header, the footer and two small scripts. The guide and the manual are built with them. The pages written by hand (home, privacy, terms, 404) hold the same header and footer, and the guide's build stops when one differs: change `shell.mjs` first, then copy the result into those four pages.
 - `guide/`: the guide, one Markdown page each. `scripts/build-guide.mjs` turns it into `public/guide/` (not kept in git); the pictures live in `public/guide/img/`.
 - `src/worker.js`: `/releases.json`, `/download*`, `/api/feedback` and `/issues/new`
 - `wrangler.jsonc`: the Worker's settings
 - `dev/`: the developer manual, one Markdown page each. `scripts/build-dev.mjs` turns it into `public-dev/` (not kept in git), which a second Worker serves on dev.katlendar.date.
 - `wrangler.dev.jsonc`: the second Worker's settings. It only serves files.
-- `scripts/markdown.mjs`: the Markdown both builds share. `scripts/guide.css` is the look both share.
+- `scripts/markdown.mjs`: the Markdown both builds share. `scripts/guide.css` is what both add to `public/site.css`.
 
 ## Run it locally
 
@@ -61,7 +63,22 @@ npx wrangler dev --config wrangler.dev.jsonc
 
 Each page in `guide/` starts with a `title` and `description`, and must be listed in `NAV` in `scripts/build-guide.mjs`. Besides plain Markdown it understands `> [!tip]`, `> [!note]` and `> [!warning]` callouts, `{Ctrl+T}` for keys, a term followed by a `: meaning` line, and links to other pages written as `page#heading`. The build stops on a link to a missing page, heading or picture.
 
-Pictures are taken from the app with `KATLENDAR_SHOW_SETTINGS=… cargo run -- --screenshot` (see the app's `src/testaid.rs`), cropped and marked with ffmpeg, and saved as WebP in `public/guide/img/`.
+Pictures are taken from the app with `KATLENDAR_SHOW_SETTINGS=… cargo run -- --screenshot` (see the app's `src/testaid.rs`), cropped and marked with ffmpeg, and saved as WebP in `public/guide/img/`. The build reads each picture's size, and dark mode shows `<name>-dark.webp` where there is one.
+
+## The home page
+
+The download buttons lead to `/download/<system>`, so they work with no script. A small script reads `/releases.json` for the version, the date and the file sizes, and offers the visitor's own system first. A phone or tablet keeps the button that leads to the downloads. When the list can't be read, the page only leaves those details out.
+
+The pictures in `public/img/` are parts of the app's window, taken with `--screenshot` and its sample data on a display at double scale:
+
+| Files | What | Window |
+|---|---|---|
+| `window-*.webp`, `window-*-2x.webp` | the whole window | 1280 × 786 |
+| `window-phone-*.webp` | the same at a phone's width | 440 × 605, `KATLENDAR_DAYS=2` |
+| `tasks-*.webp` | the top of the task panel | cut from the whole window |
+| `frames-*.webp`, `frames-phone-*.webp` | weekdays with a frame | 1130 × 590, `KATLENDAR_DAYS=4`, cut |
+
+Each comes in light and dark. `share.png` is what other sites show beside a link. Retake them together with the guide's `window.webp` and `window-dark.webp`, so the site shows one version of the app.
 
 ## Writing the developer manual
 

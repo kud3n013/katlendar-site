@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { slug, esc, inline as inl, parse as prs } from "./markdown.mjs";
+import { header, footer, foldScript, searchScript } from "./shell.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "guide");
@@ -21,7 +22,7 @@ const NAV = [
   ["Calendar", ["views", "events", "blocks", "calendars", "places"]],
   ["Tasks", ["tasks", "quick-add", "tags"]],
   ["Planning", ["frames", "planner"]],
-  ["Accounts", ["accounts", "google-calendar", "microsoft-365", "caldav", "proton", "todoist", "subscriptions"]],
+  ["Accounts", ["accounts", "google-calendar", "microsoft-365", "caldav", "proton", "todoist", "clickup", "subscriptions"]],
   ["Customise", ["settings-general", "appearance", "shortcuts"]],
   ["Reference", ["command-bar", "mcp", "privacy", "glossary"]],
 ];
@@ -60,7 +61,32 @@ export { slug };
 const inline = (t) => inl(t, href);
 const parse = (md) => prs(md, href);
 
-const css = readFileSync(join(root, "scripts", "guide.css"), "utf8");
+const css = ["public/site.css", "scripts/guide.css"].map((f) => readFileSync(join(root, f), "utf8")).join("");
+
+// A picture's width and height, out of its WebP header.
+function sizeOf(file) {
+  const b = readFileSync(file);
+  switch (b.toString("latin1", 12, 16)) {
+    case "VP8 ": return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    case "VP8L": { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+    case "VP8X": return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+    default: throw new Error(`${file} is not a WebP picture`);
+  }
+}
+
+// Gives each picture its size, so the page does not jump when it arrives.
+// Where there is a <name>-dark.webp beside it, dark mode shows that one.
+function pictures(html) {
+  let first = true;
+  return html.replace(/<img src="\/guide\/img\/([^"]+)\.webp"([^>]*)>/g, (_, name, rest) => {
+    const [w, h] = sizeOf(join(out, "img", `${name}.webp`));
+    if (first) rest = rest.replace(' loading="lazy"', "");
+    first = false;
+    const img = `<img src="/guide/img/${name}.webp" width="${w}" height="${h}"${rest}>`;
+    if (!existsSync(join(out, "img", `${name}-dark.webp`))) return img;
+    return `<picture><source media="(prefers-color-scheme: dark)" srcset="/guide/img/${name}-dark.webp">${img}</picture>`;
+  });
+}
 
 function layout(page, all) {
   const { name, fm, html, headings } = page;
@@ -68,66 +94,54 @@ function layout(page, all) {
   const idx = flat.indexOf(name);
   const prev = all[flat[idx - 1]];
   const next = all[flat[idx + 1]];
-  const nav = NAV.map(([group, ps]) => `<div class="group"><h4>${group}</h4><ul>${ps.map((p) => `<li><a href="${href(p)}"${p === name ? ' aria-current="page"' : ""}>${esc(all[p].fm.title)}</a></li>`).join("")}</ul></div>`).join("");
+  const nav = NAV.map(([group, ps]) => `<div class="group"><h2>${group}</h2><ul>${ps.map((p) => `<li><a href="${href(p)}"${p === name ? ' aria-current="page"' : ""}>${esc(all[p].fm.title)}</a></li>`).join("")}</ul></div>`).join("");
   const toc = headings.filter((h) => h.level === 2);
   const title = name === "index" ? "Katlendar guide" : `${fm.title} · Katlendar guide`;
+  const description = esc(fm.description ?? "");
+  const address = `https://katlendar.date${href(name)}`;
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(fm.description ?? "")}">
-<link rel="icon" href="/img/icon.png">
-<link rel="canonical" href="https://katlendar.date${href(name)}">
+<meta name="description" content="${description}">
+<link rel="canonical" href="${address}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Katlendar">
+<meta property="og:url" content="${address}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="https://katlendar.date/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/icon.png">
 <style>${css}</style>
 </head>
 <body>
-<header class="top">
-  <button class="menu" aria-label="Show pages" onclick="document.body.classList.toggle('nav-open')">☰</button>
-  <a class="brand" href="/"><img src="/img/icon.png" alt="">Katlendar</a>
-  <a class="section" href="/guide/">Guide</a>
-  <div class="search"><input id="q" type="search" placeholder="Search the guide" autocomplete="off" aria-label="Search the guide"><ul id="results" hidden></ul></div>
-  <a class="dl" href="/download">Download</a>
-</header>
+${header({ current: "guide", wide: true })}
 <div class="shell">
-  <nav class="side" aria-label="Guide pages">${nav}</nav>
-  <main>
+  <div class="side">
+    <details class="fold" open>
+      <summary>Search and all guide pages</summary>
+      <div class="search"><label for="q">Search the guide</label><input id="q" type="search" autocomplete="off"><ul id="results" hidden></ul></div>
+      <nav aria-label="Guide pages">${nav}</nav>
+    </details>
+    ${foldScript}
+  </div>
+  <main id="main" tabindex="-1">
     <article>
       <h1>${esc(fm.title)}</h1>
       ${fm.description && name !== "index" ? `<p class="lede">${inline(fm.description)}</p>` : ""}
-      ${html}
+      ${pictures(html)}
     </article>
-    <nav class="pager">${prev ? `<a class="prev" href="${href(prev.name)}"><span>Previous</span>${esc(prev.fm.title)}</a>` : "<span></span>"}${next ? `<a class="next" href="${href(next.name)}"><span>Next</span>${esc(next.fm.title)}</a>` : ""}</nav>
+    <nav class="pager" aria-label="Previous and next page">${prev ? `<a class="prev" href="${href(prev.name)}"><span>Previous</span>${esc(prev.fm.title)}</a>` : ""}${next ? `<a class="next" href="${href(next.name)}"><span>Next</span>${esc(next.fm.title)}</a>` : ""}</nav>
     <p class="edit"><a href="https://github.com/kud3n013/katlendar-site/edit/main/guide/${name}.md">Improve this page on GitHub</a></p>
   </main>
-  <aside class="toc">${toc.length > 1 ? `<h4>On this page</h4><ul>${toc.map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join("")}</ul>` : ""}</aside>
+  ${toc.length > 1 ? `<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul>${toc.map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join("")}</ul></nav>` : ""}
 </div>
-<script>
-(function () {
-  var q = document.getElementById("q"), list = document.getElementById("results"), data;
-  function show() {
-    var t = q.value.trim().toLowerCase();
-    if (!t) { list.hidden = true; return; }
-    var go = function () {
-      // a match in the name itself first, at its start before inside it, then a match in its page's name
-      var rank = function (d) { var i = d.t.toLowerCase().indexOf(t); return i === 0 ? (d.p ? 1 : 0) : i > 0 ? 2 : 3; };
-      var hits = data.filter(function (d) { return (d.t + " " + d.p).toLowerCase().indexOf(t) >= 0; })
-        .map(function (d, i) { return [rank(d), i, d]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; })
-        .map(function (x) { return x[2]; }).slice(0, 10);
-      list.innerHTML = hits.length ? hits.map(function (d) { return '<li><a href="' + d.u + '">' + d.t.replace(/</g, "&lt;") + "<span>" + d.p.replace(/</g, "&lt;") + "</span></a></li>"; }).join("") : '<li class="none">Nothing found</li>';
-      list.hidden = false;
-    };
-    if (data) go(); else fetch("/guide/search.json").then(function (r) { return r.json(); }).then(function (d) { data = d; go(); });
-  }
-  q.addEventListener("input", show);
-  q.addEventListener("keydown", function (e) { if (e.key === "Enter") { var a = list.querySelector("a"); if (a) location.href = a.href; } if (e.key === "Escape") { q.value = ""; list.hidden = true; } });
-  document.addEventListener("keydown", function (e) { if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
-  document.addEventListener("click", function (e) { if (!e.target.closest(".search")) list.hidden = true; });
-  var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (target) target.classList.add("flash");
-})();
-</script>
+${footer({ wide: true })}
+${searchScript("/guide/search.json")}
 </body>
 </html>
 `;
@@ -157,6 +171,12 @@ for (const p of Object.values(pages)) {
     else if (a && !target.headings.some((h) => h.id === a)) errors.push(`${p.name}.md links to missing heading ${n}#${a}`);
   }
   for (const m of p.html.matchAll(/src="\/guide\/img\/([^"]+)"/g)) if (!existsSync(join(out, "img", m[1]))) errors.push(`${p.name}.md uses missing image ${m[1]}`);
+}
+// the pages written by hand hold the same header and footer as the guide
+for (const f of ["index.html", "404.html", "privacy/index.html", "terms/index.html"]) {
+  const page = readFileSync(join(root, "public", f), "utf8");
+  if (!page.includes(header())) errors.push(`public/${f} has another header than scripts/shell.mjs`);
+  if (!page.includes(footer())) errors.push(`public/${f} has another footer than scripts/shell.mjs`);
 }
 if (errors.length) {
   console.error(errors.join("\n"));

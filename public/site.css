@@ -1,0 +1,142 @@
+/* The look every page shares: colours, type, buttons, header and footer.
+   The home page, the legal pages and the 404 page link to this file. The
+   guide and the developer manual have it built in, with scripts/guide.css.
+   The colours come from the app's own docs/design.md. */
+:root {
+  --bg: #ffffff; --rail: #f7f7f7; --fill: #f0f0f2; --fill-hover: #e6e6ea;
+  --line: #e1e0e0; --edge: #8a8d92; --text: #1f2328; --muted: #6a6d71;
+  --accent: #625efc; --accent-hover: #504be6; --link: #5652e8; --soft: #efeffe;
+  --tip: #17724e; --tip-bg: #edf7f2; --warn: #8a5200; --warn-bg: #fdf4e7;
+  --shadow: 0 8px 28px rgba(0, 0, 0, .12);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #222222; --rail: #1c1c1c; --fill: #34343a; --fill-hover: #404047;
+    --line: #3a3a3a; --edge: #75757b; --text: #f4f4f5; --muted: #9c9ba6;
+    --link: #a5a3ff; --soft: #2f2e4a;
+    --tip: #5fd6a4; --tip-bg: #1f2f28; --warn: #f0b75c; --warn-bg: #332a1c;
+    --shadow: 0 8px 28px rgba(0, 0, 0, .36);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+code { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.wide { max-width: 1272px; }
+
+.skip { position: absolute; left: 16px; top: -80px; z-index: 20; padding: 12px 18px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; }
+.skip:focus { top: 8px; color: #fff; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px;
+  border-radius: 8px; background: var(--fill); color: var(--text);
+  font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none;
+}
+.btn:hover { background: var(--fill-hover); color: var(--text); }
+.btn.main { background: var(--accent); color: #fff; }
+.btn.main:hover { background: var(--accent-hover); color: #fff; }
+.btn:focus-visible { border-radius: 8px; }
+
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-size: 18px; font-weight: 700; text-decoration: none; }
+.brand img { width: 37px; height: 25px; }
+.top nav { display: flex; align-items: center; gap: 28px; }
+.top nav a { display: flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 15px; text-decoration: none; white-space: nowrap; }
+.top nav a:hover { color: var(--text); }
+.top nav a[aria-current] { color: var(--text); font-weight: 600; }
+.top nav .btn { padding: 0 16px; color: #fff; }
+.top nav .btn:hover { color: #fff; }
+
+.foot { margin-top: auto; border-top: 1px solid var(--line); background: var(--rail); font-size: 15px; }
+.foot .wrap { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 48px; padding-bottom: 56px; }
+.foot p { max-width: 380px; margin: 8px 0 0; color: var(--muted); }
+.foot p a { color: inherit; }
+.foot h2 { margin: 0 0 4px; font-size: 14px; line-height: 1.6; font-weight: 600; letter-spacing: 0; }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li { margin: 0; }
+.foot li a { display: inline-block; padding: 3px 0; color: var(--muted); text-decoration: none; }
+.foot li a:hover, .foot p a:hover { color: var(--text); text-decoration: underline; }
+
+/* A list that folds away on a phone and always shows beside the page on a
+   wide screen (the guide's pages, the contents of the legal pages). */
+.fold > summary { display: none; }
+@media (max-width: 860px) {
+  .fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary::after { content: ""; width: 9px; height: 9px; margin: 0 5px 5px 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .fold[open] > summary::after { margin: 5px 5px 0 0; transform: rotate(225deg); }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .top .wrap { gap: 12px; min-height: 60px; }
+  .top nav { gap: 16px; }
+  .top nav .more { display: none; }
+  .foot .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding-top: 32px; padding-bottom: 40px; }
+  .foot .wrap > :first-child { grid-column: 1 / -1; }
+  .foot li a { display: flex; align-items: center; min-height: 44px; padding: 0; }
+}
+
+@media (max-width: 380px) {
+  .brand { gap: 7px; font-size: 16px; }
+  .brand img { width: 30px; height: 20px; }
+  .top .wrap { gap: 8px; }
+  .top nav { gap: 10px; }
+  .top nav .btn { padding: 0 10px; }
+}
+
+/* Privacy statement and terms: the contents beside the text, or folded
+   above it on a phone. */
+.legal { display: grid; grid-template-columns: 264px minmax(0, 680px); column-gap: 88px; padding-top: 64px; padding-bottom: 96px; }
+.legal > * { grid-column: 2; min-width: 0; }
+.legal h1 { margin: 0; font-size: 44px; line-height: 1.12; letter-spacing: -.02em; }
+.legal .meta { margin: 10px 0 14px; color: var(--muted); }
+.legal h2 { margin: 44px 0 0; font-size: 24px; line-height: 1.3; letter-spacing: -.01em; scroll-margin-top: 16px; }
+.legal h3 { margin: 28px 0 0; font-size: 19px; line-height: 1.35; }
+.legal p, .legal ul { margin: 14px 0 0; }
+.legal ul { padding-left: 22px; }
+.legal li { margin: 6px 0 0; }
+.legal > p, .legal > ul { overflow-wrap: break-word; }
+.legal .summary { margin-top: 14px; padding: 22px 26px; border: 1px solid var(--line); border-radius: 12px; background: var(--rail); }
+.legal .summary > :first-child, .legal .summary li:first-child { margin-top: 0; }
+.legal code { padding: 1px 5px; border-radius: 5px; background: var(--fill); }
+.legal .anchor { margin-left: 8px; color: var(--muted); font-weight: 400; text-decoration: none; opacity: 0; }
+.legal h2:hover .anchor, .legal .anchor:focus-visible { opacity: 1; }
+.legal .toc { grid-column: 1; grid-row: 1 / span 300; align-self: start; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 15px; line-height: 1.45; }
+.legal .toc > details > summary { display: flex; padding-bottom: 8px; font-size: 15px; font-weight: 600; list-style: none; }
+.legal .toc summary h2 { margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; letter-spacing: 0; }
+.legal .toc ol { margin: 0; padding-left: 26px; }
+.legal .toc li { margin: 0; padding-left: 4px; }
+.legal .toc li::marker { color: var(--muted); }
+.legal .toc a { display: block; padding: 4px 0; color: var(--muted); text-decoration: none; }
+.legal .toc a:hover { color: var(--text); text-decoration: underline; }
+.legal .table { margin-top: 16px; overflow-x: auto; }
+.legal table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.legal th, .legal td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.legal th { font-weight: 600; }
+.legal td code { overflow-wrap: break-word; }
+@media (min-width: 861px) { .legal .toc summary { pointer-events: none; } }
+@media (max-width: 1040px) { .legal { grid-template-columns: 220px minmax(0, 1fr); column-gap: 48px; } }
+@media (max-width: 860px) {
+  .legal { display: block; padding-top: 36px; padding-bottom: 56px; }
+  .legal h1 { font-size: 34px; }
+  .legal h2 { margin-top: 36px; font-size: 21px; }
+  .legal .summary { padding: 18px; }
+  .legal .toc { position: static; max-height: none; margin-top: 24px; border: solid var(--line); border-width: 1px 0; font-size: 16px; }
+  .legal .toc > details > summary { min-height: 48px; padding: 0; font-size: 16px; }
+  .legal .toc ol { padding-bottom: 8px; }
+  .legal .toc a { padding: 10px 0; }
+}
+@media print { .top, .foot, .skip, .toc { display: none; } .legal { display: block; } }

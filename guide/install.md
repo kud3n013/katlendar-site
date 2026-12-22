@@ -19,7 +19,11 @@ Windows may warn that the app comes from an unknown publisher. Click **More info
 
 1. Get the **.dmg** from the [download page](/download).
 2. Open it and drag **Katlendar** into **Applications**.
-3. The first time, right-click Katlendar in Applications and choose **Open**, then **Open** again. After that it starts like any other app.
+3. Double-click Katlendar in Applications. The first time, macOS blocks it, because the app is not notarised by Apple yet. Close that message.
+4. Open **System Settings**, click **Privacy & Security**, scroll down to **Security** and click **Open Anyway**. The button is there for about an hour after you tried to open the app.
+5. macOS asks once more. Confirm it, with your login password if it wants that. After that Katlendar starts like any other app.
+
+Apple describes these steps in [Safely open apps on your Mac](https://support.apple.com/en-us/102445).
 
 ## Linux
 

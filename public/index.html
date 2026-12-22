@@ -3,357 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Katlendar — calendar and task planner</title>
-<meta name="description" content="A fast, local-first desktop calendar and task planner for Linux, Windows and macOS. One binary, one data file, no account.">
-<meta property="og:title" content="Katlendar">
-<meta property="og:description" content="A fast, local-first desktop calendar and task planner.">
-<meta property="og:image" content="img/week-light.png">
-<link rel="icon" type="image/png" href="img/icon.png">
+<title>Katlendar: calendar and task planner for Linux, Windows and macOS</title>
+<meta name="description" content="A desktop calendar and task planner that keeps your calendars and to-do list side by side. Free and open source, with no account. Syncs with Google, Microsoft, Nextcloud, Proton, Todoist and ClickUp.">
+<link rel="canonical" href="https://katlendar.date/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Katlendar">
+<meta property="og:url" content="https://katlendar.date/">
+<meta property="og:title" content="Katlendar: your calendar and tasks, in one window">
+<meta property="og:description" content="A desktop calendar and task planner for Linux, Windows and macOS. Free and open source, with no account.">
+<meta property="og:image" content="https://katlendar.date/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Katlendar's cat beside its name, above the app's week view">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/site.css">
 <style>
-  :root {
-    --bg: #fbfbfd;
-    --surface: #ffffff;
-    --surface-2: #f2f2f7;
-    --text: #1c1c24;
-    --muted: #62626f;
-    --border: #e3e3ea;
-    --accent: #625efc;
-    --accent-soft: #ecebff;
-    --accent-text: #ffffff;
-    --shadow: 0 1px 2px rgba(20, 20, 40, .06), 0 12px 40px rgba(20, 20, 40, .10);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141419;
-      --surface: #1c1c23;
-      --surface-2: #23232c;
-      --text: #ececf2;
-      --muted: #a0a0ae;
-      --border: #30303b;
-      --accent: #7f7cff;
-      --accent-soft: #26254a;
-      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 40px rgba(0, 0, 0, .45);
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
-  }
-  a { color: var(--accent); }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  h1 { font-size: 60px; line-height: 1.08; letter-spacing: -.025em; }
+  h2 { font-size: 36px; line-height: 1.18; letter-spacing: -.015em; }
+  h3 { font-size: 20px; line-height: 1.3; font-weight: 600; }
+  p { margin: 0; text-wrap: pretty; }
+  main p { color: var(--muted); }
+  main p strong { color: var(--text); font-weight: 600; }
+  main ul { list-style: none; margin: 0; padding: 0; }
+  .nowrap { white-space: nowrap; }
+  .shot { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  .more-link { display: inline-block; font-size: 16px; font-weight: 600; }
 
-  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
-  .brand img { width: 32px; height: 32px; }
-  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
-  nav a:hover { color: var(--text); }
+  .hero { padding-top: 80px; }
+  .hero .words { max-width: 680px; }
+  .hero .lede { margin-top: 24px; font-size: 20px; line-height: 1.55; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .hero .status { margin-top: 24px; font-size: 15px; }
+  .window { position: relative; margin-top: 56px; }
+  .window .cat { position: absolute; z-index: 1; right: 72px; bottom: 100%; width: 208px; margin-bottom: -19px; }
+  .window .shot { border-radius: 12px; box-shadow: var(--shadow); }
 
-  .hero { position: relative; isolation: isolate; text-align: center; padding: 48px 0 32px; }
-  /* Tilted rows of "meow" drifting behind the hero; they light up near the pointer. */
-  #meow {
-    position: absolute; top: -90px; height: calc(100% + 130px); z-index: -1; pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 70%, transparent);
-            mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 70%, transparent);
+  .part { padding-top: 120px; }
+  .part > h2 + *, .part > .intro + * { margin-top: 40px; }
+  .intro { max-width: 680px; }
+  .intro p { margin-top: 10px; }
+
+  .pair { display: flex; gap: 32px; }
+  .pair > div { min-width: 0; }
+  /* as wide as their pictures' shapes ask, so both are as tall */
+  .pair > :first-child { flex: 1 1 0; }
+  .pair > :last-child { flex: 1.4845 1 0; }
+  .pair h3 { margin-top: 20px; }
+  .pair p { max-width: 480px; margin: 8px 0; }
+
+  .line { display: flex; flex-wrap: wrap; gap: 28px 24px; margin-bottom: 36px; }
+  .line li { flex: 1 1 auto; }
+  .line code { display: block; padding-bottom: 10px; border-bottom: 2px solid var(--accent); font-size: 24px; line-height: 1.5; white-space: nowrap; }
+  .line span { display: block; margin-top: 10px; color: var(--muted); font-size: 15px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 32px; }
+  .grid p { margin-top: 6px; font-size: 16px; }
+  .list li { padding-top: 18px; border-top: 1px solid var(--line); }
+  .list h3 { font-size: 18px; line-height: 1.35; }
+  .list h3 a, .sync th a { color: var(--text); text-decoration-color: var(--edge); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .list h3 a:hover, .sync th a:hover { color: var(--link); text-decoration-color: currentColor; }
+
+  .band { margin-top: 120px; border: solid var(--line); border-width: 1px 0; background: var(--rail); }
+  .band .wrap { padding-top: 88px; padding-bottom: 88px; }
+  .sides { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 72px; margin-bottom: 72px; }
+  .sync { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 16px; line-height: 1.45; text-align: left; }
+  .sync th, .sync td { padding: 13px 12px 13px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .sync thead th { color: var(--muted); font-size: 14px; font-weight: 400; }
+  .sync tbody th { width: 46%; font-weight: 600; }
+  .sync td { color: var(--muted); }
+  .access h2 { font-size: 24px; line-height: 1.25; }
+  .access p { margin-top: 16px; }
+  .access .btn { margin-top: 20px; }
+
+  #download { padding-top: 112px; padding-bottom: 120px; }
+  #download code { color: var(--text); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .card { padding: 28px; border: 1px solid var(--line); border-radius: 12px; }
+  .card.yours { padding: 27px; border: 2px solid var(--accent); }
+  .card h3 { font-size: 22px; font-weight: 700; }
+  .card p { font-size: 15px; }
+  .card .btn { display: flex; margin-top: 16px; }
+  .card .about { margin-top: 6px; font-size: 14px; }
+  .card .help { margin-top: 16px; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 28px; font-size: 16px; font-weight: 600; }
+  .links a { display: flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 960px) {
+    h1 { font-size: 50px; }
+    .grid, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sides { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+    .window .cat { right: 40px; width: 160px; margin-bottom: -15px; }
   }
-  .hero .logo { width: 112px; height: 112px; margin: 0 auto 16px; }
-  .badge {
-    display: inline-block; padding: 3px 10px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent);
-    font-size: 13px; font-weight: 600; letter-spacing: .02em; margin-bottom: 14px;
-  }
-  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em; }
-  .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
-  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px;
-    font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--border);
-    background: var(--surface); color: var(--text);
-  }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-  .btn:hover { filter: brightness(1.06); }
-  .small { font-size: 14px; color: var(--muted); margin-top: 12px; }
-
-  .shot {
-    margin: 40px auto 0; border-radius: 14px; overflow: hidden;
-    border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--surface);
-  }
-  .shot img { width: 100%; height: auto; }
-  .theme-dark { display: none; }
-  @media (prefers-color-scheme: dark) {
-    .theme-light { display: none; }
-    .theme-dark { display: block; }
-  }
-
-  section { padding: 64px 0 0; }
-  h2 { font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -.01em; margin: 0 0 8px; text-align: center; }
-  .sub { text-align: center; color: var(--muted); margin: 0 auto 32px; max-width: 620px; }
-
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
-  .card h3 { margin: 0 0 6px; font-size: 17px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .card code, .note code {
-    background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: 13.5px;
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere;
-  }
-
-  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  @media (max-width: 640px) { .gallery { grid-template-columns: 1fr; } }
-  figure { margin: 0; }
-  figure .shot { margin: 0; }
-  figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
-
-  .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .dl h3 { display: flex; align-items: center; gap: 8px; }
-  .dl ul { list-style: none; margin: 10px 0 0; padding: 0; }
-  .dl li { margin: 6px 0; }
-  .dl li a { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
-  .dl li a:hover { text-decoration: underline; }
-  .dl .hint { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
-  .note {
-    margin-top: 20px; padding: 14px 18px; border-radius: 12px;
-    background: var(--accent-soft); color: var(--text); font-size: 15px;
-  }
-
-  footer { margin-top: 72px; padding: 28px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
-
-  @media (max-width: 560px) {
-    nav a:not(:last-child) { display: none; }
-    .hero { padding-top: 24px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 38px; }
+    h2 { font-size: 27px; }
+    .hero { padding-top: 40px; }
+    .hero .lede { margin-top: 18px; font-size: 18px; }
+    .buttons, .hero .status { margin-top: 18px; }
+    .window { margin-top: 72px; }
+    .window .cat { right: 18px; width: 94px; margin-bottom: -9px; }
+    .window .shot { border-radius: 8px; }
+    .part { padding-top: 60px; }
+    .part > h2 + *, .part > .intro + * { margin-top: 28px; }
+    .pair { flex-direction: column; gap: 48px; }
+    .line { display: block; margin-bottom: 20px; }
+    .line li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .line code { padding: 0; border: 0; font-size: 17px; }
+    .line span { margin: 0; text-align: right; }
+    .grid, .cards { grid-template-columns: minmax(0, 1fr); }
+    .grid { gap: 24px; }
+    .band { margin-top: 60px; }
+    .band .wrap { padding-top: 56px; padding-bottom: 56px; }
+    .sides { gap: 40px; margin-bottom: 48px; }
+    .access h2 { font-size: 22px; }
+    .access .btn { display: flex; }
+    #download { padding-top: 72px; padding-bottom: 72px; }
+    .card { padding: 20px; }
+    .card.yours { padding: 19px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./"><img src="img/icon.png" alt="">Katlendar</a>
-    <nav>
-      <a href="#features">Features</a>
-      <a href="#screenshots">Screenshots</a>
-      <a href="#download">Download</a>
-      <a href="/guide/">Guide</a>
-      <a href="https://github.com/kud3n013/katlendar">GitHub</a>
-    </nav>
-  </header>
-
-  <main>
-    <div class="hero">
-      <canvas id="meow" aria-hidden="true"></canvas>
-      <img class="logo" src="img/icon.png" alt="Katlendar icon: a blue cat holding a pocket watch">
-      <div class="badge" id="version-badge">Beta</div>
-      <h1>Your calendar and tasks,<br>in one fast window.</h1>
-      <p class="lede">Katlendar is a local-first desktop calendar and task planner. Plan your week, block time for tasks, and sync with the calendars you already use. One app, one data file, no account.</p>
-      <div class="buttons">
-        <a class="btn primary" id="primary-download" href="#download">Download</a>
-        <a class="btn" href="https://github.com/kud3n013/katlendar">View source</a>
-      </div>
-      <p class="small">Free and open source (GPL-2.0) · Linux, Windows and macOS</p>
-    </div>
-
-    <div class="shot">
-      <img class="theme-light" src="img/week-light.png" width="1440" height="848" alt="Katlendar's week view with tasks on the left and events on the calendar">
-      <img class="theme-dark" src="img/week-dark.png" width="1440" height="848" alt="Katlendar's week view in the dark theme">
-    </div>
-
-    <section id="features">
-      <h2>Built for planning your day</h2>
-      <p class="sub">Everything stays on your computer. Katlendar only goes online for the calendars you connect, and to see whether a newer version is out.</p>
-      <div class="features">
-        <div class="card"><h3>Every view you need</h3><p>1–9 days, week, two weeks, month and agenda, with week numbers, a live clock line and zoom.</p></div>
-        <div class="card"><h3>Direct editing</h3><p>Click or drag to create events, drag to move, drag an edge to resize. Overlaps sit side by side.</p></div>
-        <div class="card"><h3>Tasks with lists and tags</h3><p>An Inbox plus your own lists, tags, priorities, durations, due dates and repeats.</p></div>
-        <div class="card"><h3>Time blocking</h3><p>Drag a task onto the calendar to book time for it. Reschedule, follow up or split in one click.</p></div>
-        <div class="card"><h3>Frames and the planner</h3><p>Set aside time for kinds of work, like deep work in the morning, and let the planner fit your tasks into it.</p></div>
-        <div class="card"><h3>Quick entry</h3><p>Type <code>Write report #deep-work !high 90m .tomorrow</code> and the tags, priority, length and date are filled in.</p></div>
-        <div class="card"><h3>Sync with what you use</h3><p>Google, Microsoft 365 / Outlook.com, Nextcloud, CalDAV, Proton, and read-only <code>.ics</code> feeds.</p></div>
-        <div class="card"><h3>Keyboard first</h3><p>A command bar (<code>Ctrl+K</code>), search, undo, and a shortcut for everything, each one changeable.</p></div>
-      </div>
-    </section>
-
-    <section id="screenshots">
-      <h2>Screenshots</h2>
-      <p class="sub">Light and dark themes, a task panel on either side, and a layout that adapts down to a narrow window.</p>
-      <div class="gallery">
-        <figure><div class="shot"><img src="img/new-block.png" width="1440" height="848" loading="lazy" alt="Creating a task block on the calendar, with its calendar, colour, time, list and priority"></div><figcaption>Put a task, event or frame straight on the calendar</figcaption></figure>
-        <figure><div class="shot"><img src="img/three-days-dark.png" width="1440" height="848" loading="lazy" alt="A three-day view in the dark theme with the task panel on the right"></div><figcaption>A few days at a time, in the dark theme</figcaption></figure>
-        <figure><div class="shot"><img src="img/new-task.png" width="1440" height="848" loading="lazy" alt="Adding a new task with quick-entry syntax"></div><figcaption>Quick task entry</figcaption></figure>
-        <figure><div class="shot"><img src="img/settings.png" width="1440" height="848" loading="lazy" alt="The calendar accounts settings page"></div><figcaption>Connect Google, Microsoft, Nextcloud, CalDAV or Proton</figcaption></figure>
-      </div>
-    </section>
-
-    <section id="download">
-      <h2>Download</h2>
-      <p class="sub" id="release-line">Katlendar is in beta. Get the latest build from the <a href="https://github.com/kud3n013/katlendar/releases">releases page</a>.</p>
-      <div class="downloads">
-        <div class="card dl" data-os="linux">
-          <h3>Linux</h3>
-          <ul>
-            <li><a data-asset="_amd64.deb" href="https://github.com/kud3n013/katlendar/releases">.deb package</a> <span class="small">Debian, Ubuntu, Mint</span></li>
-            <li><a data-asset="-linux-x86_64.tar.gz" href="https://github.com/kud3n013/katlendar/releases">.tar.gz</a> <span class="small">any distribution</span></li>
-          </ul>
-          <p class="hint">x86_64. Passwords are kept in GNOME Keyring or KWallet.</p>
-        </div>
-        <div class="card dl" data-os="windows">
-          <h3>Windows</h3>
-          <ul>
-            <li><a data-asset="-windows-x86_64.zip" href="https://github.com/kud3n013/katlendar/releases">.zip</a> <span class="small">Windows 10 and 11</span></li>
-          </ul>
-          <p class="hint">Unzip and run <code>katlendar.exe</code>. SmartScreen may warn about an unknown publisher: choose “More info”, then “Run anyway”.</p>
-        </div>
-        <div class="card dl" data-os="mac">
-          <h3>macOS</h3>
-          <ul>
-            <li><a data-asset="-macos-universal.dmg" href="https://github.com/kud3n013/katlendar/releases">.dmg</a> <span class="small">Apple silicon and Intel</span></li>
-          </ul>
-          <p class="hint">The app is not notarised yet. The first time you open it, macOS blocks it: go to System Settings → Privacy &amp; Security and choose Open Anyway.</p>
-        </div>
-      </div>
-      <div class="note">
-        <strong>Beta software.</strong> Back up <code>data.json</code> now and then, and please <a href="https://github.com/kud3n013/katlendar/issues">report anything that goes wrong</a>. Katlendar tells you when a newer version is out (you can turn that off under Settings → Info).
-      </div>
-    </section>
-  </main>
-</div>
-
-<footer>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
   <div class="wrap">
-    <span>Katlendar · GPL-2.0 · Icons by <a href="https://lucide.dev">Lucide</a></span>
-    <span><a href="https://github.com/kud3n013/katlendar">Source</a> · <a href="https://github.com/kud3n013/katlendar/releases">Releases</a> · <a href="https://github.com/kud3n013/katlendar/issues">Issues</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+    <a class="brand" href="/"><img src="/img/cat.webp" width="472" height="322" alt="">Katlendar</a>
+    <nav aria-label="Main">
+      <a class="more" href="/#features">Features</a>
+      <a href="/guide/">Guide</a>
+      <a class="more" href="https://github.com/kud3n013/katlendar">Source code</a>
+      <a class="btn main" href="/#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero wrap">
+    <div class="words">
+      <h1>Your calendar and tasks, in one window.</h1>
+      <p class="lede">Katlendar is a desktop calendar and task planner. It keeps your calendars and your to-do list side by side, and fits your tasks into the free time between your events.</p>
+      <div class="buttons">
+        <a class="btn main" id="get" href="#download">Download</a>
+        <a class="btn" href="/guide/">Read the guide</a>
+      </div>
+      <p class="status"><span id="version">Beta</span>. Free and open source,<br>for Linux, Windows and macOS.</p>
+    </div>
+    <div class="window">
+      <img class="cat" src="/img/cat.webp" width="472" height="322" alt="Katlendar's cat, holding a pocket watch">
+      <!-- "lazy" waits for the layout: Chrome's preloader would fetch the
+           desktop picture on a phone as well -->
+      <picture>
+        <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/img/window-phone-dark.webp" width="880" height="1210">
+        <source media="(max-width: 640px)" srcset="/img/window-phone-light.webp" width="880" height="1210">
+        <source media="(prefers-color-scheme: dark)" srcset="/img/window-dark.webp 1280w, /img/window-dark-2x.webp 2560w" sizes="(min-width: 1120px) 1072px, calc(100vw - 48px)" width="1280" height="786">
+        <img class="shot" src="/img/window-light.webp" srcset="/img/window-light.webp 1280w, /img/window-light-2x.webp 2560w" sizes="(min-width: 1120px) 1072px, calc(100vw - 48px)" width="1280" height="786" alt="The Katlendar window, with tasks by due date beside a calendar of events" loading="lazy" fetchpriority="high">
+      </picture>
+    </div>
+  </section>
+
+  <section class="part wrap" id="features">
+    <h2>Tasks and time, side by side</h2>
+    <div class="pair" id="screenshots">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/img/tasks-dark.webp">
+          <img class="shot" src="/img/tasks-light.webp" width="776" height="776" loading="lazy" alt="The task panel: one task overdue, two due today and one due tomorrow">
+        </picture>
+        <h3>Everything that is due, in order</h3>
+        <p>Tasks group themselves by due date, then by list. <strong>Plan my tasks</strong> fits the open ones into free time by due date and priority, and never moves your events.</p>
+        <a class="more-link" href="/guide/planner/">How the planner decides</a>
+      </div>
+      <div>
+        <picture>
+          <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/img/frames-phone-dark.webp" width="776" height="970">
+          <source media="(max-width: 640px)" srcset="/img/frames-phone-light.webp" width="776" height="970">
+          <source media="(prefers-color-scheme: dark)" srcset="/img/frames-dark.webp" width="1440" height="970">
+          <img class="shot" src="/img/frames-light.webp" width="1440" height="970" loading="lazy" alt="Weekdays with a Deep work frame from 9 to 11, and events on top">
+        </picture>
+        <h3>Hours kept for one kind of work</h3>
+        <p>A frame, such as <em>Deep work</em> every weekday from 9 to 11, is time you set aside. The planner fills it with the tasks that match.</p>
+        <a class="more-link" href="/guide/frames/">How frames work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="part wrap">
+    <div class="intro">
+      <h2>Type a task the way you would say it</h2>
+      <p>Press Ctrl+T and write one line. Katlendar works out the rest, and keeps what it doesn't recognise as the title.</p>
+    </div>
+    <ul class="line">
+      <li><code>Call the bank</code><span>the title</span></li>
+      <li><code>tomorrow</code><span>due tomorrow</span></li>
+      <li><code>3pm</code><span>starts at 15:00</span></li>
+      <li><code>30m</code><span>ends at 15:30</span></li>
+      <li><code>!high</code><span>high priority</span></li>
+      <li><code>#admin</code><span>tagged admin</span></li>
+    </ul>
+    <a class="more-link" href="/guide/quick-add/">Everything quick add understands</a>
+  </section>
+
+  <section class="part wrap">
+    <h2>The rest of the window</h2>
+    <ul class="grid list">
+      <li><h3><a href="/guide/views/">Day, week, two weeks, month, agenda</a></h3><p>Drag to make an event, drag to move it, drag an edge to resize it.</p></li>
+      <li><h3><a href="/guide/tasks/">Lists, tags and subtasks</a></h3><p>With priorities, lengths, due dates and repeats.</p></li>
+      <li><h3><a href="/guide/planner/#buffer-time">Buffer time</a></h3><p>Keep travel time free around the events of a calendar.</p></li>
+      <li><h3><a href="/guide/shortcuts/">Made for the keyboard</a></h3><p>A command bar on Ctrl+K, and shortcuts you can change.</p></li>
+      <li><h3><a href="/guide/appearance/">Light and dark</a></h3><p>Follows your computer, with a main colour of your choice.</p></li>
+      <li><h3><a href="/guide/mcp/">AI agents and scripts</a></h3><p>Claude, Codex, Cursor and others can read and plan your calendar over MCP, if you set them up.</p></li>
+    </ul>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sides">
+        <div>
+          <h2>Works with the calendars you have</h2>
+          <table class="sync">
+            <thead><tr><th scope="col">Service</th><th scope="col">What syncs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="/guide/google-calendar/">Google Calendar</a></th><td>Both ways</td></tr>
+              <tr><th scope="row"><a href="/guide/microsoft-365/">Microsoft 365, Outlook.com</a></th><td>Both ways</td></tr>
+              <tr><th scope="row"><a href="/guide/caldav/">Nextcloud and CalDAV</a></th><td>Both ways, tasks too</td></tr>
+              <tr><th scope="row"><a href="/guide/todoist/">Todoist</a></th><td>Tasks, both ways</td></tr>
+              <tr><th scope="row"><a href="/guide/clickup/">ClickUp</a></th><td>Tasks, both ways</td></tr>
+              <tr><th scope="row"><a href="/guide/proton/">Proton Calendar</a></th><td>Your own calendars both ways, with limits. Unofficial, so it may stop working</td></tr>
+              <tr><th scope="row"><a href="/guide/subscriptions/">Any calendar link</a></th><td>Read only</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="access">
+          <h2>Why Katlendar asks for access</h2>
+          <p>When you connect Google or Microsoft, their own sign-in page asks whether Katlendar may see and edit your calendars. It needs this to show your events in its window, and to save the ones you add or change there.</p>
+          <p>It uses them for nothing else. Your events travel directly between your computer and the service you chose. The developer never receives them.</p>
+          <p>Connecting an account is optional: Katlendar also works on its own.</p>
+          <a class="btn" href="/privacy/">Read the privacy statement</a>
+        </div>
+      </div>
+      <div class="grid">
+        <div><h3>No account, no tracking</h3><p>There is nothing to sign up for. No usage statistics, no crash reports and no ads.</p></div>
+        <div><h3>Kept on your computer</h3><p>Calendars and tasks are in one file, data.json. Passwords go in your system's keyring.</p></div>
+        <div><h3>Online only when needed</h3><p>For the accounts you connect, map and place search, feedback you send, and a check for new versions that you can turn off.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="download">
+    <div class="intro">
+      <h2>Download Katlendar</h2>
+      <p><span id="release"></span>This is a beta: back up <code>data.json</code> now and then, and please <a href="https://github.com/kud3n013/katlendar/issues">report anything that goes wrong</a>.</p>
+    </div>
+    <!-- /download/<system> always leads to the newest release's file, so the
+         buttons work with no script. The script below adds the sizes. -->
+    <div class="cards" style="margin-top: 36px">
+      <div class="card" data-system="linux">
+        <h3>Linux</h3>
+        <p>64-bit (x86_64)</p>
+        <a class="btn" href="/download/deb">Download .deb</a>
+        <p class="about"><span data-size="_amd64.deb"></span>Debian, Ubuntu, Mint</p>
+        <a class="btn" href="/download/linux">Download .tar.gz</a>
+        <p class="about"><span data-size="-linux-x86_64.tar.gz"></span>Any distribution</p>
+        <p class="help">Passwords are kept in GNOME Keyring or KWallet.</p>
+      </div>
+      <div class="card" data-system="windows">
+        <h3>Windows</h3>
+        <p>Windows 10 and 11</p>
+        <a class="btn" href="/download/windows">Download .zip</a>
+        <p class="about"><span data-size="-windows-x86_64.zip"></span>64-bit</p>
+        <p class="help">Unzip it and run katlendar.exe. Windows may warn about an unknown publisher: choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+      </div>
+      <div class="card" data-system="macos">
+        <h3>macOS</h3>
+        <p>Apple silicon and Intel</p>
+        <a class="btn" href="/download/macos">Download .dmg</a>
+        <p class="about"><span data-size="-macos-universal.dmg"></span>One file for both</p>
+        <p class="help">Not notarised yet, so macOS blocks it the first time. Try to open it, then go to <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>. <a href="/guide/install/#macos">Step by step</a></p>
+      </div>
+    </div>
+    <div class="links">
+      <a href="/guide/install/">Installation steps</a>
+      <a href="/download/checksums">Checksums (SHA-256)</a>
+      <a href="https://github.com/kud3n013/katlendar/releases">All releases</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><img src="/img/cat.webp" width="472" height="322" alt="">Katlendar</a>
+      <p>A hobby project, free and open source under GPL&#8209;2.0. Icons by <a href="https://lucide.dev">Lucide</a>.</p>
+    </div>
+    <div>
+      <h2>Katlendar</h2>
+      <ul>
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#download">Download</a></li>
+        <li><a href="https://github.com/kud3n013/katlendar/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Help</h2>
+      <ul>
+        <li><a href="/guide/">Guide</a></li>
+        <li><a href="https://github.com/kud3n013/katlendar/issues">Report a problem</a></li>
+        <li><a href="https://github.com/kud3n013/katlendar">Source code</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/privacy/">Privacy statement</a></li>
+        <li><a href="/terms/">Terms of service</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
 <script>
-// Point the download links at the files of the newest release, betas included.
+// Offers this computer's file first, and fills in the newest release's
+// version, date and sizes. A phone or tablet, or a system with no build,
+// keeps the plain button that leads to the downloads.
 (function () {
-  var os = /Mac/i.test(navigator.platform) ? "mac" : /Win/i.test(navigator.platform) ? "windows" : /Linux|X11/i.test(navigator.userAgent) ? "linux" : null;
-  fetch("/releases.json")
-    .then(function (r) { return r.ok ? r.json() : []; })
-    .then(function (list) {
-      var rel = (list || []).filter(function (r) { return !r.draft; })[0];
-      if (!rel) return;
-      var v = rel.tag_name.replace(/^v/, "");
-      document.getElementById("version-badge").textContent = (rel.prerelease ? "Beta · " : "") + "v" + v;
-      document.getElementById("release-line").innerHTML =
-        'Latest: <a href="' + rel.html_url + '">' + (rel.name || rel.tag_name) + "</a>" + (rel.prerelease ? " (pre-release)" : "") + ".";
-      var assets = rel.assets || [];
-      document.querySelectorAll("[data-asset]").forEach(function (a) {
-        var hit = assets.filter(function (x) { return x.name.endsWith(a.dataset.asset); })[0];
-        if (hit) { a.href = hit.browser_download_url; a.textContent = hit.name; }
-      });
-      if (os) {
-        var first = document.querySelector('.dl[data-os="' + os + '"] [data-asset]');
-        var label = { mac: "macOS", windows: "Windows", linux: "Linux" }[os];
-        var primary = document.getElementById("primary-download");
-        if (first && first.href.indexOf("/releases/download/") > 0) {
-          primary.href = first.href;
-          primary.textContent = "Download for " + label;
-        }
-      }
-    })
-    .catch(function () {});
-})();
-</script>
-<script>
-// The meow field behind the hero: tilted rows of words drift slowly one way,
-// and the words near the pointer light up.
-(function () {
-  var canvas = document.getElementById("meow");
-  var hero = canvas && canvas.parentElement;
-  if (!canvas || !canvas.getContext) return;
-  var ctx = canvas.getContext("2d");
-  var still = matchMedia("(prefers-reduced-motion: reduce)");
-  var dark = matchMedia("(prefers-color-scheme: dark)");
-  var WORD = "meow", ROW = 24, GAP = 18, RADIUS = 150, SPEED = 9, TILT = -15 * Math.PI / 180;
-  var FONT = '600 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
-  var cos = Math.cos(TILT), sin = Math.sin(TILT);
-  var rows = [], w = 0, h = 0, span = 0, dpr = 1, wordW = 0, shift = 0, muted = "", accent = "";
-  var pointer = { x: -1e4, y: -1e4, on: false }, glow = 0, last = 0, visible = true, frame = 0;
-
-  function colours() {
-    var css = getComputedStyle(document.documentElement);
-    muted = css.getPropertyValue("--muted").trim() || "#888";
-    accent = css.getPropertyValue("--accent").trim() || "#625efc";
+  var ua = navigator.userAgent, get = document.getElementById("get");
+  var touchMac = /Mac/.test(ua) && navigator.maxTouchPoints > 1; // an iPad says it is a Mac
+  var system = /Android|iPhone|iPad|iPod|Mobile|CrOS/i.test(ua) || touchMac ? null
+    : /Windows/.test(ua) ? "windows"
+    : /Mac OS X/.test(ua) ? "macos"
+    : /Linux/.test(ua) && !/aarch64|arm/i.test(ua) ? "linux" : null;
+  if (system) {
+    var card = document.querySelector('[data-system="' + system + '"]'), file = card.querySelector(".btn");
+    get.textContent = "Download for " + { linux: "Linux", windows: "Windows", macos: "macOS" }[system];
+    get.href = file.getAttribute("href");
+    card.classList.add("yours");
+    file.classList.add("main");
   }
-
-  function layout() {
-    var page = document.documentElement.clientWidth;
-    canvas.style.left = -hero.getBoundingClientRect().left + "px";
-    canvas.style.width = page + "px";
-    w = page; h = canvas.offsetHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.font = FONT;
-    wordW = ctx.measureText(WORD).width + GAP;
-    // The tilted field must still cover every corner, so it spans the diagonal.
-    span = Math.sqrt(w * w + h * h);
-    var count = Math.ceil(span / ROW) + 1, per = Math.ceil(span / wordW) + 2;
-    rows = [];
-    for (var r = 0; r < count; r++) {
-      var dim = [];
-      for (var i = 0; i < per; i++) dim.push(Math.random() < 0.12 ? 0 : 0.05 + Math.random() * 0.13);
-      rows.push({ y: r * ROW - span / 2 + ROW / 2, offset: Math.random() * wordW, dim: dim });
-    }
-  }
-
-  function draw(now) {
-    frame = 0;
-    var dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
-    last = now;
-    glow += ((pointer.on ? 1 : 0) - glow) * Math.min(1, dt * 6);
-    if (!still.matches) shift = (shift + SPEED * dt) % wordW;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    // Draw in the tilted frame, centred on the canvas; the pointer is turned
-    // into the same frame to measure how close each word is.
-    ctx.translate(w / 2, h / 2); ctx.rotate(TILT);
-    ctx.font = FONT; ctx.textBaseline = "middle";
-    var qx = pointer.x - w / 2, qy = pointer.y - h / 2;
-    var px = qx * cos + qy * sin, py = -qx * sin + qy * cos;
-    var left = -span / 2 - wordW;
-    for (var r = 0; r < rows.length; r++) {
-      var row = rows[r], dy = Math.abs(row.y - py), near = glow > 0.01 && dy < RADIUS;
-      var base = left + (row.offset + shift) % wordW;
-      for (var i = 0; i < row.dim.length; i++) {
-        var x = base + i * wordW, a = row.dim[i], lit = 0;
-        if (near) {
-          var dx = x + (wordW - GAP) / 2 - px, d = Math.sqrt(dx * dx + dy * dy);
-          if (d < RADIUS) lit = Math.pow(1 - d / RADIUS, 2) * glow;
-        }
-        if (lit > 0.02) {
-          ctx.fillStyle = accent; ctx.globalAlpha = Math.min(1, a + lit);
-          ctx.shadowColor = accent; ctx.shadowBlur = 10 * lit;
-        } else if (a > 0) {
-          ctx.fillStyle = muted; ctx.globalAlpha = a; ctx.shadowBlur = 0;
-        } else continue;
-        ctx.fillText(WORD, x, row.y);
-      }
-    }
-    ctx.shadowBlur = 0; ctx.globalAlpha = 1;
-    var fading = pointer.on ? glow < 0.99 : glow > 0.01;
-    if (visible && (!still.matches || fading)) frame = requestAnimationFrame(draw);
-  }
-
-  function wake() { if (!frame && visible) { last = 0; frame = requestAnimationFrame(draw); } }
-  window.addEventListener("pointermove", function (e) {
-    if (e.pointerType === "touch") return;
-    var box = canvas.getBoundingClientRect();
-    pointer.x = e.clientX - box.left; pointer.y = e.clientY - box.top;
-    pointer.on = pointer.y > -RADIUS && pointer.y < h + RADIUS;
-    wake();
-  }, { passive: true });
-  document.addEventListener("pointerleave", function () { pointer.on = false; wake(); });
-  window.addEventListener("resize", function () { layout(); wake(); });
-  if ("ResizeObserver" in window) new ResizeObserver(function () { if (canvas.offsetHeight !== h) { layout(); wake(); } }).observe(hero);
-  dark.addEventListener && dark.addEventListener("change", function () { colours(); wake(); });
-  still.addEventListener && still.addEventListener("change", wake);
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(canvas);
-  colours(); layout(); wake();
+  fetch("/releases.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+    var newest = list.filter(function (r) { return !r.draft; })[0];
+    if (!newest) return;
+    var version = newest.tag_name.replace(/^v/, ""), day = new Date(newest.published_at);
+    document.getElementById("version").textContent = (newest.prerelease ? "Beta, v" : "Version ") + version;
+    document.getElementById("release").textContent = "Version " + version + (isNaN(day) ? "" : ", released " +
+      day.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })) + ". ";
+    document.querySelectorAll("[data-size]").forEach(function (at) {
+      var file = (newest.assets || []).filter(function (a) { return a.name.endsWith(at.dataset.size); })[0];
+      if (file && file.size) at.textContent = (file.size / 1e6).toFixed(1) + " MB. ";
+    });
+  }).catch(function () {});
 })();
 </script>
 </body>
