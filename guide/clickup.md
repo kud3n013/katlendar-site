@@ -7,7 +7,7 @@ Each ClickUp List comes in as a [task list](tasks#task-lists) named *Space / Lis
 
 ## Connect
 
-1. In ClickUp, open **Settings › Apps** ([app.clickup.com/settings/apps](https://app.clickup.com/settings/apps)). Under **API Token**, click **Generate** and copy the token. It starts with `pk_`.
+1. In ClickUp, open your [API token settings](https://app.clickup.com/settings/apps). Make a personal API token there and copy it. It starts with `pk_`. ClickUp's button is called **Generate** or **Create token**.
 2. In Katlendar, **Settings › Calendars**, at the top, click **ClickUp**.
 3. Paste the token and click **Connect**.
 
@@ -44,6 +44,6 @@ When a task changed on both sides, ClickUp's version is kept, and the change you
 
 ## Sign out
 
-**Sign out and remove**, under [Manage integrations](accounts#manage-integrations), takes the ClickUp lists out of Katlendar and deletes the token from your keyring. The token still works in ClickUp until you generate a new one there.
+**Sign out and remove**, under [Manage integrations](accounts#manage-integrations), takes the ClickUp lists out of Katlendar and deletes the token from your keyring. This doesn't cancel the token in ClickUp. You manage your tokens in ClickUp's own settings.
 
 > [!note] Katlendar is not created by, affiliated with, or supported by ClickUp.
