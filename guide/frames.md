@@ -13,15 +13,15 @@ Frames show on the calendar as pale bands with their name at the top. Tasks plac
 
 1. Press {B}, or draw on the calendar and pick **Frame**.
 2. Name it, for example *Deep work*.
-3. Set the **Time**, and tick the **Days** it runs on.
-4. **Repeat every** 1 week (or 2 for every other week), and optionally **Until** a last day.
+3. Set the **Time**, and pick the **Days** it runs on. Changing the start keeps the length.
+4. **Repeat** every 1 week (or 2 for every other week), and optionally **Until** a last day.
 5. Choose which tasks it takes (below), then **Save**.
 
 ![The frame editor, with the Tasks it takes section highlighted](/guide/img/frame-editor.webp)
 
 **Enabled** switches a frame off without deleting it, for a holiday for example.
 
-All your frames are listed under **Settings › Frames**, with what each one takes. Click one to edit it.
+All your frames are listed under **Settings › Frames**, with what each one takes. **Edit…** opens one, and **New frame…** makes another; Settings stays open meanwhile. Opening another frame while one has unsaved changes [asks first](blocks#the-editors).
 
 ## Tasks it takes
 

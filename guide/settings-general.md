@@ -29,7 +29,7 @@ How long a task's block is when the task has no duration of its own: 15 minutes 
 
 ### First day of the week
 
-The day a week starts on in the week, two-week and month [views](views).
+The day a week starts on in the week, two-week and month [views](views), in the small month you pick dates from, and in the days of a [frame](frames).
 
 ### Initial calendar view
 

@@ -48,28 +48,31 @@ Right-click a block to see what you can do with it. For a task session:
 ![The menu of a task session, with the Planner section](/guide/img/block-menu.webp)
 
 - **Colour dots** recolour the block.
-- **Edit** opens the editor (or double-click the block, or press {E}).
+- **Edit…** opens the editor (or double-click the block, or press {E}).
 - **Copy task session** copies it ({Ctrl+C}); right-click an empty spot and choose **Paste here**.
-- **Planner**:
-  - **Replan session** lets the planner find a new place for it.
-  - **Flexible task** allows the planner to move it to make room for more important work. See [Flexible tasks](planner#flexible-tasks).
+- **Replan session** opens a menu of its own, with the next three.
 - **Reschedule this session** ({Shift+R}) moves it to the next free time.
 - **Complete & schedule more time** ({Shift+F}) ticks off this session and books a follow-up.
 - **Split & reschedule remaining time** ({Shift+S}) ends the session now and books the rest later.
+- **Flexible task** allows the planner to move it to make room for more important work. See [Flexible tasks](planner#flexible-tasks).
 - **Unschedule session** takes it off the calendar; the task stays in your list.
-- **Unschedule and delete task** removes both.
+- **Delete task** deletes the task and takes its sessions off the calendar.
 
-For an event, the menu offers **Edit**, **Copy event**, the colour and **Delete event**; for a repeating event, **Delete this and following** and **Delete all events** too. An event from a [read-only calendar](subscriptions) can only be copied, but you can keep **Side notes** on it: notes of your own that stay on your computer.
+For an event, the menu offers the colour, **Edit…**, **Copy event**, [**Skip event**](events#skip-one-time) and **Delete event**; for a repeating event, **Delete this and following** and **Delete all events** too. An event from a [read-only calendar](subscriptions) can only be copied or skipped; **Side notes…** lets you keep notes of your own on it, which stay on your computer.
 
 ## The editors
 
 Double-click a block to edit it.
 
+A new start time keeps the length. For an event or a task session, an end before the start is on the next day: 22:00 to 01:00 is three hours. A frame ends by midnight.
+
+An editor shows one thing at a time. If it has unsaved changes when you open another task, event or frame in it, it asks **Discard unsaved changes?** first. **Discard** or **Save** then opens the new one; **Keep editing** stays where you are. Closing an editor with unsaved changes asks the same.
+
 ### Task session editor
 
 ![The task editor, with Earliest start highlighted](/guide/img/task-editor.webp)
 
-Besides the time, a task has a **Due** date, **Priority**, **Duration** (how long the whole task takes), **List**, **Colour**, **Tags**, **Location**, **Repeat** and **Notes**. Two fields are only for the planner:
+Besides the time, a task has a **Due** date (type it, pick it with the calendar button, or click **Today** or **Tomorrow**), **Priority**, **Duration** (how long the whole task takes), **List**, **Colour**, **Tags**, **Location**, **Repeat** and **Notes**. Two fields are only for the planner:
 
 - **Earliest start**: the planner leaves the task alone until this day. See [Earliest start](tasks#earliest-start).
 - **Flexible**: see [Flexible tasks](planner#flexible-tasks).

@@ -7,7 +7,7 @@ description: Tag tasks across lists, and choose where the colour of each block c
 
 A tag is a word on a task, such as `#admin` or `#deep-work`. Unlike lists, a task can have many tags, so tags group work across lists: `#email` tasks from *Work* and from *Home*.
 
-Add tags by typing `#tag` in the [new task bar](quick-add), or in the task's **Tags** field. The tags you use show along the top of the task panel; click one to see only its tasks.
+Add tags by typing `#tag` in the [new task bar](quick-add), or in the task's **Tags** field, where **+** makes a new one. A tag is one word, so several words typed there become several tags. The tags you use show along the top of the task panel; click one to see only its tasks.
 
 Tags drive two things:
 

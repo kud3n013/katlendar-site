@@ -7,7 +7,7 @@ Works for Gmail and Google Workspace accounts. Events you add or change in Katle
 
 ## Sign in
 
-1. Open **Settings › Calendars** and, under **Integrate your calendars**, click **Google**.
+1. Open **Settings › Calendars** and, at the top, click **Google**.
 2. Type your Google address.
 3. Click **Sign in with Google…**. Google's own sign-in page opens in your browser.
 4. Sign in and allow Katlendar to see and edit your calendars.

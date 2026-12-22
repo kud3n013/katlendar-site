@@ -7,7 +7,7 @@ description: Connect Proton Calendar, and what works and what doesn't.
 
 ## Sign in
 
-1. **Settings › Calendars**, under **Integrate your calendars**, click **Proton**.
+1. **Settings › Calendars**, at the top, click **Proton**.
 2. Type your Proton address or user name and your password.
 3. If your account has a second (mailbox) password, or you use two-factor sign-in, fill those in too.
 4. Click **Sign in to Proton**.

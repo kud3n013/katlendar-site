@@ -7,7 +7,7 @@ Katlendar works on its own, with calendars and lists kept on your computer. To s
 
 ![Settings › Calendars](/guide/img/settings-calendars.webp)
 
-Under **Integrate your calendars**, pick a kind:
+At the top of that page, pick a kind:
 
 | Kind | Syncs | Guide |
 |---|---|---|
