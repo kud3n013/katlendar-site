@@ -105,7 +105,7 @@ Each List is a task list named "Space / List", whether it is in a folder or not.
 - ClickUp gives no versions. A task whose `date_updated` is no longer the one read here has changed there, and the server wins (see [Sync](sync#writing-back)).
 - When the answer to a new task was lost, the next sync looks for a task of that name made since `Task.sending`, so the task isn't made twice.
 
-**What doesn't sync:** due times, repeats, custom fields, assignees, sprint points, checklists, dependencies and attachments. They stay in ClickUp as they are; a due time is kept as long as the day isn't changed here. A place or a repeat set here stays here. Subtasks come in as ordinary tasks.
+**What doesn't sync:** due times, repeats, custom fields, assignees, sprint points, checklists, dependencies and attachments. They stay in ClickUp as they are; a due time is kept as long as the day isn't changed here. A place or a repeat set here stays here. Subtasks come in as tasks of their own; `Task.parent_href` keeps the parent's id, only to draw them under it. It is never sent.
 
 **Limits:**
 

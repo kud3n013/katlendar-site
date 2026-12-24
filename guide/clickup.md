@@ -35,7 +35,7 @@ When a task changed on both sides, ClickUp's version is kept, and the change you
 - **Due times.** Katlendar syncs the due day, not the time. If you don't change the day, the time in ClickUp is kept.
 - **Repeats.** ClickUp's repeat settings are not read or written. A repeat you set in Katlendar stays on this computer.
 - **Other fields.** Custom fields, assignees, sprint points, checklists, dependencies and attachments are left as they are in ClickUp, but not shown here.
-- **Subtasks** in ClickUp come in as ordinary tasks.
+- **Subtasks** in ClickUp come in as tasks of their own, shown under their parent in its list. Which task a subtask belongs to can only be changed in ClickUp.
 
 ## Limits
 

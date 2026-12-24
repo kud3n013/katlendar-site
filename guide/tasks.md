@@ -54,18 +54,25 @@ Each line of a task's notes written as a checklist item is a **subtask**:
 
 ```
 - [ ] Count the hours
+  - [x] November
+  - [ ] December
 - [x] Fill in the template
 ```
 
-A `[ ]` at the start of a line works too, as do `*`, `+` and numbered items. The box needs some words after it.
+A `[ ]` at the start of a line works too, as do `*`, `+` and numbered items. The box needs some words after it. A sign in the box, such as the `[/]` some Obsidian notes use, stays until you tick or untick that line; `[-]`, cancelled, counts as done.
 
-- In the editor, click **+ Add subtask** under the notes to start a new one, or type the line yourself.
+A line indented by two or more spaces, or by a tab, is under the one above it. Subtasks can have subtasks of their own, as deep as you like.
+
+- In the editor, click **+ Add subtask** under the notes to start a new one, or type the line yourself. In the task panel, right-click the task and choose **Add subtask**.
+- To add one under another, right-click that one and choose **Add one under this**. {Enter} then goes on with the next, {Tab} puts the one you are typing a level deeper, {Shift+Tab} a level back, and {Esc} stops.
 - Tick a subtask's box in the editor, in the details card, or in the task panel: the `1/3` chip under a task unfolds its subtasks there.
-- Drag a subtask up or down, in any of those places, to put it in another order. The lines indented under it go along.
-- Double-click a subtask's words in the task panel to change them, as you rename a task.
+- The arrow before a subtask folds what is under it. The count behind its words, such as `2/5`, says how many of all those under it are done.
+- Drag a subtask up or down, in any of those places, to put it in another order. Drag it to the side to change its level: the line shows where it will land. All that is under it goes along. **Indent** and **Outdent** in its right-click menu do the same.
+- Double-click a subtask's words in the task panel to change them, as you rename a task, or choose **Rename** in its right-click menu. **Delete** there also deletes what is under it.
+- Ticking a subtask ticks only that one, not those under it.
 - A repeating task's next time starts with its subtasks unticked.
 
-Subtasks are kept as plain text in the notes, so every service the task syncs with keeps them, and ticking one changes only its `[ ]` to `[x]`.
+Subtasks are kept as plain text in the notes, so every service the task syncs with keeps them, and ticking one changes only its `[ ]` to `[x]`. A subtask has no due date or length of its own: make a step that needs one a task.
 
 ## Due dates and the calendar
 
