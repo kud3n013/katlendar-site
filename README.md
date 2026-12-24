@@ -16,7 +16,7 @@ Copies of Katlendar that are already installed call these addresses. **They must
 | `/guide/<page>/#<heading>` | a guide page, at a heading | each (i) in the app (`src/guide.rs`) |
 | `/privacy/` | the privacy statement | Microsoft Entra's app branding (Privacy statement URL) and Google's OAuth consent screen |
 | `/api/feedback` | takes a report from the feedback window and mails it to the developer (see `dev/feedback.md`) | `feedback::ENDPOINT`, Send feedback in the help menu |
-| `/issues/new` | sends on to GitHub's new-issue form, keeping `title` and `body` | `feedback::GITHUB_ISSUES`, the feedback window's Open GitHub issue when a report could not be sent |
+| `/issues/new` | sends on to GitHub's new-issue form, keeping `title` and `body`. After a `#` (`/issues/new#title=…&body=…`) the page's script hands them on, so the text never reaches the server; after a `?`, as 0.1.0-beta.10 and earlier write it, the Worker redirects. Both must keep working | `feedback::GITHUB_ISSUES`, the feedback window's Open GitHub issue when a report could not be sent |
 | `/.well-known/microsoft-identity-association.json` | names katlendar's Microsoft app registration, so Microsoft accepts katlendar.date as its publisher domain | Microsoft Entra, not the app (`graph::CLIENT_ID`) |
 | `/terms/` | the terms of service | the Terms of service URL of Microsoft Entra's app registration and Google's OAuth consent screen |
 | `https://dev.katlendar.date/` | the developer manual, for whoever maintains or works on Katlendar | the app's README and contributors; the app itself doesn't link to it yet |
