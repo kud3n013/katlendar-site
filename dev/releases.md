@@ -5,20 +5,7 @@ description: How a version is tagged, built and published, and how it reaches th
 
 ## Make a release
 
-1. Set `version` in `Cargo.toml`, as `0.1.0-beta.3` or `0.2.0`, and merge it to `main`.
-2. Tag that commit and push the tag:
-
-```bash
-git tag -a v0.2.0 -m "Katlendar 0.2.0"
-```
-
-```bash
-git push origin v0.2.0
-```
-
-The tag must be `v` plus the version in `Cargo.toml`. If they differ, the release workflow stops with an error before building.
-
-A tag with a `-` part, such as `v0.2.0-beta.1` or `v1.0.0-rc.1`, is published as a pre-release.
+The steps are in [docs/releasing.md](https://github.com/kud3n013/katlendar/blob/main/docs/releasing.md) in the app's repo: what to check first, setting the version, the tag, the notes and the checks afterwards. This page covers what happens around them.
 
 ## What the workflow builds
 

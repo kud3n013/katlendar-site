@@ -3,7 +3,7 @@ title: Conventions
 description: The house rules every change follows: siblings, settings helpers, words, the guide and permanent web addresses.
 ---
 
-These rules come from the app's `CLAUDE.md`. Follow them in every change, by hand or with an AI helper.
+Follow these rules in every change, by hand or with an AI helper.
 
 ## Siblings
 
@@ -18,7 +18,7 @@ Most features come in pairs: one for events, one for tasks. Before changing eith
 
 Both settings pages are topped by `collection_top`. Both editors are in `src/dialogs.rs`.
 
-A change is finished when a picture of each sibling shows the same layout (see [Testing](testing#screenshots)). A new feature with an events half and a tasks half gets both, built alike, and a line in the app's `CLAUDE.md`.
+A change is finished when a picture of each sibling shows the same layout (see [Testing](testing#screenshots)). A new feature with an events half and a tasks half gets both, built alike.
 
 ## Settings helpers
 
@@ -73,7 +73,7 @@ The app links only to addresses on `katlendar.date`. Copies already installed ke
 | `https://katlendar.date/api/feedback` | `feedback::ENDPOINT` |
 | `https://katlendar.date/issues/new` | `feedback::GITHUB_ISSUES` |
 
-A new link in the app gets a new address on katlendar.date, a line in the app's `CLAUDE.md` and a row in the site's README.
+A new link in the app gets a new address on katlendar.date and a row in the site's [README](https://github.com/kud3n013/katlendar-site#addresses-the-app-relies-on), which holds the full list.
 
 The exceptions are addresses of other services the app talks to: GitHub's API as the update check's fallback, sign-in pages, and calendar and map servers.
 
