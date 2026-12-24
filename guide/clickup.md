@@ -28,7 +28,7 @@ These sync both ways:
 - Tags.
 - Done. A task whose status is in ClickUp's Done or Closed group is ticked here. Ticking a task moves it to its List's closed status, such as *Complete*. A List with no closed status can't take the tick. Unticking moves it back to the List's first open status.
 
-When a task changed on both sides, ClickUp's version is kept, and the change you made here is saved as a copy in your Inbox.
+When a task changed on both sides, ClickUp's version is kept, and the change you made here is saved as a copy in your Inbox. A change that was not sent yet when its List was deleted or archived in ClickUp is kept in your Inbox too.
 
 ## What stays in ClickUp
 

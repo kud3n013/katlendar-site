@@ -88,6 +88,8 @@ Under **Settings › Task lists** you can:
 
 A list from a synced account (a [CalDAV](caldav) server, [Todoist](todoist) or [ClickUp](clickup)) syncs both ways. To leave out the tasks a CalDAV calendar holds, untick **tasks too** beside it under **Settings › Calendars**. Todoist and ClickUp bring in all their lists, until you sign out.
 
+If a list is deleted on its server, it goes away here too. Tasks you changed or added that were not sent yet are kept in your Inbox, with their blocks.
+
 ### Default task list
 
 A new task goes to this list unless you pick another.
