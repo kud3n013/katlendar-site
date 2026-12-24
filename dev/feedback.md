@@ -46,6 +46,13 @@ available.
 
 ## Privacy
 
+Nothing of a report may reach the logs. The Worker logs only the error code when
+delivery fails, and `redact_query_string` in `wrangler.jsonc` removes everything
+after the `?` of an address, because `/issues/new` carries the report's text
+there. Cloudflare's own traffic analytics still keeps a sample of requests with
+the full address for 31 days, and the Worker can't turn that off. The privacy
+statement says so in sections 9 and 10.
+
 The endpoint accepts the user's message, an optional reply address, and small
 technical fields. The app must never send `data.json`, calendar or task text,
 OAuth tokens, private calendar links, keyring values, or arbitrary environment

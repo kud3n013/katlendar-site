@@ -20,5 +20,7 @@
     }
   ],
   "routes": [{ "pattern": "katlendar.date", "custom_domain": true }],
-  "observability": { "enabled": true }
+  // /issues/new carries the text of a feedback report after its "?", which
+  // must stay out of the logs
+  "observability": { "enabled": true, "redact_query_string": true }
 }
