@@ -73,7 +73,7 @@ The home page's version, date and file sizes come from `/releases.json`. Its dow
 
 Installed copies of the app call addresses on katlendar.date, and keep calling them for years. The README's first table lists every one: what it does and what uses it. **Never remove one.** You may change where it points.
 
-When the app gains a link, add its address to that table and to the app's `CLAUDE.md` (see [Conventions](conventions#web-addresses)).
+When the app gains a link, add its address to that table (see [Conventions](conventions#web-addresses)).
 
 Before tagging an app release, check that they answer. The README has the `curl` commands.
 

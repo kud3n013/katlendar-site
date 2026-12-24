@@ -3,13 +3,13 @@ title: Data model
 description: What Katlendar keeps, in which file, and which fields go to a server.
 ---
 
-Everything lives in `src/model/`. The app keeps all of it in memory and writes it whole on every change.
+Everything lives in `crates/katlendar-core/src/model/`. The app keeps all of it in memory and writes it whole on every change.
 
 ## Two files
 
 | File | Holds | Written by |
 |---|---|---|
-| `data.json` | events, tasks, calendars, task lists, frames, accounts, the outbox | `Data::save` |
+| `data.json` | events, tasks, calendars, task lists, frames, accounts, the outbox, dropped tasks | `Data::save` |
 | `config.json` | settings (`Prefs`) | `Data::save`, beside it |
 
 Older copies kept the settings inside `data.json`. The `prefs` field there is still read so those files load, then settings move to `config.json`.
@@ -26,7 +26,7 @@ Neither file ever holds a password, a token or a private link. Those go to the k
 | `lists` | task lists; list 0 is the Inbox |
 | `frames` | frames: time set aside for kinds of tasks |
 | `accounts` | synced accounts |
-| `outbox` | events deleted here that a server still has (`PendingDelete`) |
+| `outbox` | events and tasks deleted here that a server still has (`PendingDelete`) |
 | `dropped` | tasks a server no longer has in their list, whose blocks here wait to hear whether the task was deleted or only moved (`DroppedTask`); a task kept in the Inbox for its unsent edit can be here too |
 | `next_id` | the last id handed out by `Data::new_id` |
 
@@ -42,7 +42,7 @@ A calendar is one of three kinds:
 
 A frame always sits in a calendar of one's own, never in a subscribed one.
 
-An `Account` names its kind with one flag: `google`, `microsoft`, `nextcloud`, `proton` or `todoist`. With none set it is a plain CalDAV account. `client_id` holds an ID the person brought for Google or Microsoft.
+An `Account` names its kind with one flag: `google`, `microsoft`, `nextcloud`, `proton`, `todoist` or `clickup`. With none set it is a plain CalDAV account. `client_id` holds an ID the person brought for Google or Microsoft.
 
 ## Fields that stay here
 
@@ -50,8 +50,8 @@ Some fields are never sent to a server. Keep it that way, or the server copy of 
 
 | Type | Kept here only |
 |---|---|
-| `Event` | `skipped`, `side_notes`, `buffer`, `series` |
-| `Task` | `color`, `due_order` |
+| `Event` | `color`, `skipped`, `side_notes`, `buffer`, `series` |
+| `Task` | `color`, `due_order`, `flexible`, `earliest`, `repeat`, `repeat_end`, `archived` |
 
 `raw` holds the event or task as the server sent it. Writing back starts from it, so fields Katlendar doesn't know are not lost. `dirty` marks a change the server hasn't seen yet.
 
@@ -65,6 +65,12 @@ Some fields are never sent to a server. Keep it that way, or the server copy of 
 
 | File | What it holds |
 |---|---|
+| `data.rs` | `Data`: loading, saving, and taking in what a server sent |
+| `calendar.rs` | calendars, accounts and events |
+| `task.rs` | tasks and task lists |
+| `frame.rs` | frames |
+| `prefs.rs` | the settings (`Prefs`) |
+| `dropped.rs` | the blocks of tasks a sync dropped, and unsent work of a list or calendar that is gone |
 | `repeat.rs` | repeat patterns, the custom rule and how a repeat ends |
 | `quick.rs` | the little language of the quick task field |
 | `tags.rs` | tags, gathered from tasks, frames and the planner; renamed or merged everywhere at once |
@@ -78,4 +84,4 @@ Some fields are never sent to a server. Keep it that way, or the server copy of 
 
 - give new fields `#[serde(default)]`;
 - move old data in a migration such as `Data::migrate` or `Data::migrate_places`;
-- add a test in `src/model/tests.rs` that loads the old shape.
+- add a test in `crates/katlendar-core/src/model/tests.rs` that loads the old shape.

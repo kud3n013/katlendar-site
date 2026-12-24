@@ -5,7 +5,7 @@ description: How the app links into the guide, and why those pages and headings 
 
 The guide at `https://katlendar.date/guide/` explains every feature. The app links into it in three ways:
 
-- the book button beside the settings cog opens `guide::HOME`;
+- Guide, in the help button's menu, opens `guide::HOME`;
 - an (i) beside a feature opens one guide page at one heading;
 - each settings row gets an (i) of its own, with no extra code.
 
@@ -16,7 +16,7 @@ The guide at `https://katlendar.date/guide/` explains every feature. The app lin
 | Item | What it is |
 |---|---|
 | `HOME` | `https://katlendar.date/guide/` |
-| `page::*` | the guide pages the app links to: blocks, frames, planner, quick-add, tasks, tags, calendars, accounts, google-calendar, microsoft-365, places, shortcuts, settings-general, appearance, privacy |
+| `page::*` | the guide pages the app links to: blocks, frames, planner, quick-add, tasks, tags, calendars, accounts, google-calendar, microsoft-365, places, shortcuts, settings-general, appearance, mcp, privacy |
 | `url(page, topic)` | `HOME` + `page/#` + the slug of `topic` |
 | `slug(text)` | lower case, words joined by `-`, everything but letters and digits left out |
 | `of_settings(page)` | which guide page a settings page's rows point at |

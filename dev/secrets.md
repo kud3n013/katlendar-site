@@ -3,7 +3,9 @@ title: Secrets and the keyring
 description: Where passwords, tokens and private links are kept, and the one file they may go to instead.
 ---
 
-Passwords, tokens, API keys and private links never go into `data.json` or `config.json`. They go to the system's keyring, through `src/secrets.rs`.
+Passwords, tokens, API keys and private links never go into `data.json` or `config.json`. They go to the system's keyring, through `crates/katlendar-core/src/secrets.rs`.
+
+One token is made here and guards only this computer: the local HTTP API's. It is a file of its own, `api-token`, beside `data.json`.
 
 ## The keyring
 
@@ -17,7 +19,7 @@ Entries are kept under the service name `katlendar`. Entries left under the old 
 
 | Key | Holds |
 |---|---|
-| `account:<id>` | an account's password, refresh token or session |
+| `account:<id>` | an account's password, API token, refresh token or session |
 | `feed:<id>` | a subscribed calendar's private link |
 | `maps:google` | the person's Google Maps API key (see [Maps](maps#google)) |
 
@@ -25,7 +27,7 @@ For Google, the entry is a small JSON value with the refresh token and, for a cl
 
 ## Calls
 
-`secrets::set`, `get` and `delete` all take `allow_file`. They may block while the keyring asks to be unlocked, so call them on a background thread.
+`secrets::set` and `get` take `allow_file`, which says whether the file below may be used. `delete` forgets a secret everywhere. All three may block while the keyring asks to be unlocked, so call them on a background thread.
 
 ## When there is no keyring
 
@@ -35,7 +37,7 @@ The file is `secrets.json`, beside `data.json`. On Linux and macOS it is written
 
 ## Private links
 
-Some calendar links are secrets themselves: anyone with the link can read the calendar. Proton's feed links are one such kind, and `ics::is_proton` spots them. Such a calendar gets `url_secret` set, its link goes to the keyring under `feed:<id>`, and `data.json` holds `keyring:` in its place. At start, `syncing::keep_private_links` reads those links back from the keyring, and moves a Proton link that is still in `data.json` into it.
+Some calendar links are secrets themselves: anyone with the link can read the calendar. Proton's feed links are one such kind, and `ics::is_proton` spots them. Such a calendar gets `url_secret` set, its link goes to the keyring under `feed:<id>`, and `data.json` holds `keyring:` in its place. At start, `App::keep_private_links` (in `src/syncing/connect.rs`) reads those links back from the keyring, and moves a Proton link that is still in `data.json` into it.
 
 ## Testing
 
