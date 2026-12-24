@@ -3,7 +3,7 @@ title: Privacy and your data
 description: Where Katlendar keeps your calendars, tasks and passwords, and what it sends over the internet.
 ---
 
-Katlendar has no account and no server of its own. Your calendars and tasks stay on your computer, and go only to the accounts you connect.
+Katlendar has no account and no server of its own. Your calendars and tasks stay on your computer, and go only to the accounts you connect and to the [agents and scripts](mcp) you set up.
 
 ![Settings › Info](/guide/img/settings-info.webp)
 
@@ -16,6 +16,7 @@ Katlendar has no account and no server of its own. Your calendars and tasks stay
 | Calendars and tasks | `data.json` | Linux: `~/.local/share/katlendar/` · Windows: `%APPDATA%\katlendar\` · macOS: `~/Library/Application Support/katlendar/` |
 | Settings and shortcuts | `config.json` | Linux: `~/.config/katlendar/` · Windows and macOS: beside `data.json` |
 | Passwords, tokens, private links | Your desktop's keyring | GNOME Keyring, KWallet, macOS Keychain, Windows Credential Manager |
+| Token of the [local HTTP API](mcp#local-http-api) | `api-token` | Beside `data.json`, once you have used that API |
 
 Links of subscribed calendars other than Proton's are kept in `data.json` as plain text.
 
@@ -27,12 +28,29 @@ To back up, copy the two files. To move to another computer, copy them over and 
 
 ## What is sent, and where
 
-- **Your accounts.** Events and tasks go between your computer and the accounts you connected, and nowhere else.
+- **Your accounts.** Events and tasks go straight between your computer and the accounts you connected. For Google, Katlendar uses its CalDAV address, and reads the labels of your events through Google's Calendar API.
+- **Agents and scripts.** See [below](#agents-and-scripts).
 - **Place search.** What you type in a **Location** field, and the area the map shows, go to the search service you chose. See [Places](places).
 - **Updates.** See below.
 - **Feedback.** Only when you press **Send report**. See [Send feedback](#send-feedback).
 
 Nothing else: no usage statistics, no crash reports.
+
+## Agents and scripts
+
+An AI agent, a script or a widget can use your calendar through Katlendar. See [AI agents and scripts](mcp).
+
+| Way in | On by default | Can change data |
+|---|---|---|
+| MCP server, for AI agents | No: an agent has it only once you add Katlendar to that agent | Yes |
+| Command line, `katlendar-cli` | Yes, for any program that runs under your user account | Yes: tick off a task, plan tasks |
+| Local HTTP API | No: turn it on in **Settings › MCP**, or run `katlendar-cli serve` | No |
+
+The HTTP API answers only on this computer, and gives out your data only to a request that carries its token.
+
+They can read the titles, times, places and notes of your events and tasks, also those from Google and your other accounts. Katlendar does not hand out your passwords or sign-in tokens. A change to a calendar or list that syncs goes to its service at the next sync.
+
+> [!warning] An agent that runs in the cloud sends what it reads to its provider. That provider's own terms and privacy policy then apply, so read them before you connect it.
 
 ## Check for updates
 
