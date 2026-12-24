@@ -86,7 +86,7 @@ Under **Settings › Task lists** you can:
 - Add a list: type a name and click **+ Add list**.
 - Remove a list: point at it and click **Remove**, or use **Remove** in the list's menu in the task panel. Its tasks are kept and go to your [default task list](#default-task-list), or to the Inbox if you removed the default one. A note says how many went where, and offers **Undo**.
 
-A list from a synced account (a [CalDAV](caldav) server, [Todoist](todoist) or [ClickUp](clickup)) syncs both ways. To leave out the tasks a CalDAV calendar holds, untick **tasks too** beside it under **Settings › Calendars**. Todoist and ClickUp bring in all their lists, until you sign out.
+A list from a synced account (a [CalDAV](caldav) server, [Todoist](todoist) or [ClickUp](clickup)) or an [Obsidian](obsidian) vault syncs both ways. To leave out the tasks a CalDAV calendar holds, untick **tasks too** beside it under **Settings › Calendars**. Todoist and ClickUp bring in all their lists, until you sign out.
 
 If a list is deleted on its server, it goes away here too. Tasks you changed or added that were not sent yet are kept in your Inbox, with their blocks.
 

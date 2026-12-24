@@ -17,6 +17,7 @@ Katlendar has no account and no server of its own. Your calendars and tasks stay
 | Settings and shortcuts | `config.json` | Linux: `~/.config/katlendar/` · Windows and macOS: beside `data.json` |
 | Passwords, tokens, private links | Your desktop's keyring | GNOME Keyring, KWallet, macOS Keychain, Windows Credential Manager |
 | Token of the [local HTTP API](mcp#local-http-api) | `api-token` | Beside `data.json`, once you have used that API |
+| Copies of [Obsidian](obsidian#how-your-notes-are-kept-safe) notes, from before Katlendar changed them | `vault-backups` | Beside `data.json`, once a note was changed. Kept for at least 30 days |
 
 Links of subscribed calendars other than Proton's are kept in `data.json` as plain text.
 
@@ -29,6 +30,7 @@ To back up, copy the two files. To move to another computer, copy them over and 
 ## What is sent, and where
 
 - **Your accounts.** Events and tasks go straight between your computer and the accounts you connected. For Google, Katlendar uses its CalDAV address, and reads the labels of your events through Google's Calendar API.
+- **An Obsidian vault.** Nothing is sent: Katlendar reads and writes the notes in the folder you chose, on your computer.
 - **Agents and scripts.** See [below](#agents-and-scripts).
 - **Place search.** What you type in a **Location** field, and the area the map shows, go to the search service you chose. See [Places](places).
 - **Updates.** See below.
@@ -48,7 +50,7 @@ An AI agent, a script or a widget can use your calendar through Katlendar. See [
 
 The HTTP API answers only on this computer, and gives out your data only to a request that carries its token.
 
-They can read the titles, times, places and notes of your events and tasks, and details a service sent along, such as an event's address there. This includes the events and tasks from Google and your other accounts. Of a Todoist or ClickUp task they get everything the service sent, which can include names and email addresses of people on it. Katlendar does not hand out your passwords or sign-in tokens. A change to a calendar or list that syncs goes to its service at the next sync.
+They can read the titles, times, places and notes of your events and tasks, and details a service sent along, such as an event's address there. This includes the events and tasks from Google and your other accounts. Of a Todoist or ClickUp task they get everything the service sent, which can include names and email addresses of people on it. Of a task from an Obsidian vault they get its lines, where its note is, and for a note that is a task the whole note with its properties. Katlendar does not hand out your passwords or sign-in tokens. A change to a calendar or list that syncs goes to its service at the next sync.
 
 > [!warning] An agent that runs in the cloud sends what it reads to its provider. That provider's own terms and privacy policy then apply, so read them before you connect it.
 
