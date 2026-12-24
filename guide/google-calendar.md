@@ -41,14 +41,16 @@ You need a Google account. No billing account is needed.
    for example `katlendar`. Make sure the new project is selected before
    going on.
 
-### 2. Switch on the CalDAV API
+### 2. Switch on the two APIs
 
-Katlendar talks to Google over CalDAV, so this is the one API it needs.
+1. Open the [CalDAV API page](https://console.cloud.google.com/apis/library/caldav.googleapis.com)
+   and click **Enable**. Katlendar reads and saves your events through it.
+2. Open the [Google Calendar API page](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com)
+   and click **Enable**. Katlendar only reads the labels of your events
+   through it, because CalDAV leaves them out.
 
-1. Open the [CalDAV API page](https://console.cloud.google.com/apis/library/caldav.googleapis.com).
-2. Click **Enable**.
-
-You do *not* need the "Google Calendar API".
+Without the second one your events still sync, but without the names and
+colours of their labels.
 
 ### 3. Set up the sign-in screen
 
@@ -107,6 +109,7 @@ Katlendar also tells Google to forget it.
 | `access_denied` or "has not completed the Google verification process" | The app is in Testing and you aren't a test user | Publish the app (step 4) or add yourself as a test user |
 | "CalDAV API has not been used in project…" | The API is off, or it was switched on in another project | Enable it in the same project as the client (step 2) |
 | Katlendar asks you to sign in again after a week | The app is still in Testing | Publish it (step 4), then sign in once more |
+| Events show, but without the colours of their labels | The Google Calendar API is off in your project | Enable it in the same project as the client (step 2) |
 | `invalid_client` | The ID or secret was cut off when copying | Paste the downloaded JSON instead |
 
 The same client can sign in several of your Google accounts: publish the app, or add each address as a test user. The client ID is kept in Katlendar's data file. The sign-in itself (and the client secret) is kept in your desktop's keyring.
