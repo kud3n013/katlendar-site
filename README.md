@@ -25,7 +25,7 @@ The (i) next to a setting opens the heading named like that setting. So the guid
 
 The site also offers `/download/windows`, `/download/macos`, `/download/linux`, `/download/deb` and `/download/checksums`. Each one is a direct link to that file in the newest release, so it never goes stale.
 
-If the app gains a new link, add its address to this table and to the app's `CLAUDE.md`.
+This table is the one full list of these addresses. If the app gains a new link, add its address here.
 
 ## Layout
 
