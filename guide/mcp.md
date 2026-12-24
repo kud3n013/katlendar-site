@@ -18,9 +18,9 @@ Another agent works too if it can start a local MCP server: give it the path of 
 
 Katlendar never edits these files itself. Copy puts the command or snippet on the clipboard.
 
-Once set up, ask the agent things like "what's on tomorrow?", "find me an hour for the report this week" or "move my open tasks to Monday". It can read your agenda, tasks, calendars and lists, find free time, create, rename, move, tick and delete events and tasks, and plan tasks into your frames. A change it makes is one you can undo in the window.
+Once set up, ask the agent things like "what's on tomorrow?", "find me an hour for the report this week" or "move my open tasks to Monday". It can read your agenda, tasks, calendars and lists, and find free time. It can add and delete events, add, rename, move, tick and delete tasks, plan tasks into your frames, and add calendars and lists. A change it makes while Katlendar is open is one you can undo in the window.
 
-> [!note] An agent sees the titles, times, places and notes of what it reads. Agents that run in the cloud send what they read to their service.
+> [!note] An agent sees the titles, times, places and notes of your events and tasks, and details a service sent along, such as an event's address there. Of a Todoist or ClickUp task it sees everything the service sent, which can include names and email addresses of people on it. It does not get your passwords or sign-in tokens. An agent that runs in the cloud sends what it reads to its provider, whose own terms and privacy policy then apply. See [Privacy and your data](privacy#agents-and-scripts).
 
 ## Local HTTP API
 
