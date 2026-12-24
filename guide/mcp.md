@@ -20,7 +20,7 @@ Katlendar never edits these files itself. Copy puts the command or snippet on th
 
 Once set up, ask the agent things like "what's on tomorrow?", "find me an hour for the report this week" or "move my open tasks to Monday". It can read your agenda, tasks, calendars and lists, and find free time. It can add and delete events, add, rename, move, tick and delete tasks, plan tasks into your frames, and add calendars and lists. A change it makes while Katlendar is open is one you can undo in the window.
 
-> [!note] An agent sees the titles, times, places and notes of your events and tasks, and details a service sent along, such as an event's address there. Of a Todoist or ClickUp task it sees everything the service sent, which can include names and email addresses of people on it. It does not get your passwords or sign-in tokens. An agent that runs in the cloud sends what it reads to its provider, whose own terms and privacy policy then apply. See [Privacy and your data](privacy#agents-and-scripts).
+> [!note] An agent sees the titles, times, places and notes of your events and tasks, and details a service sent along, such as an event's address there. Of a Todoist or ClickUp task it sees everything the service sent, which can include names and email addresses of people on it. Of a task from an [Obsidian](obsidian) vault it sees its lines, and for a note that is a task the whole note with its properties. It does not get your passwords or sign-in tokens. An agent that runs in the cloud sends what it reads to its provider, whose own terms and privacy policy then apply. See [Privacy and your data](privacy#agents-and-scripts).
 
 ## Local HTTP API
 
