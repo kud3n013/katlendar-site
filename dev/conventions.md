@@ -16,17 +16,18 @@ Most features come in pairs: one for events, one for tasks. Before changing eith
 | the event editor (`event_form`) | the task editor (`task_form`) |
 | the Event tab of the new block window (`dlg_create`) | its Task tab |
 
-Both settings pages are topped by `collection_top`. Both editors are in `src/dialogs.rs`.
+Both settings pages are in `src/settings/collections.rs`, topped by `collection_top`. The editors sit side by side in `src/dialogs/`, as `event_form.rs` and `task_form.rs`.
 
 A change is finished when a picture of each sibling shows the same layout (see [Testing](testing#screenshots)). A new feature with an events half and a tasks half gets both, built alike.
 
 ## Settings helpers
 
-Build settings rows from the helpers in `src/settings.rs`:
+Build settings rows from the helpers in `src/settings/mod.rs` (`collection_top` is in `src/settings/collections.rs`):
 
 | Helper | What it draws |
 |---|---|
-| `heading` | a page's or a section's title |
+| `page_top` | a page's title, and a line on what it is for |
+| `heading` | the title of a part of a page |
 | `row` | a named setting with its tooltip and (i) |
 | `combo` | a dropdown |
 | `add_row` | a name field with a "+ Add …" button |
@@ -38,7 +39,7 @@ When two pages need the same widget, it becomes a helper there.
 
 ## Words
 
-Every text a person reads goes through `strings.rs`:
+Every text a person reads goes through `crates/katlendar-core/src/strings.rs`:
 
 | Call | Use it for |
 |---|---|
@@ -49,7 +50,7 @@ Every text a person reads goes through `strings.rs`:
 
 `strings::english(text)` gives back the English words. Settings rows use it for their guide link.
 
-Translations go in a file under `src/strings/` and into `CATALOGS`. There are none yet. The language comes from `KATLENDAR_LANG`, then `LC_ALL`, `LC_MESSAGES` and `LANG`.
+There are no translations yet. Each will be a file in a folder named `strings`, beside `strings.rs`, and an entry in `CATALOGS`. The language comes from `KATLENDAR_LANG`, then `LC_ALL`, `LC_MESSAGES` and `LANG`.
 
 Write words the way the rest of the app does: plain, short, and saying what to do next.
 

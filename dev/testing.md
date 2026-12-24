@@ -9,13 +9,13 @@ description: The test suite, the sibling test, pictures of the window and the ch
 cargo test
 ```
 
-There are about 220 tests. Most sit at the bottom of the file they test, in a `tests` module. Tests that draw the window use `egui_kittest` and run headless, so they need no screen.
+This runs the tests of the app and of the packages in `crates/`, more than 450 of them. Many sit at the bottom of the file they test, in a `tests` module. Larger groups have a `tests.rs` beside the code, or a file in a package's `tests/` folder. Tests that draw the window use `egui_kittest` and run headless, so they need no screen.
 
 CI (`.github/workflows/ci.yml`) runs on every pull request:
 
 | System | What runs |
 |---|---|
-| Ubuntu | `cargo test --locked` |
+| Ubuntu | `cargo test --locked -- --test-threads=1` |
 | Windows, macOS | `cargo check --locked` |
 
 It skips changes that touch only `site/`, `docs/` or Markdown files.
@@ -44,7 +44,7 @@ Open the PNG to check it. An AI helper can read it too.
 
 ### Test aids
 
-`src/testaid.rs` lists every aid. Each is an environment variable that sets the window up before the picture.
+Each aid is an environment variable that sets the window up before the picture. These are most of them; `src/testaid.rs` lists every one.
 
 | Aid | What it does |
 |---|---|
@@ -61,8 +61,8 @@ Open the PNG to check it. An AI helper can read it too.
 | `KATLENDAR_GREY` | scheduled tasks are done and every frame skips tomorrow |
 | `KATLENDAR_BUFFERS` | buffers around each Work event |
 | `KATLENDAR_BLOCKS=dynamic` | blocks painted as gradients of their colours |
-| `KATLENDAR_SHOW_MENU=<name>` | a right-click menu, shown in a window |
-| `KATLENDAR_SHOW_SETTINGS=<page>` | a settings page: general, appearance, active, lists, tags, colours, planner, frames, quick, calendars, maps, shortcuts or info |
+| `KATLENDAR_SHOW_MENU=<name>` | a menu, shown in a window |
+| `KATLENDAR_SHOW_SETTINGS=<page>` | a settings page: general, appearance, active, lists, tags, colours, planner, frames, quick, calendars, maps, mcp, shortcuts or info |
 | `KATLENDAR_SETTINGS_QUERY`, `KATLENDAR_SHORTCUT_QUERY` | text typed into the settings or shortcut search |
 | `KATLENDAR_SUB_KIND=<n>`, `KATLENDAR_SUB_URL=<url>` | the integration being set up, and a subscription address |
 | `KATLENDAR_SHOW_CREATE[=frame]`, `KATLENDAR_CREATE_AT=15` | the new block window open, its block at that hour |
@@ -101,15 +101,25 @@ Some tests talk to a real calendar server when you give them one. Without the va
 
 ## Live checks
 
-Live checks use the real accounts set up in your own copy of katlendar. They are marked `#[ignore]`, so `cargo test` skips them. Run them by hand:
+Live checks talk to the real services. They are marked `#[ignore]`, so `cargo test` skips them. Run them by hand.
+
+**Proton** uses the account set up in your own copy of katlendar (`src/syncing/live.rs`):
 
 ```bash
-cargo test live_ -- --ignored --nocapture
+cargo test -p katlendar live_ -- --ignored --nocapture
 ```
 
-Each makes a test event about a week ahead, named "katlendar map check (delete me)", changes it and deletes it again, also when a step fails. They go through the same code as the app: the keyring's secret, `open_account`, `sync::push` and `pull`. They only read `data.json` and `config.json`, so the app may stay open.
+It makes a test event about a week ahead, named "katlendar map check (delete me)", changes it and deletes it again, also when a step fails. It goes through the same code as the app: the keyring's secret, `open_account`, `sync::push` and `pull`. It only reads `data.json` and `config.json`, so the app may stay open. `KATLENDAR_LIVE_CALENDAR` names the calendar to use; without it, the first one that can be written to. What the map checks found is in `docs/map-checks.md`.
 
-`KATLENDAR_LIVE_CALENDAR` names the calendar to use; without it, the first one that can be written to. Only Proton is covered so far (`src/syncing/live.rs`). What the map checks found is in `docs/map-checks.md`.
+**ClickUp** needs a List that may be written to (`crates/katlendar-core/tests/clickup_live.rs`):
+
+```bash
+KATLENDAR_LIVE_CLICKUP_LIST=<list id> KATLENDAR_LIVE_CLICKUP_ACCOUNT=<account id> cargo test -p katlendar-core --test clickup_live -- --ignored --test-threads=1
+```
+
+The account ID is that of a ClickUp account in your `data.json`, whose token is read from the keyring. `KATLENDAR_LIVE_CLICKUP_TOKEN` gives a token instead. Only the named List is synced. Every task made there is named "Katlendar live test …" and deleted when its test ends.
+
+No other service has a live check yet.
 
 The keyring check needs a running keyring:
 

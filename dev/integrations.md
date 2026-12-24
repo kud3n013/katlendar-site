@@ -1,13 +1,13 @@
 ---
 title: Integrations
-description: How katlendar is registered with Microsoft and Google, and how it reaches Proton, Nextcloud and Todoist.
+description: How katlendar is registered with Microsoft and Google, and how it reaches Proton, Nextcloud, Todoist and ClickUp.
 ---
 
-The sync code for each service is in `src/sync/`. [Sync](sync) explains how they fit together.
+The sync code for each service is in `crates/katlendar-core/src/sync/`. [Sync](sync) explains how they fit together.
 
 ## Signing in through the browser
 
-`src/sync/oauth.rs` signs in as RFC 8252 describes for programs on a person's own computer:
+`crates/katlendar-core/src/sync/oauth.rs` signs in as RFC 8252 describes for programs on a person's own computer:
 
 - the sign-in page opens in the browser;
 - its answer comes back to a port on this computer that listens only for that one answer, on `127.0.0.1` with a port the system picks;
@@ -17,7 +17,7 @@ The access token is held in memory only. The refresh token goes to the keyring (
 
 ## Microsoft 365 and Outlook.com
 
-`src/sync/graph.rs`, through Microsoft Graph.
+`crates/katlendar-core/src/sync/graph.rs`, through Microsoft Graph.
 
 katlendar has its own app registration in Microsoft Entra. Its ID is `graph::CLIENT_ID`, `7d77eefe-6ef2-4727-8915-fadd4c44d9b8`. It is:
 
@@ -40,7 +40,7 @@ If the Microsoft client ID ever changes, change it in both places: `graph::CLIEN
 
 ## Google Calendar
 
-`src/sync/google.rs`, through Google's CalDAV address, `https://apidata.googleusercontent.com/caldav/v2/<email>/user`.
+`crates/katlendar-core/src/sync/google.rs`, through Google's CalDAV address, `https://apidata.googleusercontent.com/caldav/v2/<email>/user`. The labels events carry are missing there, so they are read from Google's Calendar API (`google::API`). When they can't be read, the events still come.
 
 katlendar has its own OAuth client with Google, of the type "Desktop app", in the Google Cloud project "katlendar". It works like Microsoft's:
 
@@ -72,30 +72,52 @@ Google has not yet verified katlendar's brand and its use of the calendar scope.
 
 ## Proton
 
-`src/sync/proton.rs`, `proton_srp.rs` and `proton_keys.rs`. **This is unofficial.** Proton publishes no calendar API for other programs. The code follows what Proton's own open-source clients do (WebClients, go-proton-api, go-srp).
+`crates/katlendar-core/src/sync/proton.rs`, `proton_srp.rs` and `proton_keys.rs`. **This is unofficial.** Proton publishes no calendar API for other programs. The code follows what Proton's own open-source clients do (WebClients, go-proton-api, go-srp).
 
 - It talks to `https://mail.proton.me/api`.
 - It signs in with SRP, ported from go-srp (MIT), and asks for the second factor when the account has one.
-- Events are end-to-end encrypted. The password opens the account's keys, those open each calendar's key, and that opens the events. The `pgp` crate does the decryption.
+- Events are end-to-end encrypted. The password opens the account's keys, those open each calendar's key, and that opens the events. The `pgp` crate decrypts and encrypts them.
 - The password itself is never kept.
 - It names itself to Proton as `Other`. `KATLENDAR_PROTON_APPVERSION` sets another name, should Proton start refusing that one.
 
 Because the API isn't public, Proton can change it without notice. The live check covers Proton end to end; run it after any change here (see [Testing](testing#live-checks)).
 
-When Proton answers with error 9001, it wants a check that the person is human. The app can't show that check, so it asks them to sign out and sign in again.
+When Proton answers with error 9001, it wants a check that the person is human. While signing in, the app opens that check in the browser, and the person then presses the sign-in button again. During a later sync it can't, so it asks them to sign out and sign in again.
 
 ## Nextcloud
 
-`src/sync/nextcloud.rs`. Nextcloud is reached over CalDAV, with a sign-in through the browser ("Login Flow v2"). The person signs in on the server's own page, and the server hands katlendar an app password of its own. The main password is never seen.
+`crates/katlendar-core/src/sync/nextcloud.rs`. Nextcloud is reached over CalDAV, with a sign-in through the browser ("Login Flow v2"). The person signs in on the server's own page, and the server hands katlendar an app password of its own. The main password is never seen.
 
 ## Todoist
 
-`src/sync/todoist.rs`, through Todoist's API v1 with the person's own API token. Each project is a task list. Tasks are read through the Sync endpoint, which hands back only what changed since the last read, and written as commands to the same endpoint.
+`crates/katlendar-core/src/sync/todoist.rs`, through Todoist's API v1 with the person's own API token. Each project is a task list. Tasks are read through the Sync endpoint, which hands back only what changed since the last read, and written as commands to the same endpoint.
+
+## ClickUp
+
+`crates/katlendar-core/src/sync/clickup.rs`, through ClickUp's API v2 (`clickup::API`) with the person's own personal token. The token is pasted on Settings › Calendars and kept in the keyring only once ClickUp has accepted it. It is sent as it is, with no "Bearer" in front, and only to ClickUp. One ClickUp account can be connected at a time.
+
+Each List is a task list named "Space / List", whether it is in a folder or not. Archived Lists are left out. A List the person may only view or comment on is read-only.
+
+**What syncs both ways:** the name, the description as Markdown, the due day, the priority, the time estimate, tags, and whether the task is done.
+
+- A status of the type `closed` or `done` counts as done. Ticking a task gives it the List's closed status, and unticking its first open one. A List without such a status refuses the change.
+- An update sends only the fields that differ from the server's copy kept in `Task.raw`. Tags can't be set that way, so each one added or removed is a request of its own.
+- ClickUp gives no versions. A task whose `date_updated` is no longer the one read here has changed there, and the server wins (see [Sync](sync#writing-back)).
+- When the answer to a new task was lost, the next sync looks for a task of that name made since `Task.sending`, so the task isn't made twice.
+
+**What doesn't sync:** due times, repeats, custom fields, assignees, sprint points, checklists, dependencies and attachments. They stay in ClickUp as they are; a due time is kept as long as the day isn't changed here. A place or a repeat set here stays here. Subtasks come in as ordinary tasks.
+
+**Limits:**
+
+- ClickUp doesn't report deleted tasks. Most reads ask only for what changed, and each List is read whole again once a day (`WHOLE_EVERY_SECS`), so a task deleted there can take up to a day to go away here.
+- ClickUp allows most plans 100 requests a minute. Its answer to one too many counts as `RateLimited`, and the account is tried again later.
+
+**Tests:** the ones in `clickup.rs` check single requests against a stand-in server. `crates/katlendar-core/tests/clickup.rs` runs whole syncs against a stand-in that keeps its tasks the way ClickUp does. `crates/katlendar-core/tests/clickup_live.rs` does the same with the real ClickUp, by hand (see [Testing](testing#live-checks)).
 
 ## CalDAV and subscriptions
 
-Any other CalDAV server works with an address, a user name and a password (`src/sync/caldav.rs`). A calendar link (`.ics`) can be subscribed to, read only; the app reads it again from time to time (`src/syncing/run.rs`).
+Any other CalDAV server works with an address, a user name and a password (`crates/katlendar-core/src/sync/caldav.rs`). A calendar link (`.ics`) can be subscribed to, read only; the app reads it again from time to time (see [Sync](sync#when-sync-runs)).
 
 ## Trademarks
 
-katlendar is not made by, affiliated with or supported by any of these services. The Todoist settings say so in the app. Check a service's terms before adding one.
+katlendar is not made by, affiliated with or supported by any of these services. The forms that connect Todoist and ClickUp say so in the app, and so do their guide pages. Check a service's terms before adding one.
