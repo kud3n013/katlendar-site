@@ -148,7 +148,8 @@ async function feedback(request, env) {
       ...(attachment ? { attachments: [{ filename: attachment.filename, type: attachment.content_type, disposition: "attachment", content: Uint8Array.from(atob(attachment.data_base64), (c) => c.charCodeAt(0)) }] } : {}),
     });
   } catch (error) {
-    console.error("feedback delivery failed", String(error).slice(0, 200));
+    // the code only: the message could quote an address from the report
+    console.error("feedback delivery failed", (error && (error.code || error.name)) || "unknown");
     return json({ error: "feedback_unavailable" }, 503, headers);
   }
   if (!sent || !sent.messageId) {
