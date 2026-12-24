@@ -46,7 +46,7 @@ Turn it off under **Settings › Info**.
 
 - the email address you gave, if any, so the developer can reply;
 - a picture, if you attached or pasted one;
-- if **Include technical details** is ticked: the Katlendar version, your operating system, your language and the view you were in.
+- if **Include technical details** is ticked: the Katlendar version, your operating system, your processor type, your language and the view you were in.
 
 Never your calendars, events, tasks or accounts. If you close the form with something you have not sent, it asks **Discard unsaved changes?** first. Each report gets a reference such as `KAT-7F3M2Q`; quote it if you write again.
 
