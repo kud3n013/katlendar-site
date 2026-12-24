@@ -35,7 +35,7 @@ A `Delta` carries `upserts`, `tasks`, `deletes` and `changed` addresses, plus th
 - a changed item is written only if the server still has the version that was read;
 - if the server gives no versions, the write goes through.
 
-When the server's copy changed or went in the meantime, **the server wins**: its copy is kept, not the edit made here. An event deleted here that changed on the server stays.
+When the server's copy changed or went in the meantime, **the server wins**: its copy stays in place, and the edit made here is kept as a separate copy: a task's in the Inbox, an event's in the first own calendar. An event deleted here that changed on the server stays.
 
 ## Providers
 

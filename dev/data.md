@@ -27,6 +27,7 @@ Neither file ever holds a password, a token or a private link. Those go to the k
 | `frames` | frames: time set aside for kinds of tasks |
 | `accounts` | synced accounts |
 | `outbox` | events deleted here that a server still has (`PendingDelete`) |
+| `dropped` | tasks a server no longer has in their list, whose blocks here wait to hear whether the task was deleted or only moved (`DroppedTask`); a task kept in the Inbox for its unsent edit can be here too |
 | `next_id` | the last id handed out by `Data::new_id` |
 
 Ids are `u64` and never reused. Events and frames point at a calendar by its id, and tasks at a list by its id.
