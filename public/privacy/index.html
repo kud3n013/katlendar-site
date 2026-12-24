@@ -42,6 +42,7 @@
       <li>Katlendar has no account and no server of its own. Your calendars, tasks and passwords stay on your computer.</li>
       <li>The developer never receives your calendar data, your tasks or your passwords.</li>
       <li>When you connect an account, Katlendar talks to that service directly. Nothing passes through the developer.</li>
+      <li>An AI agent or a script can read and change your calendars and tasks if you set it up to. What an agent reads goes to its provider when the agent runs in the cloud.</li>
       <li>There are no usage statistics, no crash reports, no ads and no tracking.</li>
       <li>The app sends only two things to the developer's website: the update check, which you can turn off, and feedback, only when you press Send report.</li>
     </ul>
@@ -57,6 +58,7 @@
         <li><a href="#google">Google user data</a></li>
         <li><a href="#microsoft">Microsoft user data</a></li>
         <li><a href="#maps">Maps and place search</a></li>
+        <li><a href="#agents">Agents and scripts</a></li>
         <li><a href="#updates">The update check</a></li>
         <li><a href="#nothing-else">What Katlendar does not do</a></li>
         <li><a href="#website">This website</a></li>
@@ -91,17 +93,18 @@
     <tr><td>Settings and shortcuts</td><td><code>config.json</code></td></tr>
     <tr><td>Passwords, sign-in tokens, API keys and private calendar links</td><td>Your desktop's keyring: GNOME Keyring or KWallet on Linux, the Keychain on macOS, Credential Manager on Windows</td></tr>
     <tr><td>Map pictures from OpenStreetMap, so they need not be downloaded again</td><td>A <code>tiles</code> folder beside <code>data.json</code></td></tr>
+    <tr><td>The token for the local HTTP API, made the first time you use that API</td><td><code>api-token</code>, beside <code>data.json</code></td></tr>
   </table></div>
   <p>If you make a folder named like the program with <code>.home</code> after it (for example <code>katlendar.exe.home</code>), Katlendar keeps all of this in that folder instead.</p>
   <p>On Linux with no keyring running, you can choose to keep secrets in a file, <code>secrets.json</code>, beside <code>data.json</code>. Only your user account can read it.</p>
-  <p>These files never leave your computer unless you copy them. To delete everything, remove the folders and the Katlendar entries in your keyring. The guide's page <a href="/guide/privacy/">Privacy and your data</a> shows the exact folders on each system.</p>
+  <p>Katlendar never sends these files anywhere. What it sends out of them, and what an agent or script you set up can read, is described below. To delete everything, remove the folders and the Katlendar entries in your keyring. The guide's page <a href="/guide/privacy/">Privacy and your data</a> shows the exact folders on each system.</p>
 
   <h2 id="accounts">3. Accounts you connect</h2>
   <p>You choose which accounts to connect. Katlendar then exchanges your events and tasks with that service directly, over an encrypted connection (HTTPS). The service sees what any calendar app would show it: your account, your computer's IP address, and the events or tasks being read or written. Katlendar names itself to each service as <code>katlendar</code>.</p>
-  <p>Katlendar uses this data only to show, edit and sync your calendars and tasks. Nothing is sent to the developer or to anyone else.</p>
+  <p>Katlendar uses this data only to show, plan, edit and sync your calendars and tasks, and to answer the agents and scripts you set up (see <a href="#agents">Agents and scripts</a>). Nothing is sent to the developer. Nothing is sent to anyone else either, except a place you show on a map or look up (see <a href="#maps">Maps and place search</a>).</p>
   <div class="table"><table>
     <tr><th>Service</th><th>What Katlendar sends and receives</th><th>Its privacy policy</th></tr>
-    <tr><td>Google Calendar</td><td>Signs in through Google's page in your browser, then reads and writes your calendars over Google's CalDAV address.</td><td><a href="https://policies.google.com/privacy">Google Privacy Policy</a></td></tr>
+    <tr><td>Google Calendar</td><td>Signs in through Google's page in your browser, then reads and writes your calendars over Google's CalDAV address. Reads the labels of your events, which CalDAV leaves out, through Google's Calendar API.</td><td><a href="https://policies.google.com/privacy">Google Privacy Policy</a></td></tr>
     <tr><td>Microsoft 365 and Outlook.com</td><td>Signs in through Microsoft's page in your browser, then reads and writes your calendars through Microsoft Graph.</td><td><a href="https://www.microsoft.com/privacy/privacystatement">Microsoft Privacy Statement</a></td></tr>
     <tr><td>Nextcloud or another CalDAV server</td><td>Reads and writes your calendars and tasks on the server you name. Nextcloud sign-in goes through the server's own page, which gives Katlendar an app password of its own.</td><td>The policy of whoever runs that server</td></tr>
     <tr><td>Proton Calendar</td><td>Signs in with your Proton password the way Proton's own apps do. Your events are decrypted and encrypted on your computer. Your password is not kept.</td><td><a href="https://proton.me/legal/privacy">Proton Privacy Policy</a></td></tr>
@@ -115,14 +118,19 @@
   <h2 id="google">4. Google user data</h2>
   <p>Katlendar signs in to Google as its own OAuth client, registered in the Google Cloud project "katlendar". If your organisation allows no outside apps, you can instead enter the client ID of a Google Cloud project of your own; everything below applies the same way.</p>
   <p>Sign-in happens on Google's page in your browser. Your calendar data then goes straight between your computer and Google. There is no Katlendar server in between.</p>
-  <p>Katlendar asks Google for one permission, <code>https://www.googleapis.com/auth/calendar</code>, which lets it see and edit your Google calendars. Google's CalDAV address takes no narrower permission. Katlendar uses it only to show your Google events in the app and to save the changes you make.</p>
+  <p>Katlendar asks Google for one permission, <code>https://www.googleapis.com/auth/calendar</code>, which lets it see and edit your Google calendars. Google's CalDAV address takes no narrower permission. Katlendar uses the permission in two places:</p>
   <ul>
-    <li><strong>Accessed:</strong> your calendars and their events, and the sign-in tokens Google issues.</li>
-    <li><strong>Used:</strong> only to provide the calendar features you see in the app.</li>
-    <li><strong>Stored:</strong> on your computer only: events in <code>data.json</code>, the sign-in token in your keyring. The developer never receives them.</li>
-    <li><strong>Shared:</strong> with no one. Katlendar does not sell, transfer or disclose Google user data, does not use it for advertising, and does not use it to train AI or machine-learning models.</li>
+    <li><strong>Google's CalDAV address,</strong> to read your calendars and events, and to save the changes you make, or that an agent you set up makes for you.</li>
+    <li><strong>Google's Calendar API,</strong> only to read the labels you give events in Google Calendar, so that Katlendar can show their names and colours. CalDAV leaves these out. Each time a calendar syncs, Katlendar asks for the calendar's labels and for which events carry one. For each event it gets the event's ID, its label and whether it was cancelled, and for one changed date of a repeating event, that date's original start. Katlendar never changes anything through this API.</li>
+  </ul>
+  <p>What happens to your Google data:</p>
+  <ul>
+    <li><strong>Accessed:</strong> your calendars, their events and labels, and the sign-in tokens Google issues.</li>
+    <li><strong>Used:</strong> only to provide the calendar features you see in the app, and to answer the agents and scripts you set up.</li>
+    <li><strong>Stored:</strong> on your computer only: events and labels in <code>data.json</code>, the sign-in token in your keyring. The developer never receives them.</li>
+    <li><strong>Shared:</strong> never with the developer, and with others only in two cases. An agent or script you set up can read your Google events, and an agent that runs in the cloud passes what it reads to its provider (see <a href="#agents">Agents and scripts</a>). And when you show an event's place on a map or look it up, that place goes to the map service (see <a href="#maps">Maps and place search</a>). Katlendar does not transfer or disclose Google user data in any other way. It does not sell it, does not use it for advertising, and does not use it to train AI or machine-learning models.</li>
     <li><strong>Protected:</strong> sent only over encrypted connections (HTTPS); the token is kept in your desktop's keyring (or, on Linux with no keyring, in <code>secrets.json</code> if you chose that).</li>
-    <li><strong>Deleted:</strong> when you sign out in Katlendar, the events and the token are removed from your computer and Google is asked to revoke the sign-in. You can also remove Katlendar's access yourself at any time: open <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>, choose Katlendar, and remove its access.</li>
+    <li><strong>Deleted:</strong> when you sign out in Katlendar, the events, the labels and the token are removed from your computer and Google is asked to revoke the sign-in. You can also remove Katlendar's access yourself at any time: open <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>, choose Katlendar, and remove its access.</li>
   </ul>
   <p>Katlendar's use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
@@ -143,22 +151,34 @@
   </ul>
   <p>Clicking a place to open it in OpenStreetMap, Google Maps or Apple Maps opens that website in your browser, with the place in the link. Apple's policy: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
 
-  <h2 id="updates">7. The update check</h2>
+  <h2 id="agents">7. Agents and scripts</h2>
+  <p>Other programs on your computer can use your calendar through Katlendar, such as an AI agent, a script or a desktop widget. There are three ways in:</p>
+  <ul>
+    <li><strong>The MCP server,</strong> for AI agents such as Claude or Codex. No agent is connected until you add Katlendar to it yourself; <strong>Settings › MCP</strong> shows how. The agent can then read your calendars and tasks. It can also change data: add and delete events, add, change, plan and delete tasks, and add calendars and lists.</li>
+    <li><strong>The command line,</strong> <code>katlendar-cli</code>. It has no switch: it works as soon as Katlendar is installed, for any program that runs under your user account. It can read your calendars and tasks, tick off a task and plan your tasks.</li>
+    <li><strong>The local HTTP API,</strong> for scripts and widgets. It is off until you turn it on under <strong>Settings › MCP</strong> or start it with <code>katlendar-cli serve</code>. It answers only on this computer (<code>127.0.0.1</code>), and gives out your data only to a request that carries the token in <code>api-token</code>. It can only read.</li>
+  </ul>
+  <p><strong>What they can read.</strong> The titles, times, places and notes of your events and tasks, the names of your calendars and lists, and details a service sent along, such as an event's address there. This includes the calendars and tasks of the accounts you connected, Google and Microsoft among them. Katlendar does not hand out your passwords or sign-in tokens.</p>
+  <p><strong>What they change.</strong> A change to a calendar or list that syncs is sent to its service at the next sync, just like a change of your own.</p>
+  <p><strong>Where the data goes then.</strong> Katlendar gives the data to the agent or script on your computer and sends it nowhere else. An agent that runs in the cloud sends what it reads to its provider. That provider's own terms and privacy policy then apply, including on how long it keeps the data and whether it trains AI models with it. Read them before you connect an agent. What a script does with your data is up to that script.</p>
+  <p>To stop, remove Katlendar from the agent's configuration, and turn the local HTTP API off. What an agent's provider already has, you can only ask that provider to delete.</p>
+
+  <h2 id="updates">8. The update check</h2>
   <p>When <strong>Check for updates</strong> is on (it is by default), Katlendar asks once on start, and every 12 hours after, whether a newer version is out. It downloads the list of releases from <code>katlendar.date/releases.json</code>. If this website can't be reached, it asks GitHub's API (<code>api.github.com</code>) instead.</p>
   <p>The request carries nothing about you or your calendars. Like any web request, it reveals your IP address and the Katlendar version you run, which the app sends in its <code>User-Agent</code> header. How this website handles that is explained <a href="#website">below</a>. A request to GitHub is handled under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
   <p>Legal basis: legitimate interest (Article 6(1)(f) GDPR) in telling you about fixes and new versions. You can turn the check off at any time under <strong>Settings › Info</strong>.</p>
 
-  <h2 id="nothing-else">8. What Katlendar does not do</h2>
+  <h2 id="nothing-else">9. What Katlendar does not do</h2>
   <ul>
     <li>No usage statistics, analytics or telemetry.</li>
     <li>No crash reports.</li>
-    <li>No advertising, and no selling or sharing of data.</li>
+    <li>No advertising, no selling of data, and no sharing of it beyond what this statement describes.</li>
     <li>No account with the developer.</li>
-    <li>No AI or machine-learning features that send your data anywhere.</li>
+    <li>No AI or machine-learning features that send your data anywhere. An agent you set up yourself is a separate program: see <a href="#agents">Agents and scripts</a>.</li>
   </ul>
   <p>Katlendar's source code is public at <a href="https://github.com/kud3n013/katlendar">github.com/kud3n013/katlendar</a>, so anyone can check this.</p>
 
-  <h2 id="website">9. This website</h2>
+  <h2 id="website">10. This website</h2>
   <p><code>katlendar.date</code> is run on Cloudflare Workers. Cloudflare, Inc. acts as the developer's processor, under its <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Data Processing Addendum</a>. See also the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</p>
   <ul>
     <li><strong>What is processed.</strong> To deliver a page, Cloudflare handles your IP address, the address you asked for, and your browser's request headers, such as its User-Agent.</li>
@@ -169,14 +189,14 @@
   </ul>
   <p><strong>Transfers outside the EU.</strong> Cloudflare and GitHub are based in the United States. Cloudflare's transfers are covered by the EU–US Data Privacy Framework and by standard contractual clauses in its Data Processing Addendum.</p>
 
-  <h2 id="contact-data">10. When you contact the developer</h2>
+  <h2 id="contact-data">11. When you contact the developer</h2>
   <p>If you email the developer, your email address and message are used only to answer you. They are kept as long as needed for that, and deleted within 2 years after the conversation ends. Legal basis: legitimate interest in answering you (Article 6(1)(f) GDPR).</p>
   <p><strong>Send feedback in the app.</strong> The app's feedback form sends nothing until you press Send report. It then sends what you wrote, the email address you gave (if any), a picture you attached (if any) and, if you leave Include technical details ticked, the app version, operating system, processor type, language and current view. Never your calendars, events, tasks, accounts or passwords. The report passes through <code>katlendar.date</code> on Cloudflare, which emails it to the developer and does not store it. The developer handles it as an email above: to answer and improve Katlendar, deleted within 2 years. Legal basis: legitimate interest (Article 6(1)(f) GDPR).</p>
   <p><strong>If a report can't be sent,</strong> the form lets you copy it, open an email draft or open a GitHub issue. The email goes only when you send it yourself. For the GitHub issue, your browser opens a page on <code>katlendar.date</code> and hands what you wrote on to GitHub's public issue form, without sending it to this website. GitHub receives the text when that form opens, but nothing is posted until you submit it there.</p>
   <p><strong>Katlendar 0.1.0-beta.10 and earlier</strong> differ in two ways. For the GitHub issue, the text does pass through <code>katlendar.date</code>. It can be in the sample of requests that Cloudflare keeps (see <a href="#website">This website</a>), but not in the site's logs. And the copied report, the email draft and the GitHub issue all include the app version, operating system and processor type, even if you untick Include technical details.</p>
   <p>Issues and discussions on GitHub are public. Don't post personal data there.</p>
 
-  <h2 id="rights">11. Your rights</h2>
+  <h2 id="rights">12. Your rights</h2>
   <p>Under the GDPR you have the right to:</p>
   <ul>
     <li>access the personal data the developer holds about you (Article 15);</li>
@@ -190,7 +210,7 @@
   <p>You also have the right to complain to a data protection supervisory authority, in particular in the EU country where you live or work (Article 77 GDPR). The developer lives in Belgium, where the authority is the <a href="https://www.dataprotectionauthority.be/">Belgian Data Protection Authority</a> (Gegevensbeschermingsautoriteit / Autorité de protection des données).</p>
   <p>No decisions about you are made by automated means, and no profiles are built.</p>
 
-  <h2 id="changes">12. Changes to this statement</h2>
+  <h2 id="changes">13. Changes to this statement</h2>
   <p>If Katlendar or this website start handling data differently, this page will be updated first and its effective date changed. Earlier versions are kept in the website's <a href="https://github.com/kud3n013/katlendar-site/commits/main/public/privacy/index.html">public history</a>.</p>
 </main>
 
