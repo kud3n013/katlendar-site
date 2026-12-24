@@ -1,6 +1,6 @@
 ---
 title: Integrations
-description: How katlendar is registered with Microsoft and Google, and how it reaches Proton, Nextcloud, Todoist and ClickUp.
+description: How katlendar is registered with Microsoft and Google, and how it reaches Proton, Nextcloud, Todoist, ClickUp and GitHub.
 ---
 
 The sync code for each service is in `crates/katlendar-core/src/sync/`. [Sync](sync) explains how they fit together.
@@ -114,10 +114,22 @@ Each List is a task list named "Space / List", whether it is in a folder or not.
 
 **Tests:** the ones in `clickup.rs` check single requests against a stand-in server. `crates/katlendar-core/tests/clickup.rs` runs whole syncs against a stand-in that keeps its tasks the way ClickUp does. `crates/katlendar-core/tests/clickup_live.rs` does the same with the real ClickUp, by hand (see [Testing](testing#live-checks)).
 
+## GitHub
+
+`crates/katlendar-core/src/sync/github.rs`, through GitHub's REST API with the person's own token. It only reads. The one task list, `github::ASSIGNED`, holds the open issues and pull requests assigned to the person; review requests could be a second.
+
+- `GET /issues` names everything assigned and open. An issue known here and missing there is asked for by itself, at the address in `Task.href`: closed means done, open but assigned to others means it leaves, a redirect means it moved or its repository was renamed, and 404 or 410 means it is gone. Any answer that can't be read fails the whole read and changes nothing.
+- Which issues to ask for comes from the tasks themselves (`Data::mirrored_open`), not from a saved sync state, so an undo or a restored backup can't leave a task behind or bring it in twice.
+- A task is known by GitHub's numeric `id`. When a moved issue has a new one, `Delta.renamed` hands the task over.
+- `Task.raw` holds a `Seen`: the title, labels, link and whether it is closed, as GitHub said last. `model/mirrored.rs` takes over only what changed since, so what the person set stays.
+- After a rate limit nothing is sent before the time GitHub names in `Retry-After` or `X-RateLimit-Reset`.
+
+**Tests:** `crates/katlendar-core/tests/github.rs` runs whole syncs against a stand-in GitHub.
+
 ## CalDAV and subscriptions
 
 Any other CalDAV server works with an address, a user name and a password (`crates/katlendar-core/src/sync/caldav.rs`). A calendar link (`.ics`) can be subscribed to, read only; the app reads it again from time to time (see [Sync](sync#when-sync-runs)).
 
 ## Trademarks
 
-katlendar is not made by, affiliated with or supported by any of these services. The forms that connect Todoist and ClickUp say so in the app, and so do their guide pages. Check a service's terms before adding one.
+katlendar is not made by, affiliated with or supported by any of these services. The forms that connect Todoist, ClickUp and GitHub say so in the app, and so do their guide pages. Check a service's terms before adding one.

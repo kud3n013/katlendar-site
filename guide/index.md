@@ -25,7 +25,7 @@ New to Katlendar? Read these in order.
 
 ## Connect your calendars
 
-Katlendar works on its own, and it can also sync with [Google Calendar](google-calendar), [Microsoft 365 and Outlook.com](microsoft-365), [CalDAV and Nextcloud](caldav), [Proton Calendar](proton), [Todoist](todoist) and [ClickUp](clickup), or [subscribe to any calendar by link](subscriptions). Start at [Accounts](accounts).
+Katlendar works on its own, and it can also sync with [Google Calendar](google-calendar), [Microsoft 365 and Outlook.com](microsoft-365), [CalDAV and Nextcloud](caldav), [Proton Calendar](proton), [Todoist](todoist), [ClickUp](clickup) and [GitHub](github), or [subscribe to any calendar by link](subscriptions). Start at [Accounts](accounts).
 
 ## Find your way around
 

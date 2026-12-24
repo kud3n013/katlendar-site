@@ -1,6 +1,6 @@
 ---
 title: Accounts and integrations
-description: Bring in calendars and task lists from Google, Microsoft, CalDAV servers, Nextcloud, Proton, Todoist, ClickUp and calendar links.
+description: Bring in calendars and task lists from Google, Microsoft, CalDAV servers, Nextcloud, Proton, Todoist, ClickUp, GitHub and calendar links.
 ---
 
 Katlendar works on its own, with calendars and lists kept on your computer. To see the calendars you already have elsewhere, connect them under **Settings › Calendars**.
@@ -19,6 +19,7 @@ At the top of that page, pick a kind:
 | **Proton** | Both ways, with limits | [Proton Calendar](proton) |
 | **Todoist** | Tasks, both ways | [Todoist](todoist) |
 | **ClickUp** | Tasks, both ways | [ClickUp](clickup) |
+| **GitHub** | Tasks, read-only | [GitHub](github) |
 
 "Both ways" means a change you make in Katlendar is sent to the account, and a change made elsewhere comes in.
 

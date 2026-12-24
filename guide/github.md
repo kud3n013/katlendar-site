@@ -1,0 +1,65 @@
+---
+title: GitHub
+description: See the issues and pull requests assigned to you as tasks, and plan time for them.
+---
+
+The open issues and pull requests assigned to you on GitHub come in as tasks, in a [list](tasks#task-lists) of their own called **GitHub**. Katlendar only reads GitHub: nothing you do here changes anything there.
+
+## Connect
+
+1. On GitHub, [make a fine-grained token](https://github.com/settings/personal-access-tokens/new?name=Katlendar&description=Reads+what+is+assigned+to+me&issues=read&pull_requests=read). This link fills in the name and the permissions.
+2. Under **Resource owner**, pick yourself, or the organisation whose issues you want to see.
+3. Under **Repository access**, pick **All repositories**, or only the ones you want to see here.
+4. Under **Permissions**, check that **Issues** and **Pull requests** are set to **Read-only**. It needs nothing else.
+5. Click **Generate token** and copy the token.
+6. In Katlendar, **Settings › Calendars**, at the top, click **GitHub**. Paste the token and click **Connect**.
+
+The token is kept in your desktop's keyring, and only once GitHub has accepted it. Anyone with it can read those issues, so don't share it. You can connect one GitHub account at a time.
+
+GitHub's tokens expire after the time you pick when you make one. Katlendar then says that GitHub refused the token. Make a new one and paste it in the same place: it replaces the old one, and your tasks keep their due dates and blocks. Don't sign out first, because that removes the tasks.
+
+## Which token to make
+
+No single kind of token sees everything:
+
+| Token | What it can't see |
+|---|---|
+| **Fine-grained** (recommended) | Anything of a second owner: it covers you or one organisation. Repositories where you are an outside collaborator. Organisations that block these tokens, or have not approved yours yet. |
+| **Classic**, with the `repo` scope | Organisations that block these tokens, and those with single sign-on until you authorise the token for them. |
+
+A classic token sees all your organisations at once, but it can also **change** everything you can change on GitHub, because GitHub has no read-only one for private repositories. Katlendar doesn't use that, but whoever gets hold of the token could. Make one only if you need several owners in one list.
+
+When something is missing from the list, the token usually can't see it. GitHub doesn't say so.
+
+## What comes in
+
+- The title.
+- The labels, as [tags](tags). A label of several words is joined with hyphens: `good first issue` becomes `good-first-issue`.
+- A link back to GitHub, in the notes.
+
+The text of the issue and its comments stay on GitHub.
+
+## What stays yours
+
+The due date, duration, priority, notes, your own tags and the blocks you plan are only in Katlendar, and syncing leaves them alone. The [planner](planner) plans these tasks like any other. If you rename a task, your title stays until the title changes on GitHub.
+
+## When a task is done
+
+- **Closed or merged on GitHub:** the task is ticked here. If the issue is opened again, so is the task.
+- **Ticked here:** the task is done here only. The issue stays open on GitHub.
+- **No longer assigned to you:** the task leaves the list. Blocks still ahead go with it, and blocks that have begun stay on your calendar as ordinary events. The same happens when the issue is deleted, or when the token can no longer see it.
+- **Moved to another repository**, or the repository renamed: it stays the same task, with a new link.
+
+A task from GitHub can't be moved to another list. It can't be deleted while its issue is open, because it would come back. Tick it off instead.
+
+## Limits
+
+- Reviews you are asked for don't come in, only what is assigned to you.
+- Milestones and projects are not read, so their dates don't become due dates.
+- GitHub Enterprise servers with an address of their own can't be connected.
+
+## Sign out
+
+**Sign out and remove**, under [Manage integrations](accounts#manage-integrations), takes the GitHub list out of Katlendar, with what you planned for its tasks, and deletes the token from your keyring. This doesn't cancel the token. You delete it in [GitHub's settings](https://github.com/settings/tokens).
+
+> [!note] Katlendar is not created by, affiliated with, or supported by GitHub.

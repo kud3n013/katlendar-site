@@ -46,6 +46,7 @@ When the server's copy changed or went in the meantime, **the server wins**: its
 | `graph.rs` | Microsoft 365 and Outlook, over Microsoft Graph | events | `save_native`, `delete` |
 | `todoist.rs` | Todoist, over its v1 sync API with the person's own token | tasks | `save_task_native`, `delete` |
 | `clickup.rs` | ClickUp, over its API v2 with the person's own token | tasks | `save_task_native`, `delete` |
+| `github.rs` | GitHub, over its REST API with the person's own token | tasks assigned to them | nothing |
 | `proton.rs` | Proton Calendar, over Proton's own API | events | `save_native`, `put`, `delete` |
 | `nextcloud.rs` | Nextcloud's Login Flow v2, which hands back an app password | | |
 | `oauth.rs` | the browser sign-in Google and Microsoft share | | |

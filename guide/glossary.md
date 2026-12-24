@@ -34,7 +34,7 @@ Frame
 : Time kept for a kind of work. The planner fills it with matching tasks. See [Frames](frames).
 
 Integration
-: A connected account: Google, Microsoft, CalDAV, Nextcloud, Proton, Todoist, ClickUp or a calendar link. See [Accounts](accounts).
+: A connected account: Google, Microsoft, CalDAV, Nextcloud, Proton, Todoist, ClickUp, GitHub or a calendar link. See [Accounts](accounts).
 
 Planner
 : What **Plan my tasks** runs: it books your open tasks into free time. See [Planner](planner).
