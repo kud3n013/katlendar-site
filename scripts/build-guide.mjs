@@ -22,7 +22,7 @@ const NAV = [
   ["Calendar", ["views", "events", "blocks", "calendars", "places"]],
   ["Tasks", ["tasks", "quick-add", "tags"]],
   ["Planning", ["frames", "planner"]],
-  ["Accounts", ["accounts", "google-calendar", "microsoft-365", "caldav", "proton", "todoist", "clickup", "subscriptions"]],
+  ["Accounts", ["accounts", "google-calendar", "microsoft-365", "caldav", "proton", "todoist", "clickup", "github", "subscriptions"]],
   ["Customise", ["settings-general", "appearance", "shortcuts"]],
   ["Reference", ["command-bar", "mcp", "privacy", "glossary"]],
 ];
@@ -40,6 +40,7 @@ const REQUIRED = {
   accounts: [],
   "google-calendar": ["Use your own app registration"],
   "microsoft-365": ["Use your own app registration"],
+  github: [],
   places: ["Open places in", "Find places with", "Photon server", "Google API key"],
   shortcuts: [],
   "settings-general": ["Move task due date", "Automatically assign due dates", "Default block length", "Time format", "First day of the week", "Initial calendar view", "Time grid start", "Time grid end", "Time display resolution", "Time dragging resolution", "Limit events per day", "Undo grace period", "Show weekends", "Dim past events", "Show completed tasks", "Show scheduled tasks in the list", "Due dates on the calendar", "Close to tray"],
