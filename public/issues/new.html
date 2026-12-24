@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open an issue on GitHub · Katlendar</title>
+<meta name="description" content="Leads on to GitHub's form for a new Katlendar issue.">
+<meta name="robots" content="noindex">
+<script>
+  // The feedback window's "Open GitHub issue" puts the report after the "#",
+  // which a browser never sends to a server. This hands it on to GitHub.
+  // Only title and body are taken over, and the address is always this one.
+  (function () {
+    var given = new URLSearchParams(location.hash.slice(1));
+    var filled = ["title", "body"].filter(function (k) { return given.get(k); }).map(function (k) {
+      return k + "=" + encodeURIComponent(given.get(k));
+    });
+    if (filled.length) location.replace("https://github.com/kud3n013/katlendar/issues/new?" + filled.join("&"));
+  })();
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/site.css">
+<style>
+  main { flex: 1 0 auto; padding: 88px 0; }
+  main .wrap { display: block; }
+  h1 { margin: 0; font-size: 40px; line-height: 1.12; letter-spacing: -.02em; }
+  main p { max-width: 60ch; margin: 18px 0 0; color: var(--muted); }
+  main .btn { margin-top: 24px; }
+  @media (max-width: 640px) {
+    main { padding: 56px 0; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/cat.webp" width="472" height="322" alt="">Katlendar</a>
+    <nav aria-label="Main">
+      <a class="more" href="/#features">Features</a>
+      <a href="/guide/">Guide</a>
+      <a class="more" href="https://github.com/kud3n013/katlendar">Source code</a>
+      <a class="btn main" href="/#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <h1>Open an issue on GitHub</h1>
+    <p>GitHub's form for a new Katlendar issue is public, and it needs a GitHub account. Don't put personal data in it.</p>
+    <p>If you came from the feedback window and your report isn't filled in there, go back to it, choose Copy report details, and paste them into the form.</p>
+    <a class="btn main" href="https://github.com/kud3n013/katlendar/issues/new">Go to GitHub's form</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><img src="/img/cat.webp" width="472" height="322" alt="">Katlendar</a>
+      <p>A hobby project, free and open source under GPL&#8209;2.0. Icons by <a href="https://lucide.dev">Lucide</a>.</p>
+    </div>
+    <div>
+      <h2>Katlendar</h2>
+      <ul>
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#download">Download</a></li>
+        <li><a href="https://github.com/kud3n013/katlendar/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Help</h2>
+      <ul>
+        <li><a href="/guide/">Guide</a></li>
+        <li><a href="https://github.com/kud3n013/katlendar/issues">Report a problem</a></li>
+        <li><a href="https://github.com/kud3n013/katlendar">Source code</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/privacy/">Privacy statement</a></li>
+        <li><a href="/terms/">Terms of service</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

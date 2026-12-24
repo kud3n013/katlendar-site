@@ -33,7 +33,7 @@ katlendar.date is a Cloudflare Worker, `katlendar-site`. It serves the files in 
 and the two the app's feedback window uses:
 
 - `/api/feedback`: takes a report and mails it to the developer (see [Feedback endpoint](feedback));
-- `/issues/new`: on to GitHub's new-issue form, keeping `title` and `body`.
+- `/issues/new`: on to GitHub's new-issue form, keeping `title` and `body`. With a `?` the Worker redirects; with a `#`, `public/issues/new.html` does it in the browser.
 
 [Releases](releases#how-people-get-it) lists them. Everything else is a plain file.
 

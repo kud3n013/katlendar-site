@@ -47,7 +47,9 @@ export default {
     }
 
     // the feedback window's fallback, with GitHub's title and body kept
-    if (path === "/issues/new") {
+    // after a "?" (0.1.0-beta.10 and earlier). With nothing there it is
+    // public/issues/new.html, which reads what follows a "#" in the browser
+    if (path === "/issues/new" && url.search) {
       return Response.redirect(`https://github.com/${REPO}/issues/new${url.search}`, 302);
     }
 

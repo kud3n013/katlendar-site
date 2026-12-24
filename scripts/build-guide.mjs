@@ -173,7 +173,7 @@ for (const p of Object.values(pages)) {
   for (const m of p.html.matchAll(/src="\/guide\/img\/([^"]+)"/g)) if (!existsSync(join(out, "img", m[1]))) errors.push(`${p.name}.md uses missing image ${m[1]}`);
 }
 // the pages written by hand hold the same header and footer as the guide
-for (const f of ["index.html", "404.html", "privacy/index.html", "terms/index.html"]) {
+for (const f of ["index.html", "404.html", "issues/new.html", "privacy/index.html", "terms/index.html"]) {
   const page = readFileSync(join(root, "public", f), "utf8");
   if (!page.includes(header())) errors.push(`public/${f} has another header than scripts/shell.mjs`);
   if (!page.includes(footer())) errors.push(`public/${f} has another footer than scripts/shell.mjs`);
