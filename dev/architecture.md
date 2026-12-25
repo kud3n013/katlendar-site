@@ -51,6 +51,7 @@ The window, in `src/`:
 | `maps/` | tiles, the map widget, place search and the place picker: see [Maps](maps) |
 | `controls.rs` | the buttons |
 | `markdown.rs` | notes drawn as Markdown |
+| `subtasks.rs` | a checklist's rows: fold, drag, type in place |
 | `repeat_ui.rs` | the repeat rows of the block window and the editors |
 | `theme.rs` | the palette, the colours that mean something, text sizes and corner radii |
 | `fonts.rs` | the fonts: the system's text font unless another is picked, with its emoji font behind it |
@@ -75,7 +76,8 @@ The core, in `crates/katlendar-core/src/`:
 | `http.rs` | the local HTTP API |
 | `ics.rs` | fetching and reading calendar feeds, and iCalendar text |
 | `tz.rs` | time zone names as servers write them, turned into IANA zones |
-| `notes.rs` | notes as Markdown, and the checklist in them |
+| `checklist.rs` | the checklist in a Markdown text, as a tree of any depth |
+| `notes.rs` | notes as Markdown, for drawing them |
 | `strings.rs` | `tr`, `trf`, `trn` and the translations |
 | `secrets.rs` | the keyring |
 | `platform.rs` | what differs per system: where files are kept, how a link is opened |
