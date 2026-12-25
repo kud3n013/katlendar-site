@@ -16,7 +16,7 @@ The guide at `https://katlendar.date/guide/` explains every feature. The app lin
 | Item | What it is |
 |---|---|
 | `HOME` | `https://katlendar.date/guide/` |
-| `page::*` | the guide pages the app links to: blocks, frames, planner, quick-add, tasks, tags, calendars, accounts, google-calendar, microsoft-365, places, shortcuts, settings-general, appearance, mcp, privacy |
+| `page::*` | the guide pages the app links to: blocks, frames, planner, focus-timer, quick-add, tasks, tags, calendars, accounts, google-calendar, microsoft-365, places, shortcuts, settings-general, appearance, mcp, privacy |
 | `url(page, topic)` | `HOME` + `page/#` + the slug of `topic` |
 | `slug(text)` | lower case, words joined by `-`, everything but letters and digits left out |
 | `of_settings(page)` | which guide page a settings page's rows point at |
