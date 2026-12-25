@@ -78,7 +78,7 @@ Proton writes only to the person's own calendars. Shared calendars, calendars wh
 | 2 seconds after a change made here | `PUSH_AFTER_S` |
 | on coming back to the window, at most once a minute | `SYNC_ON_FOCUS_S` |
 
-`poll_sync` watches these moments, on every frame; the regular sync waits while the window is minimised. A calendar or account that keeps failing waits longer each time: `SyncEngine::back_off` doubles the wait, up to four hours. A Nextcloud browser sign-in is waited for 5 minutes (`NEXTCLOUD_WAIT_S`).
+`poll_sync` watches these moments, on every frame; while the window is minimised or closed to the tray, the regular sync goes on only if notifications are on, so nobody is reminded of a meeting that has moved. A calendar or account that keeps failing waits longer each time: `SyncEngine::back_off` doubles the wait, up to four hours. A Nextcloud browser sign-in is waited for 5 minutes (`NEXTCLOUD_WAIT_S`).
 
 ## The window's side
 
