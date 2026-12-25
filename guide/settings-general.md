@@ -83,4 +83,4 @@ Show a flag in the all-day row on the due day of each open task. See [Tasks](tas
 
 ### Close to tray
 
-Closing the window keeps Katlendar running behind its [tray icon](window-tour#the-tray-icon). Quit from the icon's menu. **No** makes closing the window quit, as does a desktop with no tray.
+Closing the window keeps Katlendar running behind its [tray icon](window-tour#the-tray-icon). [Reminders](notifications) keep coming. Quit from the icon's menu. **No** makes closing the window quit, as does a desktop with no tray.

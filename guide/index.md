@@ -22,6 +22,7 @@ New to Katlendar? Read these in order.
 - **[Plan my tasks](planner).** One click fits your open tasks into free time, in order of due date and priority.
 - **[Quick add](quick-add).** Type `Call Sam fri 3pm 30m #work` and the task lands on the calendar.
 - **[Buffer time](planner#buffer-time).** Keep travel time free around the events of a calendar.
+- **[Notifications](notifications).** Reminders of events and tasks, to snooze or tick off right there.
 
 ## Connect your calendars
 

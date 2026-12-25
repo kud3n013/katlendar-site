@@ -94,9 +94,11 @@
     <tr><td>Passwords, sign-in tokens, API keys and private calendar links</td><td>Your desktop's keyring: GNOME Keyring or KWallet on Linux, the Keychain on macOS, Credential Manager on Windows</td></tr>
     <tr><td>Map pictures from OpenStreetMap, so they need not be downloaded again</td><td>A <code>tiles</code> folder beside <code>data.json</code></td></tr>
     <tr><td>The token for the local HTTP API, made the first time you use that API</td><td><code>api-token</code>, beside <code>data.json</code></td></tr>
+    <tr><td>Which reminders of events and tasks were shown or snoozed, with the titles of those events and tasks</td><td><code>reminders.json</code>, beside <code>data.json</code></td></tr>
   </table></div>
   <p>If you make a folder named like the program with <code>.home</code> after it (for example <code>katlendar.exe.home</code>), Katlendar keeps all of this in that folder instead.</p>
   <p>On Linux with no keyring running, you can choose to keep secrets in a file, <code>secrets.json</code>, beside <code>data.json</code>. Only your user account can read it.</p>
+  <p>Reminders go to your own system, which shows them as notifications and may keep them in its list or show them on the lock screen. You can leave out the names of events and tasks, or turn reminders off, under <strong>Settings › Notifications</strong>.</p>
   <p>Katlendar never sends these files anywhere. What it sends out of them, and what an agent or script you set up can read, is described below. To delete everything, remove the folders and the Katlendar entries in your keyring. The guide's page <a href="/guide/privacy/">Privacy and your data</a> shows the exact folders on each system.</p>
 
   <h2 id="accounts">3. Accounts you connect</h2>

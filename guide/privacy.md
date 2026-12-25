@@ -17,6 +17,7 @@ Katlendar has no account and no server of its own. Your calendars and tasks stay
 | Settings and shortcuts | `config.json` | Linux: `~/.config/katlendar/` · Windows and macOS: beside `data.json` |
 | Passwords, tokens, private links | Your desktop's keyring | GNOME Keyring, KWallet, macOS Keychain, Windows Credential Manager |
 | Token of the [local HTTP API](mcp#local-http-api) | `api-token` | Beside `data.json`, once you have used that API |
+| Which [reminders](notifications) were shown or snoozed | `reminders.json` | Beside `data.json` |
 
 Links of subscribed calendars other than Proton's are kept in `data.json` as plain text.
 
@@ -33,6 +34,8 @@ To back up, copy the two files. To move to another computer, copy them over and 
 - **Place search.** What you type in a **Location** field, and the area the map shows, go to the search service you chose. See [Places](places).
 - **Updates.** See below.
 - **Feedback.** Only when you press **Send report**. See [Send feedback](#send-feedback).
+
+[Reminders](notifications) are not sent anywhere: Katlendar gives them to your own system, which shows them and may keep them in its list of notifications. To keep names of events and tasks out of them, turn off [Show names](notifications#show-names).
 
 Nothing else: no usage statistics, no crash reports.
 

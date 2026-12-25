@@ -13,11 +13,12 @@ Katlendar is two parts. The window is the `katlendar` package, in `src/`: egui d
 
 1. The tray icon and requests from other programs are answered.
 2. `poll_sync` (in `src/syncing/take.rs`) takes in what background threads have finished, then starts any sync that is due.
-3. The update check runs if it is due.
-4. Keys and mouse navigation are handled.
-5. The task panel, the toolbar and the calendar view are drawn, then any open window.
+3. `poll_reminders` (in `src/reminding.rs`) shows the reminders that are due and does what was pressed on one.
+4. The update check runs if it is due.
+5. Keys and mouse navigation are handled.
+6. The task panel, the toolbar and the calendar view are drawn, then any open window.
 
-Steps 1 to 3 are in `logic`, which also runs while the window is hidden. The rest is in `ui`.
+Steps 1 to 4 are in `logic`, which also runs while the window is hidden. The rest is in `ui`. On Linux there is no window while Katlendar is closed to the tray: `main` waits there, and wakes for requests, reminders and the syncs they need.
 
 An edit changes `Data` in memory. `App::save` writes it to disk, and `note_edits` (in `src/syncing/edits.rs`) has the core's `Shadow` (in `crates/katlendar-core/src/edits.rs`) mark what must be sent to a server.
 
@@ -58,6 +59,8 @@ The window, in `src/`:
 | `ids.rs` | egui IDs that are not scoped to one ui, with a test that none clash |
 | `guide.rs` | addresses in the guide, and the (i) buttons |
 | `tray.rs` | the icon in the system tray |
+| `notify/` | shows a system notification and hears what was pressed: `linux.rs`, `windows.rs`, `macos.rs`, and the clock that wakes the app |
+| `reminding.rs` | the reminders that are due, as notifications |
 | `update.rs` | the update check |
 | `feedback.rs` | the feedback form: see [Feedback endpoint](feedback) |
 | `testaid.rs` | the `KATLENDAR_*` aids for pictures and checks |
@@ -69,6 +72,7 @@ The core, in `crates/katlendar-core/src/`:
 | `model/` | data, preferences, saving and the task planner: see [Data model](data) |
 | `sync/` | talking to each kind of server, and deciding what to sync when: see [Sync](sync) |
 | `edits.rs` | what changed here since the last sync |
+| `reminders.rs` | which events and tasks to remind of, and when |
 | `api.rs` | `Command` and `Query`: the changes and reads the window and the other programs share |
 | `store.rs` | the data opened without a window |
 | `ipc.rs`, `agent.rs` | the local socket, and the client the other programs use |
