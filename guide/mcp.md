@@ -18,13 +18,46 @@ Another agent works too if it can start a local MCP server: give it the path of 
 
 Katlendar never edits these files itself. Copy puts the command or snippet on the clipboard.
 
-Once set up, ask the agent things like "what's on tomorrow?", "find me an hour for the report this week" or "move my open tasks to Monday". It can read your agenda, tasks, calendars and lists, and find free time. It can add and delete events, add, rename, move, tick and delete tasks, plan tasks into your frames, and add calendars and lists. A change it makes while Katlendar is open is one you can undo in the window.
+Once set up, ask the agent things like "what's on tomorrow?", "find me an hour for the report this week" or "move my open tasks to Monday". It can read your agenda, tasks, calendars and lists, and find free time. It can add and delete events, add, rename, move, tick and delete tasks, plan tasks into your frames, add calendars and lists, and read and control the [focus timer](focus-timer). A change it makes while Katlendar is open is one you can undo in the window.
 
 > [!note] An agent sees the titles, times, places and notes of your events and tasks, and details a service sent along, such as an event's address there. Of a Todoist or ClickUp task it sees everything the service sent, which can include names and email addresses of people on it. It does not get your passwords or sign-in tokens. An agent that runs in the cloud sends what it reads to its provider, whose own terms and privacy policy then apply. See [Privacy and your data](privacy#agents-and-scripts).
 
+## The focus timer
+
+Ask an agent to "start the timer for the report", "pause it" or "how long until my break?". In a terminal, `katlendar-cli` does the same:
+
+| Command | Does |
+|---|---|
+| `katlendar-cli focus` | shows the task, work or break, and the time left |
+| `katlendar-cli focus start` | starts it for the task planned now; add a task's id (from `katlendar-cli task list`) for another one |
+| `katlendar-cli focus pause`, `continue`, `skip`, `stop` | `skip` ends a break early |
+| `katlendar-cli focus off <id>`, `on <id>` | whether it starts by itself for that task |
+| `katlendar-cli focus watch` | prints a line at every change, until you stop it |
+
+Put `--json` right after `katlendar-cli` to get JSON.
+
+For a status bar, `watch` can also print a line every so many seconds. This is for a custom module in Waybar with `"return-type": "json"`, and needs `jq`:
+
+```bash
+katlendar-cli --json focus watch --every 30 | jq --unbuffered -c \
+  '{text: (if .state == "off" then "" else "\(.title) \((.left_s + 59) / 60 | floor)m" end), class: .state}'
+```
+
+This one runs a program of yours, `work-begins.sh`, each time a round of work begins:
+
+```bash
+katlendar-cli --json focus watch | jq --unbuffered -r '"\(.state) \(.round)"' |
+while read -r state round; do
+  if [ "$state" = work ] && [ "$round" != "$last" ]; then ./work-begins.sh; fi
+  [ "$state" = work ] && last=$round || last=
+done
+```
+
+A timer starts by the plan only while Katlendar runs, with its window open or in the tray.
+
 ## Local HTTP API
 
-For scripts and desktop widgets that can't use MCP. While it is on, Katlendar answers `GET` requests on `127.0.0.1`, this computer only, with your events, tasks, calendars and lists in JSON. Nothing can be changed through it.
+For scripts and desktop widgets that can't use MCP. While it is on, Katlendar answers `GET` requests on `127.0.0.1`, this computer only, with your events, tasks, calendars, lists and focus timer in JSON. Nothing can be changed through it.
 
 ### Serve the local HTTP API
 
@@ -55,5 +88,7 @@ A web page can't read the API, even one open on this computer: requests from bro
 | `/v1/tasks?list=<id>&open=false` | tasks. Only open ones unless `open=false`; all lists unless `list` is given |
 | `/v1/collections` | your calendars and task lists, with their ids and colours |
 | `/v1/free-time?from=2026-12-22T09:00&minutes=60` | when the next free time of that length starts, or `null` when there is none in the planner's reach |
+| `/v1/focus` | the [focus timer](focus-timer): `state` (`work`, `break` or `off`), `paused`, `task`, `title`, `round`, `until`, `left_s` and more |
+| `/v1/focus?rev=4&wait=60` | the same, but only once the timer has changed, or after 60 seconds (300 at most). Give the `rev` of the last answer |
 
 A wrong value answers `400` with an `error` that says which. A missing or wrong token answers `401`.

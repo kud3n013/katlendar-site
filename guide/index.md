@@ -20,6 +20,7 @@ New to Katlendar? Read these in order.
 - **[Task, event or frame](blocks#task-event-or-frame).** Everything on the calendar is one of three kinds of block.
 - **[Frames](frames).** Keep time free every week for a kind of work. The planner fills it with matching tasks.
 - **[Plan my tasks](planner).** One click fits your open tasks into free time, in order of due date and priority.
+- **[Focus timer](focus-timer).** Starts when the time planned for a task comes, with work and breaks in turns.
 - **[Quick add](quick-add).** Type `Call Sam fri 3pm 30m #work` and the task lands on the calendar.
 - **[Buffer time](planner#buffer-time).** Keep travel time free around the events of a calendar.
 

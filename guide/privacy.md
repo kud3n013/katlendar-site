@@ -43,7 +43,7 @@ An AI agent, a script or a widget can use your calendar through Katlendar. See [
 | Way in | On by default | Can change data |
 |---|---|---|
 | MCP server, for AI agents | No: an agent has it only once you add Katlendar to that agent | Yes |
-| Command line, `katlendar-cli` | Yes, for any program that runs under your user account | Yes: tick off a task, plan tasks |
+| Command line, `katlendar-cli` | Yes, for any program that runs under your user account | Yes: tick off a task, plan tasks, run the focus timer |
 | Local HTTP API | No: turn it on in **Settings › MCP**, or run `katlendar-cli serve` | No |
 
 The HTTP API answers only on this computer, and gives out your data only to a request that carries its token.

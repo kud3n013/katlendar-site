@@ -55,6 +55,7 @@ While Katlendar runs, its icon sits in the system tray. Click it to show the win
 
 - **Open Katlendar**
 - **New event** and **New task**, the same as {C} and {Ctrl+T}
+- the [focus timer](focus-timer) while it runs, with **Pause**, **Skip the break** and **Stop the timer**
 - **Quit**, which closes Katlendar for good
 
 Closing the window hides it to the tray; [Close to tray](settings-general#close-to-tray) turns that off. On GNOME the icon needs the *AppIndicator and KStatusNotifierItem Support* extension; without a tray, closing the window quits.

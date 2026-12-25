@@ -33,7 +33,7 @@ On a Mac, {Ctrl} below is {Cmd}.
 | {Shift+F} | Book another session of the same length at the next free working time |
 | {Shift+S} | End a session that is running now, and book the rest of its time later |
 
-**Plan my tasks** has no key at first; give it one here if you use it often.
+**Plan my tasks** and the [focus timer](focus-timer) have no key at first; give them one here if you use them often.
 
 ## General
 

@@ -73,6 +73,7 @@ The core, in `crates/katlendar-core/src/`:
 | `store.rs` | the data opened without a window |
 | `ipc.rs`, `agent.rs` | the local socket, and the client the other programs use |
 | `http.rs` | the local HTTP API |
+| `focus.rs` | the focus timer: its rules, worked out from saved moments |
 | `ics.rs` | fetching and reading calendar feeds, and iCalendar text |
 | `tz.rs` | time zone names as servers write them, turned into IANA zones |
 | `notes.rs` | notes as Markdown, and the checklist in them |
