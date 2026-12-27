@@ -18,6 +18,8 @@ Copies of Katlendar that are already installed call these addresses. **They must
 | `/api/feedback` | takes a report from the feedback window and mails it to the developer (see `dev/feedback.md`) | `feedback::ENDPOINT`, Send feedback in the help menu |
 | `/issues/new` | sends on to GitHub's new-issue form, keeping `title` and `body`. After a `#` (`/issues/new#title=…&body=…`) the page's script hands them on, so the text never reaches the server; after a `?`, as 0.1.0-beta.10 and earlier write it, the Worker redirects. Both must keep working | `feedback::GITHUB_ISSUES`, the feedback window's Open GitHub issue when a report could not be sent |
 | `/.well-known/microsoft-identity-association.json` | names katlendar's Microsoft app registration, so Microsoft accepts katlendar.date as its publisher domain | Microsoft Entra, not the app (`graph::CLIENT_ID`) |
+| `/arch/x86_64/` | the pacman repository `[katlendar]`: sends each file on to the `packages` release of [archrepo](https://github.com/kud3n013/archrepo), which builds and signs it | `/etc/pacman.conf` on people's computers, not the app |
+| `/arch/katlendar.asc` | the public key that signs that repository (archrepo's `keys/archrepo.asc`; change both together) | people setting the repository up |
 | `/terms/` | the terms of service | the Terms of service URL of Microsoft Entra's app registration and Google's OAuth consent screen |
 | `https://dev.katlendar.date/` | the developer manual, for whoever maintains or works on Katlendar | the app's README and contributors; the app itself doesn't link to it yet |
 
@@ -33,7 +35,7 @@ This table is the one full list of these addresses. If the app gains a new link,
 - `public/site.css`: the look of every page: colours, type, buttons, header and footer. The colours come from the app's `docs/design.md`.
 - `scripts/shell.mjs`: the header, the footer and two small scripts. The guide and the manual are built with them. The pages written by hand (home, privacy, terms, 404) hold the same header and footer, and the guide's build stops when one differs: change `shell.mjs` first, then copy the result into those four pages.
 - `guide/`: the guide, one Markdown page each. `scripts/build-guide.mjs` turns it into `public/guide/` (not kept in git); the pictures live in `public/guide/img/`.
-- `src/worker.js`: `/releases.json`, `/download*`, `/api/feedback` and `/issues/new`
+- `src/worker.js`: `/releases.json`, `/download*`, `/api/feedback`, `/issues/new` and `/arch/x86_64/`. The name `[katlendar]` is permanent too: pacman asks for `katlendar.db`.
 - `wrangler.jsonc`: the Worker's settings
 - `dev/`: the developer manual, one Markdown page each. `scripts/build-dev.mjs` turns it into `public-dev/` (not kept in git), which a second Worker serves on dev.katlendar.date.
 - `wrangler.dev.jsonc`: the second Worker's settings. It only serves files.
