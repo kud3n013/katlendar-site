@@ -7,16 +7,34 @@ The open issues and pull requests assigned to you on GitHub come in as tasks, in
 
 ## Connect
 
+1. In Katlendar, **Settings › Calendars**, at the top, click **GitHub**, then **Sign in with GitHub…**.
+2. Katlendar shows a short code and copies it, and GitHub's page opens in your browser. Paste the code there and approve.
+3. The first time, a second page opens. Pick your account or an organisation, choose **All repositories** or only the ones you want to see here, and click **Install**.
+
+Katlendar notices by itself when you are done. It may only read issues and pull requests, not your code. The sign-in is kept in your desktop's keyring and renews itself; after six months without Katlendar you sign in again. You can connect one GitHub account at a time.
+
+### More repositories or organisations
+
+Under **Settings › Calendars › GitHub**, click **Choose repositories on GitHub** and pick another account or organisation, or change what you chose. In an organisation, an owner may have to approve it.
+
+Katlendar only sees repositories you chose. An issue assigned to you in someone else's project, where you can't install it, doesn't come in this way. A token may see it.
+
+### Use a token instead
+
 1. On GitHub, [make a fine-grained token](https://github.com/settings/personal-access-tokens/new?name=Katlendar&description=Reads+what+is+assigned+to+me&issues=read&pull_requests=read). This link fills in the name and the permissions.
 2. Under **Resource owner**, pick yourself, or the organisation whose issues you want to see.
 3. Under **Repository access**, pick **All repositories**, or only the ones you want to see here.
 4. Under **Permissions**, check that **Issues** and **Pull requests** are set to **Read-only**. It needs nothing else.
 5. Click **Generate token** and copy the token.
-6. In Katlendar, **Settings › Calendars**, at the top, click **GitHub**. Paste the token and click **Connect**.
+6. In Katlendar, **Settings › Calendars › GitHub**, open **Use a token instead**. Paste the token and click **Connect**.
 
-The token is kept in your desktop's keyring, and only once GitHub has accepted it. Anyone with it can read those issues, so don't share it. You can connect one GitHub account at a time.
+The token is kept in your desktop's keyring, and only once GitHub has accepted it. Anyone with it can read those issues, so don't share it.
 
-GitHub's tokens expire after the time you pick when you make one. Katlendar then says that GitHub refused the token. Make a new one and paste it in the same place: it replaces the old one, and your tasks keep their due dates and blocks. Don't sign out first, because that removes the tasks.
+### When GitHub asks you to connect again
+
+A token expires after the time you picked when you made it. Sign in, or paste a new token, in the same place: it replaces the old one, and your tasks keep their due dates and blocks. Don't sign out first, because that removes the tasks.
+
+Changing from a token to signing in works the same way. Tasks from repositories you didn't choose for Katlendar leave the list.
 
 ## Which token to make
 
@@ -29,7 +47,7 @@ No single kind of token sees everything:
 
 A classic token sees all your organisations at once, but it can also **change** everything you can change on GitHub, because GitHub has no read-only one for private repositories. Katlendar doesn't use that, but whoever gets hold of the token could. Make one only if you need several owners in one list.
 
-When something is missing from the list, the token usually can't see it. GitHub doesn't say so.
+When something is missing from the list, Katlendar or the token usually can't see it. GitHub doesn't say so.
 
 ## What comes in
 
@@ -60,6 +78,6 @@ A task from GitHub can't be moved to another list. It can't be deleted while its
 
 ## Sign out
 
-**Sign out and remove**, under [Manage integrations](accounts#manage-integrations), takes the GitHub list out of Katlendar, with what you planned for its tasks, and deletes the token from your keyring. This doesn't cancel the token. You delete it in [GitHub's settings](https://github.com/settings/tokens).
+**Sign out and remove**, under [Manage integrations](accounts#manage-integrations), takes the GitHub list out of Katlendar, with what you planned for its tasks, and deletes the sign-in or token from your keyring. This doesn't cancel it on GitHub. There you uninstall Katlendar under [Installed GitHub Apps](https://github.com/settings/installations) and take back the sign-in under [Authorized GitHub Apps](https://github.com/settings/apps/authorizations), or delete the [token](https://github.com/settings/tokens).
 
 > [!note] Katlendar is not created by, affiliated with, or supported by GitHub.

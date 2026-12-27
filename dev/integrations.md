@@ -116,7 +116,7 @@ Each List is a task list named "Space / List", whether it is in a folder or not.
 
 ## GitHub
 
-`crates/katlendar-core/src/sync/github.rs`, through GitHub's REST API with the person's own token. It only reads. The one task list, `github::ASSIGNED`, holds the open issues and pull requests assigned to the person; review requests could be a second.
+`crates/katlendar-core/src/sync/github.rs`, through GitHub's REST API. It only reads. The person signs in to katlendar's GitHub App (`github::CLIENT_ID`) with a code, through `oauth::device`, or pastes a token of their own. A sign-in is kept in the keyring as `google::pack` writes it, which is how `open_account` tells it from a token. The app sees only where it is installed: the sign-in waits for that, and a sync that gets an empty list and finds no installation fails instead of dropping tasks. The one task list, `github::ASSIGNED`, holds the open issues and pull requests assigned to the person; review requests could be a second.
 
 - `GET /issues` names everything assigned and open. An issue known here and missing there is asked for by itself, at the address in `Task.href`: closed means done, open but assigned to others means it leaves, a redirect means it moved or its repository was renamed, and 404 or 410 means it is gone. Any answer that can't be read fails the whole read and changes nothing.
 - Which issues to ask for comes from the tasks themselves (`Data::mirrored_open`), not from a saved sync state, so an undo or a restored backup can't leave a task behind or bring it in twice.
