@@ -48,7 +48,7 @@ An AI agent, a script or a widget can use your calendar through Katlendar. See [
 
 The HTTP API answers only on this computer, and gives out your data only to a request that carries its token.
 
-They can read the titles, times, places and notes of your events and tasks, also those from Google and your other accounts. Katlendar does not hand out your passwords or sign-in tokens. A change to a calendar or list that syncs goes to its service at the next sync.
+They can read the titles, times, places and notes of your events and tasks, and details a service sent along, such as an event's address there. This includes the events and tasks from Google and your other accounts. Of a Todoist or ClickUp task they get everything the service sent, which can include names and email addresses of people on it. Katlendar does not hand out your passwords or sign-in tokens. A change to a calendar or list that syncs goes to its service at the next sync.
 
 > [!warning] An agent that runs in the cloud sends what it reads to its provider. That provider's own terms and privacy policy then apply, so read them before you connect it.
 

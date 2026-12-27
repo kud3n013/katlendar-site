@@ -4,6 +4,7 @@
 //   /releases.json     the list the app's update check reads
 //   /download          the download section of the home page
 //   /download/<file>   the newest release's file for one system
+//   /arch/x86_64/...   the pacman repository [katlendar]
 //
 // Release data comes from GitHub's API and is cached for ten minutes, so a
 // new release shows up without the site being rebuilt.
@@ -25,6 +26,13 @@ const FILES = {
   checksums: "SHA256SUMS.txt",
 };
 
+// The pacman repository [katlendar]. Its files sit in the release "packages"
+// of kud3n013/archrepo under the same names, so each address is only rewritten:
+// no release list is read, and GitHub's API limit can't break anyone's update.
+// The key that signs them is public/arch/katlendar.asc.
+const ARCH_PACKAGES = "https://github.com/kud3n013/archrepo/releases/download/packages";
+const ARCH_FILE = /^\/arch\/x86_64\/(katlendar\.(?:db|files)(?:\.sig)?|katlendar-\d[\w.]*-\d+-x86_64\.pkg\.tar\.zst(?:\.sig)?)$/;
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -40,6 +48,11 @@ export default {
           "access-control-allow-origin": "*",
         },
       });
+    }
+
+    const arch = path.match(ARCH_FILE);
+    if (arch) {
+      return Response.redirect(`${ARCH_PACKAGES}/${arch[1]}`, 302);
     }
 
     if (path === "/api/feedback") {
