@@ -11,7 +11,7 @@ It stands at the top of the calendar while it runs: the task, a ring that fills,
 
 ## While it runs
 
-- **Tick the box** when the task is done. The timer ends with it.
+- **Tick the box** when the task is done. The timer ends with it. Ticked by mistake? **Undo**, and it goes on where it was.
 - **Pause** and **Continue** hold it and go on. The block on the calendar stays as long as it is, so a paused timer still ends when the block does.
 - **Skip the break** goes back to work at once.
 - The **⋯** menu stops the timer, keeps it from starting for this task, or turns it off altogether.
