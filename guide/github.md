@@ -54,12 +54,19 @@ When something is missing from the list, Katlendar or the token usually can't se
 - The title.
 - The labels, as [tags](tags). A label of several words is joined with hyphens: `good first issue` becomes `good-first-issue`.
 - A link back to GitHub, in the notes.
+- The due date, if the issue or pull request is in a milestone with one. See [below](#milestones).
 
 The text of the issue and its comments stay on GitHub.
 
 ## What stays yours
 
 The due date, duration, priority, notes, your own tags and the blocks you plan are only in Katlendar, and syncing leaves them alone. The [planner](planner) plans these tasks like any other. If you rename a task, your title stays until the title changes on GitHub.
+
+### Milestones
+
+An issue in a milestone with a date is due that day. When the milestone's date moves, or the issue goes to another milestone, the due date follows.
+
+Once you set, change or remove the due date in Katlendar, it is yours: the milestone no longer changes it. Tasks that already had a due date keep it. A milestone that was closed on GitHub gives no date.
 
 ## When a task is done
 
@@ -82,7 +89,7 @@ GitHub's search finds these requests, and it can be a little behind. A new reque
 ## Limits
 
 - Requests for a review by one of your teams don't come in, only those that name you.
-- Milestones and projects are not read, so their dates don't become due dates.
+- Projects are not read, so a date set there doesn't become a due date.
 - GitHub Enterprise servers with an address of their own can't be connected.
 
 ## Sign out
