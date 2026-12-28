@@ -20,7 +20,7 @@ You can also draw a block on an empty part of the calendar and pick **Task** in 
 
 ## Let the planner do it
 
-Add a few more tasks with due dates, then click the shuffle button at the bottom of the task panel: **Plan my tasks**. Katlendar puts each open task into free time before its due date, the most urgent first, and leaves your events alone. Read [how the planner decides](planner).
+Add a few more tasks with due dates, then click the shuffle button at the bottom of the task panel: **Plan my tasks**. Katlendar puts each open task into free time, the one due soonest first, and leaves your events alone. Read [how the planner decides](planner).
 
 ## Keep time for a kind of work
 
