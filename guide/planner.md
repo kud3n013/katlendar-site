@@ -13,7 +13,9 @@ description: How Katlendar fits your open tasks into free time, and the settings
 2. It skips tasks whose [earliest start](tasks#earliest-start) has not come.
 3. It hands out [frame](frames) time first, in the order set by [Frame time goes first to](frames#frame-time-goes-first-to).
 4. The rest goes into free working time (weekdays 08:00 to 18:00), the task due soonest first.
-5. It looks about a week ahead (two weeks for a task's own frames). A task that does not fit stays in your list; Katlendar says how many sessions it planned and how many tasks did not fit.
+5. It looks three days ahead (two weeks for a task's own frames). A task that does not fit stays in your list.
+
+Then Katlendar says how many sessions it planned or moved, how many of them come after their due date, and how many tasks did not fit. The due date decides the order. It does not keep a task from being planned later when the days before it are full.
 
 Timed events from every calendar count as busy. Frames never do.
 
@@ -29,7 +31,14 @@ The planner never moves events, and never moves task sessions you placed yoursel
 
 ## Flexible tasks
 
-A task marked **Flexible** may be moved by the planner. Each time you plan, sessions of flexible tasks that have not started yet are taken off and placed again, so a new urgent task can take their slot.
+A task marked **Flexible** may be moved by the planner. Each time you plan, its sessions that have not started yet are placed again among the rest, so a new urgent task can take their slot. A session moves when an earlier time is free, when its own [frame](frames) has room, or when something else is at its time now. For example, *Write the report* is on Tuesday at 10:00 and a meeting lands there: the next plan moves it to another free time.
+
+No planned time is lost:
+
+- A session keeps its length and its calendar event, also in a calendar you share.
+- If its time was taken and the next three days are full, it goes up to a week ahead.
+- If there is no room there either, it stays where it is, and Katlendar counts the task as one that did not fit.
+- Sessions that repeat stay where they are.
 
 Mark a task flexible in its editor, or from the **Planner** section of its block menu. Leave tasks you have promised to do at a set time unflexible.
 
@@ -46,4 +55,4 @@ Buffers are drawn beside their events. They are not sent to any server.
 
 ## Undo a plan
 
-Press {Ctrl+Z} right after planning to take back every session it made.
+Press {Ctrl+Z} right after planning to take back every session it made or moved.
