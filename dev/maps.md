@@ -21,7 +21,7 @@ The place itself is `Place` in `crates/katlendar-core/src/model/place.rs`: the w
 The default. It needs no key.
 
 - **Search** goes to Photon at `https://photon.komoot.io`, or to the person's own Photon server (Settings › Maps). One question is asked at a time, on a worker thread, once typing has paused. Every answer is kept in memory, so going back to an earlier word asks nothing.
-- **Tiles** come from OpenStreetMap. Each tile is fetched the first time it is shown. It is kept on disk in a `tiles` folder in the system's cache folder (`model::cache_dir`), for as long as the server's `Cache-Control` or `Expires` says, or a week when it says nothing. That is what the OSM tile policy asks. A stale tile is still shown when there is no connection. It is deleted at a start 30 days after it went stale.
+- **Tiles** come from OpenStreetMap. Each tile is fetched the first time it is shown. It is kept on disk in a `tiles` folder in the system's cache folder (`model::cache_dir`), for as long as the server's `Cache-Control` or `Expires` says, or a week when it says nothing. That is what the OSM tile policy asks. A stale tile is still shown when there is no connection. Tiles are deleted 30 days after they went stale, and when all of them take more than 256 MB, those that go stale first go too. That happens at each start, and while the app runs after every 500 tiles or a day (`tiles::tidy`). Only files named as tiles are deleted, and no link is followed.
 
 Every request sends this user agent, which the OSM policies ask for:
 
