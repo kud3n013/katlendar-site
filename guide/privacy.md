@@ -22,6 +22,8 @@ Links of subscribed calendars other than Proton's are kept in `data.json` as pla
 
 To back up, copy the two files. To move to another computer, copy them over and sign in to your accounts again.
 
+In versions after 0.1.0-beta.12, a file that can't be read when Katlendar starts is copied first, to `data.json.unreadable` or `config.json.unreadable`, and a notice says so. Settings that can still be read stay as they were.
+
 > [!tip] **Carry it on a USB stick.** Make a folder named like the program with `.home` after it, beside it: `katlendar.exe.home` beside `katlendar.exe`. Katlendar then keeps everything in that folder instead.
 
 > [!warning] On Linux without a running keyring, you can choose to keep passwords in a file (see [Accounts](accounts#where-sign-ins-are-kept)). A Proton link then stays in `data.json` too, and it holds the keys to that calendar, so keep the file private.
