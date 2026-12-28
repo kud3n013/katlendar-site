@@ -30,6 +30,8 @@ If a newer version of Katlendar wrote the file, install that version, close Katl
 
 A file that can't be opened just now, because its permissions or another program are in the way, is left as it is. Katlendar saves nothing over it, and the notice stays until you start it again.
 
+The password file, `secrets.json`, is treated the same way, if you let Katlendar keep one. A damaged one is copied to `secrets.json.unreadable`, which only you can read, and what was kept in it has to be connected again. The copy may still hold passwords, so delete it once you no longer need it.
+
 > [!tip] **Carry it on a USB stick.** Make a folder named like the program with `.home` after it, beside it: `katlendar.exe.home` beside `katlendar.exe`. Katlendar then keeps everything in that folder instead.
 
 > [!warning] On Linux without a running keyring, you can choose to keep passwords in a file (see [Accounts](accounts#where-sign-ins-are-kept)). A Proton link then stays in `data.json` too, and it holds the keys to that calendar, so keep the file private.
