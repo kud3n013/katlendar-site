@@ -36,3 +36,5 @@ Each connected account is listed under **Manage integrations**. For each of its 
 Passwords, tokens and private links go into your desktop's keyring (GNOME Keyring, KWallet, macOS Keychain or Windows Credential Manager), never into Katlendar's files. See [Privacy](privacy#where-your-data-is-kept).
 
 > [!note] On Linux without a running keyring, Katlendar can keep them in a file instead: turn on **Keep passwords in a file when no keyring is running** on the same page.
+
+GitHub, Microsoft and Proton renew their sign-in now and then. If a renewed one can't be saved, a message says so, and the reason stands under the account in **Manage integrations**. The account goes on working while Katlendar is open, and Katlendar tries to save it again at every sync. Fix the cause before you quit, for example by starting a keyring, or you may have to sign in again.
