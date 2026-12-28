@@ -22,7 +22,13 @@ Links of subscribed calendars other than Proton's are kept in `data.json` as pla
 
 To back up, copy the two files. To move to another computer, copy them over and sign in to your accounts again.
 
-In versions after 0.1.0-beta.12, a file that can't be read when Katlendar starts is copied first, to `data.json.unreadable` or `config.json.unreadable`, and a notice says so. Settings that can still be read stay as they were.
+### When a file can't be read
+
+A damaged file, or one that this version doesn't know, is copied first, to `data.json.unreadable` or `config.json.unreadable`, and a notice in the window says so. Katlendar then starts with an empty calendar. Nothing is deleted on your servers: sign in again and your synced calendars fill up. Of the settings, only those that can't be read go back to their defaults.
+
+If a newer version of Katlendar wrote the file, install that version, close Katlendar, and put the copy in place of `data.json`, under that name.
+
+A file that can't be opened just now, because its permissions or another program are in the way, is left as it is. Katlendar saves nothing over it, and the notice stays until you start it again.
 
 > [!tip] **Carry it on a USB stick.** Make a folder named like the program with `.home` after it, beside it: `katlendar.exe.home` beside `katlendar.exe`. Katlendar then keeps everything in that folder instead.
 

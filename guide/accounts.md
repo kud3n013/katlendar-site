@@ -29,7 +29,7 @@ Each connected account is listed under **Manage integrations**. For each of its 
 - **Show and sync this calendar**: untick to leave it out entirely.
 - **Bring the tasks kept in this calendar in as a task list**: for servers that keep tasks in calendars, such as Nextcloud.
 
-**Sync now** fetches changes at once; {R} refreshes every account. **Sign out and remove** disconnects an account and forgets its sign-in.
+**Sync now** fetches changes at once; {R} refreshes every account. **Sign out and remove** disconnects an account and forgets its sign-in. It asks first and says what goes from Katlendar, and whether some changes were not sent yet. What is in your account stays there. You can't undo signing out, but you can sign in again.
 
 ## Where sign-ins are kept
 

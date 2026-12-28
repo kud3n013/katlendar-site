@@ -33,7 +33,7 @@ Drag a block to move it, also to another day; drag its top or bottom edge to cha
 
 Blocks snap to 15 minutes. Change that with [Time dragging resolution](settings-general#time-dragging-resolution), or press {[} and {]} to change how finely the grid is drawn.
 
-{Ctrl+Z} undoes the last change.
+{Ctrl+Z} undoes the last change. What a sync brought in since stays. If the same detail was changed on the server since, the server's version stays too.
 
 ## Details at a click
 
