@@ -3,7 +3,7 @@ title: GitHub
 description: See the issues and pull requests assigned to you, the changes reviewers want from you and the reviews you are asked for as tasks, and plan time for them.
 ---
 
-The open issues and pull requests assigned to you on GitHub come in as tasks, in a [list](tasks#task-lists) of their own called **GitHub**. So do your own pull requests when a reviewer asks for changes. Pull requests that wait for your review are in a second list, **GitHub reviews**. Katlendar only reads GitHub: nothing you do here changes anything there.
+The open issues and pull requests assigned to you on GitHub come in as tasks, in a [list](tasks#task-lists) of their own called **GitHub**. So do your own pull requests when a reviewer asks for changes. Pull requests that wait for your review come into the same list, with the tag `review`. Katlendar only reads GitHub: nothing you do here changes anything there.
 
 ## Connect
 
@@ -53,6 +53,7 @@ When something is missing from the list, Katlendar or the token usually can't se
 
 - The title.
 - The labels, as [tags](tags). A label of several words is joined with hyphens: `good first issue` becomes `good-first-issue`.
+- The tag `review`, while a pull request waits for your review.
 - A link back to GitHub, in the notes.
 - The due date, if the issue or pull request is in a milestone with one. See [below](#milestones).
 
@@ -71,7 +72,7 @@ Once you set, change or remove the due date in Katlendar, it is yours: the miles
 ## When a task is done
 
 - **Closed or merged on GitHub:** the task is ticked here. If the issue is opened again, so is the task.
-- **You sent your review**, whether you approved, commented or asked for changes: the task in **GitHub reviews** is ticked. If you are asked again, the same task opens again, with its due date and notes.
+- **You sent your review**, whether you approved, commented or asked for changes: the task is ticked. If you are asked again, the same task opens again, with its due date and notes.
 - **Ticked here:** the task is done here only. The issue stays open on GitHub.
 - **No longer assigned to you, or your review is no longer asked for:** the task leaves the list. Blocks still ahead go with it, and blocks that have begun stay on your calendar as ordinary events. The same happens when the issue is deleted, or when the token can no longer see it.
 - **Moved to another repository**, or the repository renamed: it stays the same task, with a new link.
@@ -86,9 +87,9 @@ A pull request that is also assigned to you stays open in the list until it is m
 
 ## Reviews
 
-**GitHub reviews** holds the pull requests where you are asked for a review by name. A request to a team you are in doesn't come in.
+Pull requests where you are asked for a review by name have the tag `review`, which tells them from your own work. A request to a team you are in doesn't come in.
 
-A pull request that is also assigned to you is only in the **GitHub** list, and stays open there until it is merged or closed. When that changes, the task moves between the two lists and keeps its due date, notes and blocks.
+A pull request that is also assigned to you is one task, without the tag, and stays open until it is merged or closed.
 
 GitHub's search finds these requests, and it can be a little behind. A new request may come in one sync later.
 
@@ -100,6 +101,6 @@ GitHub's search finds these requests, and it can be a little behind. A new reque
 
 ## Sign out
 
-**Sign out and remove**, under [Manage integrations](accounts#manage-integrations), takes both GitHub lists out of Katlendar, with what you planned for its tasks, and deletes the sign-in or token from your keyring. This doesn't cancel it on GitHub. There you uninstall Katlendar under [Installed GitHub Apps](https://github.com/settings/installations) and take back the sign-in under [Authorized GitHub Apps](https://github.com/settings/apps/authorizations), or delete the [token](https://github.com/settings/tokens).
+**Sign out and remove**, under [Manage integrations](accounts#manage-integrations), takes the GitHub list out of Katlendar, with what you planned for its tasks, and deletes the sign-in or token from your keyring. This doesn't cancel it on GitHub. There you uninstall Katlendar under [Installed GitHub Apps](https://github.com/settings/installations) and take back the sign-in under [Authorized GitHub Apps](https://github.com/settings/apps/authorizations), or delete the [token](https://github.com/settings/tokens).
 
 > [!note] Katlendar is not created by, affiliated with, or supported by GitHub.
