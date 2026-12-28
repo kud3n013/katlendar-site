@@ -125,6 +125,7 @@ Each List is a task list named "Space / List", whether it is in a folder or not.
 - `Task.raw` holds a `Seen`: the title, labels, link and whether it is closed, as GitHub said last. `model/mirrored.rs` takes over only what changed since, so what the person set stays.
 - Reviews come from `GET /search/issues`, which can lag, leave things out (`incomplete_results`) and ends at 1,000. It is only a pointer: a pull request that is new here is looked at before it becomes a task, and one the search no longer names is looked at before its task is ticked or goes. The task is done when the person sent a review after the last `review_requested` event that names them.
 - A pull request that is assigned as well is only in the first list. `apply_mirrored` moves the task when that changes, so its blocks and timer stay.
+- The person's own pull requests join `ASSIGNED` when a reviewer asks for changes. `review:changes_requested` still names one after a new review was asked for, so each reviewer's last review and `requested_reviewers` decide. If this search fails, `ASSIGNED` goes on and `REVIEWS` reports the error.
 - The search has its own rate limit and its own wait, and a failure there doesn't make the account back off.
 - After a rate limit nothing is sent before the time GitHub names in `Retry-After` or `X-RateLimit-Reset`.
 

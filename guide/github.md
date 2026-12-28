@@ -1,9 +1,9 @@
 ---
 title: GitHub
-description: See the issues and pull requests assigned to you, and the reviews you are asked for, as tasks, and plan time for them.
+description: See the issues and pull requests assigned to you, the changes reviewers want from you and the reviews you are asked for as tasks, and plan time for them.
 ---
 
-The open issues and pull requests assigned to you on GitHub come in as tasks, in a [list](tasks#task-lists) of their own called **GitHub**. Pull requests that wait for your review are in a second list, **GitHub reviews**. Katlendar only reads GitHub: nothing you do here changes anything there.
+The open issues and pull requests assigned to you on GitHub come in as tasks, in a [list](tasks#task-lists) of their own called **GitHub**. So do your own pull requests when a reviewer asks for changes. Pull requests that wait for your review are in a second list, **GitHub reviews**. Katlendar only reads GitHub: nothing you do here changes anything there.
 
 ## Connect
 
@@ -77,6 +77,12 @@ Once you set, change or remove the due date in Katlendar, it is yours: the miles
 - **Moved to another repository**, or the repository renamed: it stays the same task, with a new link.
 
 A task from GitHub can't be moved to another list. It can't be deleted while its issue is open or your review is wanted, because it would come back. Tick it off instead.
+
+## Changes to your own pull requests
+
+When a reviewer asks for changes in a pull request you opened, it comes into the **GitHub** list. The task is ticked once you have asked them for a new review, or they approved, or their review was dismissed. With several reviewers, that goes for each one who asked for changes. If changes are wanted again, the same task opens again.
+
+A pull request that is also assigned to you stays open in the list until it is merged or closed.
 
 ## Reviews
 
