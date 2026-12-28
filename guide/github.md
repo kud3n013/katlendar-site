@@ -1,9 +1,9 @@
 ---
 title: GitHub
-description: See the issues and pull requests assigned to you as tasks, and plan time for them.
+description: See the issues and pull requests assigned to you, and the reviews you are asked for, as tasks, and plan time for them.
 ---
 
-The open issues and pull requests assigned to you on GitHub come in as tasks, in a [list](tasks#task-lists) of their own called **GitHub**. Katlendar only reads GitHub: nothing you do here changes anything there.
+The open issues and pull requests assigned to you on GitHub come in as tasks, in a [list](tasks#task-lists) of their own called **GitHub**. Pull requests that wait for your review are in a second list, **GitHub reviews**. Katlendar only reads GitHub: nothing you do here changes anything there.
 
 ## Connect
 
@@ -21,7 +21,7 @@ Katlendar only sees repositories you chose. An issue assigned to you in someone 
 
 ### Use a token instead
 
-1. On GitHub, [make a fine-grained token](https://github.com/settings/personal-access-tokens/new?name=Katlendar&description=Reads+what+is+assigned+to+me&issues=read&pull_requests=read). This link fills in the name and the permissions.
+1. On GitHub, [make a fine-grained token](https://github.com/settings/personal-access-tokens/new?name=Katlendar&description=Reads+what+is+assigned+to+me+or+waits+for+my+review&issues=read&pull_requests=read). This link fills in the name and the permissions.
 2. Under **Resource owner**, pick yourself, or the organisation whose issues you want to see.
 3. Under **Repository access**, pick **All repositories**, or only the ones you want to see here.
 4. Under **Permissions**, check that **Issues** and **Pull requests** are set to **Read-only**. It needs nothing else.
@@ -64,20 +64,29 @@ The due date, duration, priority, notes, your own tags and the blocks you plan a
 ## When a task is done
 
 - **Closed or merged on GitHub:** the task is ticked here. If the issue is opened again, so is the task.
+- **You sent your review**, whether you approved, commented or asked for changes: the task in **GitHub reviews** is ticked. If you are asked again, the same task opens again, with its due date and notes.
 - **Ticked here:** the task is done here only. The issue stays open on GitHub.
-- **No longer assigned to you:** the task leaves the list. Blocks still ahead go with it, and blocks that have begun stay on your calendar as ordinary events. The same happens when the issue is deleted, or when the token can no longer see it.
+- **No longer assigned to you, or your review is no longer asked for:** the task leaves the list. Blocks still ahead go with it, and blocks that have begun stay on your calendar as ordinary events. The same happens when the issue is deleted, or when the token can no longer see it.
 - **Moved to another repository**, or the repository renamed: it stays the same task, with a new link.
 
-A task from GitHub can't be moved to another list. It can't be deleted while its issue is open, because it would come back. Tick it off instead.
+A task from GitHub can't be moved to another list. It can't be deleted while its issue is open or your review is wanted, because it would come back. Tick it off instead.
+
+## Reviews
+
+**GitHub reviews** holds the pull requests where you are asked for a review by name. A request to a team you are in doesn't come in.
+
+A pull request that is also assigned to you is only in the **GitHub** list, and stays open there until it is merged or closed. When that changes, the task moves between the two lists and keeps its due date, notes and blocks.
+
+GitHub's search finds these requests, and it can be a little behind. A new request may come in one sync later.
 
 ## Limits
 
-- Reviews you are asked for don't come in, only what is assigned to you.
+- Requests for a review by one of your teams don't come in, only those that name you.
 - Milestones and projects are not read, so their dates don't become due dates.
 - GitHub Enterprise servers with an address of their own can't be connected.
 
 ## Sign out
 
-**Sign out and remove**, under [Manage integrations](accounts#manage-integrations), takes the GitHub list out of Katlendar, with what you planned for its tasks, and deletes the sign-in or token from your keyring. This doesn't cancel it on GitHub. There you uninstall Katlendar under [Installed GitHub Apps](https://github.com/settings/installations) and take back the sign-in under [Authorized GitHub Apps](https://github.com/settings/apps/authorizations), or delete the [token](https://github.com/settings/tokens).
+**Sign out and remove**, under [Manage integrations](accounts#manage-integrations), takes both GitHub lists out of Katlendar, with what you planned for its tasks, and deletes the sign-in or token from your keyring. This doesn't cancel it on GitHub. There you uninstall Katlendar under [Installed GitHub Apps](https://github.com/settings/installations) and take back the sign-in under [Authorized GitHub Apps](https://github.com/settings/apps/authorizations), or delete the [token](https://github.com/settings/tokens).
 
 > [!note] Katlendar is not created by, affiliated with, or supported by GitHub.

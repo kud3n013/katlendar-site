@@ -116,12 +116,15 @@ Each List is a task list named "Space / List", whether it is in a folder or not.
 
 ## GitHub
 
-`crates/katlendar-core/src/sync/github.rs`, through GitHub's REST API. It only reads. The person signs in to katlendar's GitHub App (`github::CLIENT_ID`) with a code, through `oauth::device`, or pastes a token of their own. A sign-in is kept in the keyring as `google::pack` writes it, which is how `open_account` tells it from a token. The app sees only where it is installed: the sign-in waits for that, and a sync that gets an empty list and finds no installation fails instead of dropping tasks. The one task list, `github::ASSIGNED`, holds the open issues and pull requests assigned to the person; review requests could be a second.
+`crates/katlendar-core/src/sync/github.rs`, through GitHub's REST API. It only reads. The person signs in to katlendar's GitHub App (`github::CLIENT_ID`) with a code, through `oauth::device`, or pastes a token of their own. A sign-in is kept in the keyring as `google::pack` writes it, which is how `open_account` tells it from a token. The app sees only where it is installed: the sign-in waits for that, and a sync that gets an empty list and finds no installation fails instead of dropping tasks. There are two task lists: `github::ASSIGNED` holds the open issues and pull requests assigned to the person, `github::REVIEWS` the pull requests that wait for a review by the person, by name and not by team.
 
 - `GET /issues` names everything assigned and open. An issue known here and missing there is asked for by itself, at the address in `Task.href`: closed means done, open but assigned to others means it leaves, a redirect means it moved or its repository was renamed, and 404 or 410 means it is gone. Any answer that can't be read fails the whole read and changes nothing.
 - Which issues to ask for comes from the tasks themselves (`Data::mirrored_open`), not from a saved sync state, so an undo or a restored backup can't leave a task behind or bring it in twice.
 - A task is known by GitHub's numeric `id`. When a moved issue has a new one, `Delta.renamed` hands the task over.
 - `Task.raw` holds a `Seen`: the title, labels, link and whether it is closed, as GitHub said last. `model/mirrored.rs` takes over only what changed since, so what the person set stays.
+- Reviews come from `GET /search/issues`, which can lag, leave things out (`incomplete_results`) and ends at 1,000. It is only a pointer: a pull request that is new here is looked at before it becomes a task, and one the search no longer names is looked at before its task is ticked or goes. The task is done when the person sent a review after the last `review_requested` event that names them.
+- A pull request that is assigned as well is only in the first list. `apply_mirrored` moves the task when that changes, so its blocks and timer stay.
+- The search has its own rate limit and its own wait, and a failure there doesn't make the account back off.
 - After a rate limit nothing is sent before the time GitHub names in `Retry-After` or `X-RateLimit-Reset`.
 
 **Tests:** `crates/katlendar-core/tests/github.rs` runs whole syncs against a stand-in GitHub.
