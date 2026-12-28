@@ -67,6 +67,7 @@ A task's card and its right-click menu have **Open in Obsidian**, which opens th
 - Katlendar never deletes or renames a note. Deleting a task that is a line removes the line and what is indented under it. Deleting a task that is a note only takes the task tag off it.
 - A note that was changed in the last two seconds is left alone until it is quiet, so Katlendar doesn't write while Obsidian does.
 - Before Katlendar first changes a note each day, it keeps a copy of it for at least 30 days. The copies are in the `vault-backups` folder beside `data.json` ([where that is](privacy#where-your-data-is-kept)), sorted by day. To go back, copy the note from there into your vault.
+- When another program saves a note in the same moment as Katlendar, the other program's text stays, and a copy of it goes into `vault-backups` too, with a code after the note's name. On Windows, and on drives where this isn't possible, such as NTFS drives, a save in that very moment can in rare cases be lost.
 
 When a task changed on both sides, the changes come together where they can: a new name from here and a new date from there both stay. When the same thing changed on both sides, the note's version is kept, and the change you made here is saved as a copy in your Inbox.
 
