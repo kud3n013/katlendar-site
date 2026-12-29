@@ -37,6 +37,6 @@ A colour picked for a single block or task always wins over all of these.
 
 ### Colour priority
 
-Drag **Task lists**, **Tags** and **Calendars** into the order you want: the one on top comes first. Untick one to leave its colour out.
+Use the up and down arrows beside **Task lists**, **Tags** and **Calendars**, or drag them into order. The top source comes first. Untick one to leave its colour out.
 
 For example, with *Tags* on top, a `#deep-work` task is drawn in the tag's colour wherever it sits; with *Calendars* on top, every block on your Work calendar has the same colour.
