@@ -67,7 +67,7 @@ The due date, duration, priority, notes, your own tags and the blocks you plan a
 
 An issue in a milestone with a date is due that day. When the milestone's date moves, or the issue goes to another milestone, the due date follows.
 
-Once you set, change or remove the due date in Katlendar, it is yours: the milestone no longer changes it. Tasks that already had a due date keep it. A milestone that was closed on GitHub gives no date.
+Once you set, change or remove the due date in Katlendar, it is yours: the milestone no longer changes it. Tasks that already had a due date keep it, unless they only got it from being scheduled. A milestone that was closed on GitHub gives no date.
 
 ## When a task is done
 
