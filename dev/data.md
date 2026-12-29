@@ -42,7 +42,7 @@ A calendar is one of three kinds:
 
 A frame always sits in a calendar of one's own, never in a subscribed one.
 
-An `Account` names its kind with one flag: `google`, `microsoft`, `nextcloud`, `proton`, `todoist` or `clickup`. With none set it is a plain CalDAV account. `client_id` holds an ID the person brought for Google or Microsoft.
+An `Account` names its kind with one flag: `google`, `microsoft`, `nextcloud`, `proton`, `todoist` or `clickup`. With none set it is a plain CalDAV account. An Obsidian vault is an account too: its `vault` holds the folder and what is read as a task, and it has no secret. `client_id` holds an ID the person brought for Google or Microsoft.
 
 ## Fields that stay here
 
