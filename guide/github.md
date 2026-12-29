@@ -81,7 +81,7 @@ A task from GitHub can't be moved to another list. It can't be deleted while its
 
 ## Changes to your own pull requests
 
-When a reviewer asks for changes in a pull request you opened, it comes into the **GitHub** list. The task is ticked once you have asked them for a new review, or they approved, or their review was dismissed. With several reviewers, that goes for each one who asked for changes. If changes are wanted again, the same task opens again.
+When a reviewer asks for changes in a pull request you opened, it comes into the **GitHub** list. The task is ticked once you have asked them for a new review, or they approved, or their review was dismissed. With several reviewers, that goes for each one who asked for changes. If changes are wanted again, the same task opens again. It also does when a reviewer answers your new request with only a comment, because it is your turn then.
 
 A pull request that is also assigned to you stays open in the list until it is merged or closed.
 
