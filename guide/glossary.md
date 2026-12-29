@@ -30,6 +30,9 @@ Event
 Flexible task
 : A task the planner may move to make room for more important ones. See [Flexible tasks](planner#flexible-tasks).
 
+Focus timer
+: Counts work and breaks while the time planned for a task lasts. See [Focus timer](focus-timer).
+
 Frame
 : Time kept for a kind of work. The planner fills it with matching tasks. See [Frames](frames).
 
