@@ -30,11 +30,14 @@ Event
 Flexible task
 : A task the planner may move to make room for more important ones. See [Flexible tasks](planner#flexible-tasks).
 
+Focus timer
+: Counts work and breaks while the time planned for a task lasts. See [Focus timer](focus-timer).
+
 Frame
 : Time kept for a kind of work. The planner fills it with matching tasks. See [Frames](frames).
 
 Integration
-: A connected account: Google, Microsoft, CalDAV, Nextcloud, Proton, Todoist, ClickUp, GitHub or a calendar link. See [Accounts](accounts).
+: A connected account: Google, Microsoft, CalDAV, Nextcloud, Proton, Todoist, ClickUp, GitHub, an Obsidian vault or a calendar link. See [Accounts](accounts).
 
 Planner
 : What **Plan my tasks** runs: it books your open tasks into free time. See [Planner](planner).

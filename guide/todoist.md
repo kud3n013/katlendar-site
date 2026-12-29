@@ -13,6 +13,8 @@ Each Todoist project comes in as a [task list](tasks#task-lists), and stays in s
 
 The token is kept in your desktop's keyring. Anyone with it can read and change your tasks, so don't share it.
 
+A sub-task in Todoist comes in as a task of its own, shown under its parent in the list. Which task it belongs to can only be changed in Todoist.
+
 Once connected, the [planner](planner) plans Todoist tasks like any other.
 
 > [!note] Katlendar is not created by, affiliated with, or supported by Todoist.
