@@ -86,7 +86,7 @@ A web page can't read the API, even one open on this computer: requests from bro
 | `/v1/health` | `{"ok": true, "version": …}`, no token needed |
 | `/v1/agenda?from=2026-12-22&days=7` | the events of those days. `from` is today unless given, `days` 1 to 366, 1 unless given |
 | `/v1/tasks?list=<id>&open=false` | tasks. Only open ones unless `open=false`; all lists unless `list` is given |
-| `/v1/collections` | your calendars and task lists, with their ids and colours |
+| `/v1/collections` | your calendars and task lists, with their ids and colours. `read_only` says whether things can be added there |
 | `/v1/free-time?from=2026-12-22T09:00&minutes=60` | when the next free time of that length starts, or `null` when there is none in the planner's reach |
 | `/v1/focus` | the [focus timer](focus-timer): `state` (`work`, `break` or `off`), `paused`, `task`, `title`, `round`, `until`, `left_s` and more |
 | `/v1/focus?rev=4&wait=60` | the same, but only once the timer has changed, or after 60 seconds (300 at most). Give the `rev` of the last answer |
