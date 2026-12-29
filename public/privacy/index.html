@@ -92,7 +92,7 @@
     <tr><td>Calendars, events, tasks, and the accounts you connected (server address and user name)</td><td><code>data.json</code></td></tr>
     <tr><td>Settings and shortcuts</td><td><code>config.json</code></td></tr>
     <tr><td>Passwords, sign-in tokens, API keys and private calendar links</td><td>Your desktop's keyring: GNOME Keyring or KWallet on Linux, the Keychain on macOS, Credential Manager on Windows</td></tr>
-    <tr><td>Map pictures from OpenStreetMap, so they need not be downloaded again</td><td>A <code>tiles</code> folder beside <code>data.json</code></td></tr>
+    <tr><td>Map pictures from OpenStreetMap, so they need not be downloaded again</td><td>A <code>katlendar/tiles</code> folder in your system's cache folder</td></tr>
     <tr><td>The token for the local HTTP API, made the first time you use that API</td><td><code>api-token</code>, beside <code>data.json</code></td></tr>
   </table></div>
   <p>If you make a folder named like the program with <code>.home</code> after it (for example <code>katlendar.exe.home</code>), Katlendar keeps all of this in that folder instead.</p>
@@ -147,7 +147,7 @@
   <ul>
     <li><strong>OpenStreetMap (the default).</strong> Map pictures come from the OpenStreetMap Foundation's tile servers. They see your IP address and which part of the map you look at. See the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation's privacy policy</a>.</li>
     <li><strong>Place search with Photon.</strong> What you type in the <strong>Find a place</strong> window, which starts with the words already in the <strong>Location</strong> field, your system's language, and the rough centre of the map (rounded to about a kilometre) go to komoot's public Photon server. When you pick a spot on the map, its exact position is sent to look up the address. See <a href="https://www.komoot.com/privacy">komoot's privacy policy</a>. You can name a Photon server of your own instead.</li>
-    <li><strong>Google Maps.</strong> Used only if you enter a Google Maps API key of your own. Your searches, the rough map centre, your language and country, and the map pictures then go to Google under your key. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+    <li><strong>Google Maps.</strong> Used only if you enter a Google Maps API key of your own. Your searches, and your language and country, then go to Google under your key. Places found there show as a list, with no map. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
   </ul>
   <p>Clicking a place to open it in OpenStreetMap, Google Maps or Apple Maps opens that website in your browser, with the place in the link. Apple's policy: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
 

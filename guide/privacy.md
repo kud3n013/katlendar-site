@@ -15,6 +15,7 @@ Katlendar has no account and no server of its own. Your calendars and tasks stay
 |---|---|---|
 | Calendars and tasks | `data.json` | Linux: `~/.local/share/katlendar/` · Windows: `%APPDATA%\katlendar\` · macOS: `~/Library/Application Support/katlendar/` |
 | Settings and shortcuts | `config.json` | Linux: `~/.config/katlendar/` · Windows and macOS: beside `data.json` |
+| Map pictures, to download them once | `tiles` folder | Linux: `~/.cache/katlendar/` · Windows: `%LOCALAPPDATA%\katlendar\` · macOS: `~/Library/Caches/katlendar/` |
 | Passwords, tokens, private links | Your desktop's keyring | GNOME Keyring, KWallet, macOS Keychain, Windows Credential Manager |
 | Token of the [local HTTP API](mcp#local-http-api) | `api-token` | Beside `data.json`, once you have used that API |
 

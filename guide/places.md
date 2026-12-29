@@ -9,18 +9,18 @@ Type an event's or task's place in its **Location** field. The pin button beside
 
 ## Open places in
 
-The map that the button beside a place opens it on: **Google Maps**, **Apple Maps**, **OpenStreetMap** or your system's map app.
+The map that the button beside a place opens it on: **Google Maps**, **Apple Maps**, **OpenStreetMap** or your system's map app. A place found with Google always opens on Google Maps.
 
 ## Find places with
 
-Where places are looked up and where the map under a place comes from:
+Where **Find a place** looks:
 
-- **OpenStreetMap**: free, no account needed. Searches go to a [Photon server](#photon-server).
-- **Google Maps**: needs a [Google API key](#google-api-key) of your own.
+- **OpenStreetMap**: free, no account needed, with a map to put the pin on. Searches go to a [Photon server](#photon-server).
+- **Google Maps**: needs a [Google API key](#google-api-key) of your own. Google's terms allow no map beside its places in many countries, so they show as a list, and no map stands under a place found there.
 
 **Maps for each calendar** lets a calendar use other maps than these. Calendars of a Google account start out with Google Maps.
 
-> [!note] **Find a place** starts by searching for the words already in the Location field. Searching sends those words and what you type, and the part of the world the map shows, to the search service. Places found with Google stay on this computer for 30 days and are never sent to your calendar servers.
+> [!note] **Find a place** starts by searching for the words already in the Location field. Searching sends those words and what you type to the search service, and to a Photon server also the part of the world the map shows. Your calendar servers get a place's words, and its position when it was found with OpenStreetMap.
 
 ## Photon server
 
@@ -28,4 +28,4 @@ Places from OpenStreetMap are looked up on a Photon server. Leave it empty for k
 
 ## Google API key
 
-Shown when Google Maps finds your places. Make a key in the [Google Cloud console](https://console.cloud.google.com/apis/credentials) with the **Places API (New)**, **Geocoding API** and **Map Tiles API** turned on. The key is kept in your keyring, and Google bills its use to that project.
+Shown when Google Maps finds your places. Make a key in the [Google Cloud console](https://console.cloud.google.com/apis/credentials) with the **Places API (New)** turned on. The key is kept in your keyring, and Google bills its use to that project.
