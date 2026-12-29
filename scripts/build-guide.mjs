@@ -22,7 +22,7 @@ const NAV = [
   ["Calendar", ["views", "events", "blocks", "calendars", "places"]],
   ["Tasks", ["tasks", "quick-add", "tags"]],
   ["Planning", ["frames", "planner", "focus-timer", "notifications"]],
-  ["Accounts", ["accounts", "google-calendar", "microsoft-365", "caldav", "proton", "todoist", "clickup", "obsidian", "subscriptions"]],
+  ["Accounts", ["accounts", "google-calendar", "microsoft-365", "caldav", "proton", "todoist", "clickup", "github", "obsidian", "subscriptions"]],
   ["Customise", ["settings-general", "appearance", "shortcuts"]],
   ["Reference", ["command-bar", "mcp", "privacy", "glossary"]],
 ];
@@ -42,6 +42,7 @@ const REQUIRED = {
   accounts: [],
   "google-calendar": ["Use your own app registration"],
   "microsoft-365": ["Use your own app registration"],
+  github: [],
   obsidian: ["Notes as tasks", "Checkboxes as tasks", "Task tag", "Note for new tasks"],
   places: ["Open places in", "Find places with", "Photon server", "Google API key"],
   shortcuts: [],
