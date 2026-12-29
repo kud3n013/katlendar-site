@@ -55,7 +55,7 @@ Right-click a block to see what you can do with it. For a task session:
 - **Complete & schedule more time** ({Shift+F}) ticks off this session and books a follow-up.
 - **Split & reschedule remaining time** ({Shift+S}) ends the session now and books the rest later.
 - **Flexible task** allows the planner to move it to make room for more important work. See [Flexible tasks](planner#flexible-tasks).
-- **Unschedule session** takes it off the calendar; the task stays in your list.
+- **Unschedule session** takes it off the calendar; the task stays in your list. A due date the task only got from being put on the calendar goes with its last session; one you set yourself [stays](settings-general#automatically-assign-due-dates).
 - **Delete task** deletes the task and takes its sessions off the calendar.
 
 For an event, the menu offers the colour, **Edit…**, **Copy event**, [**Skip event**](events#skip-one-time) and **Delete event**; for a repeating event, **Delete this and following** and **Delete all events** too. An event from a [read-only calendar](subscriptions) can only be copied or skipped; **Side notes…** lets you keep notes of your own on it, which stay on your computer.
