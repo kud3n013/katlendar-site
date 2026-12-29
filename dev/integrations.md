@@ -1,6 +1,6 @@
 ---
 title: Integrations
-description: How katlendar is registered with Microsoft and Google, and how it reaches Proton, Nextcloud, Todoist and ClickUp.
+description: How katlendar is registered with Microsoft and Google, and how it reaches Proton, Nextcloud, Todoist, ClickUp, GitHub and Obsidian vaults.
 ---
 
 The sync code for each service is in `crates/katlendar-core/src/sync/`. [Sync](sync) explains how they fit together.
@@ -105,7 +105,7 @@ Each List is a task list named "Space / List", whether it is in a folder or not.
 - ClickUp gives no versions. A task whose `date_updated` is no longer the one read here has changed there, and the server wins (see [Sync](sync#writing-back)).
 - When the answer to a new task was lost, the next sync looks for a task of that name made since `Task.sending`, so the task isn't made twice.
 
-**What doesn't sync:** due times, repeats, custom fields, assignees, sprint points, checklists, dependencies and attachments. They stay in ClickUp as they are; a due time is kept as long as the day isn't changed here. A place or a repeat set here stays here. Subtasks come in as ordinary tasks.
+**What doesn't sync:** due times, repeats, custom fields, assignees, sprint points, checklists, dependencies and attachments. They stay in ClickUp as they are; a due time is kept as long as the day isn't changed here. A place or a repeat set here stays here. Subtasks come in as tasks of their own; `Task.parent_href` keeps the parent's id, only to draw them under it. It is never sent.
 
 **Limits:**
 
@@ -114,10 +114,52 @@ Each List is a task list named "Space / List", whether it is in a folder or not.
 
 **Tests:** the ones in `clickup.rs` check single requests against a stand-in server. `crates/katlendar-core/tests/clickup.rs` runs whole syncs against a stand-in that keeps its tasks the way ClickUp does. `crates/katlendar-core/tests/clickup_live.rs` does the same with the real ClickUp, by hand (see [Testing](testing#live-checks)).
 
+## GitHub
+
+`crates/katlendar-core/src/sync/github.rs`, through GitHub's REST API. It only reads. The person signs in to katlendar's GitHub App (`github::CLIENT_ID`) with a code, through `oauth::device`, or pastes a token of their own. A sign-in is kept in the keyring as `google::pack` writes it, which is how `open_account` tells it from a token. The app sees only where it is installed: the sign-in waits for that, and a sync that gets an empty list and finds no installation fails instead of dropping tasks. The one task list, `github::ASSIGNED`, holds the open issues and pull requests assigned to the person; review requests could be a second.
+
+- `GET /issues` names everything assigned and open. An issue known here and missing there is asked for by itself, at the address in `Task.href`: closed means done, open but assigned to others means it leaves, a redirect means it moved or its repository was renamed, and 404 or 410 means it is gone. Any answer that can't be read fails the whole read and changes nothing.
+- Which issues to ask for comes from the tasks themselves (`Data::mirrored_open`), not from a saved sync state, so an undo or a restored backup can't leave a task behind or bring it in twice.
+- A task is known by GitHub's numeric `id`. When a moved issue has a new one, `Delta.renamed` hands the task over.
+- `Task.raw` holds a `Seen`: the title, labels, link and whether it is closed, as GitHub said last. `model/mirrored.rs` takes over only what changed since, so what the person set stays.
+- After a rate limit nothing is sent before the time GitHub names in `Retry-After` or `X-RateLimit-Reset`.
+
+**Tests:** `crates/katlendar-core/tests/github.rs` runs whole syncs against a stand-in GitHub.
+
+## Obsidian
+
+`crates/katlendar-core/src/sync/vault/` reads and writes the notes themselves. There is no server and no secret. What the formats look like, with sources, is in the app's `docs/research/obsidian-vaults.md`.
+
+A chosen folder is one account with one task list. `VaultOptions` says what is a task. `Task.raw` keeps the task's text as last read, and `Task.etag` where it stands. No marks are added to notes: a task that moved or was renamed is found again by its text.
+
+| File | Does |
+|---|---|
+| `line.rs` | one task line: the box, the Tasks plugin's marks, tags |
+| `props.rs` | a note's properties, changed one at a time without rewriting the others |
+| `read.rs` | finds the tasks in a note |
+| `merge.rs` | brings two changes of the same lines together |
+| `files.rs` | walks the folder, reads, writes, keeps the daily copies |
+| `mod.rs` | the provider |
+
+**Rules for writing.** These are people's own notes, so keep to them:
+
+- Change only the task's lines or properties. Every other byte stays.
+- Write only a file that has been quiet for two seconds (`SETTLE`). Write to a file beside it, read the note again, compare, then rename.
+- Never delete or rename a note, follow a link out of the vault, or read `.obsidian`.
+- A task is dropped only when two looks in a row miss it. A missing or empty folder is an error, not an empty list.
+
+There is no file watcher. The folder is looked at every minute (`VAULT_LOOK_S`), when the window gets the focus, and after an edit. Only files whose size or time changed are read again.
+
+**Tests:** `crates/katlendar-core/tests/support/sample_vault.rs` makes a vault full of awkward notes, and `tests/vault_whole.rs` changes every task in it and compares all files byte for byte. To get that vault for trying things out, with 3,000 more notes:
+
+```bash
+cargo run -p katlendar-core --example sample_vault -- /tmp/vault 3000
+```
+
 ## CalDAV and subscriptions
 
 Any other CalDAV server works with an address, a user name and a password (`crates/katlendar-core/src/sync/caldav.rs`). A calendar link (`.ics`) can be subscribed to, read only; the app reads it again from time to time (see [Sync](sync#when-sync-runs)).
 
 ## Trademarks
 
-katlendar is not made by, affiliated with or supported by any of these services. The forms that connect Todoist and ClickUp say so in the app, and so do their guide pages. Check a service's terms before adding one.
+katlendar is not made by, affiliated with or supported by any of these services. The forms that connect Todoist, ClickUp, GitHub and Obsidian say so in the app, and so do their guide pages. Check a service's terms before adding one.

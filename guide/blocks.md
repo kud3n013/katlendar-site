@@ -33,7 +33,7 @@ Drag a block to move it, also to another day; drag its top or bottom edge to cha
 
 Blocks snap to 15 minutes. Change that with [Time dragging resolution](settings-general#time-dragging-resolution), or press {[} and {]} to change how finely the grid is drawn.
 
-{Ctrl+Z} undoes the last change.
+{Ctrl+Z} undoes the last change. What a sync brought in since stays. If the same detail was changed on the server since, the server's version stays too.
 
 ## Details at a click
 
@@ -55,7 +55,7 @@ Right-click a block to see what you can do with it. For a task session:
 - **Complete & schedule more time** ({Shift+F}) ticks off this session and books a follow-up.
 - **Split & reschedule remaining time** ({Shift+S}) ends the session now and books the rest later.
 - **Flexible task** allows the planner to move it to make room for more important work. See [Flexible tasks](planner#flexible-tasks).
-- **Unschedule session** takes it off the calendar; the task stays in your list.
+- **Unschedule session** takes it off the calendar; the task stays in your list. A due date the task only got from being put on the calendar goes with its last session; one you set yourself [stays](settings-general#automatically-assign-due-dates).
 - **Delete task** deletes the task and takes its sessions off the calendar.
 
 For an event, the menu offers the colour, **Edit…**, **Copy event**, [**Skip event**](events#skip-one-time) and **Delete event**; for a repeating event, **Delete this and following** and **Delete all events** too. An event from a [read-only calendar](subscriptions) can only be copied or skipped; **Side notes…** lets you keep notes of your own on it, which stay on your computer.

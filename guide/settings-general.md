@@ -17,6 +17,8 @@ What happens when you put a task's session after its due date: **Always** move t
 
 When on, a task with no due date that you put on the calendar gets that day as its due date.
 
+When you unschedule the task's last session, that due date goes too, and **Undo** brings back both. A due date you set yourself stays. When Katlendar can't tell who set it and it is the day of the session, it asks whether to remove it. Repeating and finished tasks keep theirs.
+
 ### Default block length
 
 How long a task's block is when the task has no duration of its own: 15 minutes up to 2 hours. A task with a duration always gets that much.
@@ -83,4 +85,4 @@ Show a flag in the all-day row on the due day of each open task. See [Tasks](tas
 
 ### Close to tray
 
-Closing the window keeps Katlendar running behind its [tray icon](window-tour#the-tray-icon). Quit from the icon's menu. **No** makes closing the window quit, as does a desktop with no tray.
+Closing the window keeps Katlendar running behind its [tray icon](window-tour#the-tray-icon). [Reminders](notifications) keep coming. Quit from the icon's menu. **No** makes closing the window quit, as does a desktop with no tray.
