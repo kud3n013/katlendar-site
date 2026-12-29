@@ -11,7 +11,7 @@ Open **Settings** with the cog at the bottom of the task panel, or {Ctrl+,}. Eac
 
 ### Move task due date
 
-What happens when you put a task's session after its due date: **Always** move the due date to that day, **Ask every time**, or **Never**.
+What happens when you put a task's session after its due date: **Always** move the due date to that day, **Ask every time**, or **Never**. When Katlendar asks, the countdown pauses while the pointer is over the question or one of its buttons has keyboard focus.
 
 ### Automatically assign due dates
 
@@ -79,7 +79,7 @@ Keep tasks that already have a session in their lists in the task panel, marked 
 
 ### Due dates on the calendar
 
-Show a flag in the all-day row on the due day of each open task. See [Tasks](tasks#due-dates-and-the-calendar).
+Show open tasks on their due dates in every calendar view. In Month, a flag counts the tasks due that day when there is room. See [Tasks](tasks#due-dates-and-the-calendar).
 
 ## The window
 

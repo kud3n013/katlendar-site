@@ -18,7 +18,7 @@ Each task shows its due date, length, priority and tags as small chips. A task t
 
 The tags along the top filter the panel: click `#admin` to see only those tasks. The sliders button beside the title chooses which groups are shown and how tasks are sorted; the button beside it folds or unfolds every list.
 
-{Ctrl+S} folds the panel away and brings it back. Its side of the window is set under [Task panel position](appearance#task-panel-position).
+{Ctrl+S} folds the panel away and brings it back. In the folded panel, hover over a list or click its icon to keep it open. With the keyboard, use {Tab} to reach a list, {Enter} or {Space} to open it and {Esc} to return to its icon. In a task row, {Tab} reveals the edit and delete buttons. Its side of the window is set under [Task panel position](appearance#task-panel-position).
 
 ## The tool bar
 
