@@ -32,49 +32,30 @@ On Debian, Ubuntu, Mint and their relatives:
 1. Get the **.deb** from the [download page](/download).
 2. Open it with your software centre, or run `sudo apt install ./katlendar_*.deb` in the folder you saved it to.
 
-On Arch, CachyOS and their relatives, [add Katlendar's repository](#arch-linux). On any other distribution, get the **.tar.gz**, unpack it and run `katlendar`.
+On Arch, CachyOS and any other distribution, get the **.tar.gz** from the [download page](/download), unpack it and run `katlendar`. If you installed Katlendar with pacman, see [Arch Linux](#arch-linux).
 
 > [!tip] Account passwords are kept in your desktop's keyring (GNOME Keyring or KWallet on Linux). On a desktop with no keyring running, you can let Katlendar keep them in a file instead: tick **Keep passwords in a file when no keyring is running** under Settings › Calendars.
 
 ## Arch Linux
 
-Katlendar has its own pacman repository for 64-bit Intel and AMD computers. Set it up once, and Katlendar then updates with the rest of your system.
+Katlendar's pacman repository no longer gets new versions. It stays on 0.1.0-beta.13, so use the **.tar.gz** instead, as described under [Linux](#linux).
 
-1. Download the key the packages are signed with and show it:
+If you installed Katlendar with pacman, switch over like this:
 
-```bash
-curl -sSfLo katlendar.asc https://katlendar.date/arch/katlendar.asc
-gpg --show-keys katlendar.asc
-```
-
-2. Check that the fingerprint is `CFB7 9154 3B4B 2D28 21E9 127A C012 A947 6C17 0A37`, then tell pacman to trust the key:
+1. Remove the package. Your calendars and tasks stay where they are (see [Where your data is kept](privacy#where-your-data-is-kept)):
 
 ```bash
-sudo pacman-key --add katlendar.asc
-sudo pacman-key --lsign-key CFB791543B4B2D2821E9127AC012A9476C170A37
+sudo pacman -R katlendar
 ```
 
-3. Add this to the end of `/etc/pacman.conf`:
-
-```ini
-[katlendar]
-SigLevel = Required
-Server = https://katlendar.date/arch/$arch
-```
-
-4. Install it:
-
-```bash
-sudo pacman -Syu katlendar
-```
-
-While Katlendar is in beta the repository holds the newest beta. From version 0.1.0 on it holds only finished releases.
+2. If `/etc/pacman.conf` has a `[katlendar]` section, delete it.
+3. Get the **.tar.gz** from the [download page](/download), unpack it and run `katlendar`.
 
 ## Updates
 
 Katlendar tells you when a newer version is out. It asks for the list of releases when it starts and twice a day, and sends nothing about you. You can turn this off with [Check for updates](privacy#check-for-updates).
 
-Installed with pacman? Update with `sudo pacman -Syu`, as for everything else. A new version reaches the repository shortly after it is released.
+Installed with pacman? That copy gets no more updates. [Switch to the .tar.gz](#arch-linux).
 
 ## Next
 
