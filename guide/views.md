@@ -25,10 +25,12 @@ The view Katlendar opens in is set under [Initial calendar view](settings-genera
 
 The arrows and **Today** at the top of the calendar do the same. Click the dates beside them to go to another date.
 
+The agenda opens at today. Scroll up for the earlier days of its page.
+
 ## Fit more on screen
 
 - {[} and {]} change how finely the hours are drawn (see [Time display resolution](settings-general#time-display-resolution)).
 - [Time grid start](settings-general#time-grid-start) and [Time grid end](settings-general#time-grid-end) trim the hours you never use.
 - [Show weekends](settings-general#show-weekends) hides Saturday and Sunday.
 - In the month view, [Limit events per day](settings-general#limit-events-per-day) sets how many show before "+ more".
-- In a week, the all-day row keeps to three rows. When more all-day events meet on a day, the last row shows "+N more" there, and clicking it opens that day, which shows them all.
+- In a week, the all-day row keeps to three rows. When more all-day events and due tasks meet on a day, the last row shows "+N more" there, and clicking it opens that day, which has room for more of them; click "+N more" there to unfold the rest.
