@@ -25,6 +25,22 @@ The view Katlendar opens in is set under [Initial calendar view](settings-genera
 
 The arrows and **Today** at the top of the calendar do the same. Click the dates beside them to go to another date.
 
+### With the keyboard
+
+{Tab} reaches the calendar as one stop, at the event nearest to now, with a ring around it. From there, in the day, week and month views:
+
+| Key | Does |
+|---|---|
+| {Up} / {Down} | The event before or after, in order of time |
+| {Left} / {Right} | The nearest event on another day |
+| {Enter} | Shows its details |
+| {Del} | Deletes it, or unschedules a task session |
+| {Esc} | Closes the details, then leaves the calendar |
+
+Past the last event the page turns. Due tasks and what is behind "+N more" are not reached this way. In the agenda, {Tab} goes from row to row.
+
+### Agenda
+
 The agenda opens at today. Scroll up for the earlier days of its page.
 
 ## Fit more on screen
