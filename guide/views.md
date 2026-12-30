@@ -31,13 +31,13 @@ The arrows and **Today** at the top of the calendar do the same. Click the dates
 
 | Key | Does |
 |---|---|
-| {Up} / {Down} | The event before or after, in order of time |
-| {Left} / {Right} | The nearest event on another day |
-| {Enter} | Shows its details |
-| {Del} | Deletes it, or unschedules a task session |
+| {Up} / {Down} | The event or due task before or after, in order of time |
+| {Left} / {Right} | The nearest one on another day |
+| {Enter} | Shows its details; on "+N more" or a flag in the month, opens that day |
+| {Del} | Deletes an event, or unschedules a task session |
 | {Esc} | Closes the details, then leaves the calendar |
 
-Past the last event the page turns. Due tasks and what is behind "+N more" are not reached this way. In the agenda, {Tab} goes from row to row.
+Past the last one the page turns. In the agenda, {Tab} goes from row to row.
 
 ### Agenda
 
