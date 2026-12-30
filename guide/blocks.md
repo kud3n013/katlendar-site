@@ -29,7 +29,9 @@ A new event goes into your [default calendar](calendars#default-calendar), a new
 
 ## Move and resize
 
-Drag a block to move it, also to another day; drag its top or bottom edge to change its length. {Esc} while you drag puts it back, and so does letting go over the task panel.
+Drag a block to move it, also to another day; drag its top or bottom edge to change its length. {Esc} while you drag puts it back.
+
+Drag a task session onto the task panel to unschedule it: the task stays in your list, and the message has **Undo**. An event let go there stays where it was.
 
 Blocks snap to 15 minutes. Change that with [Time dragging resolution](settings-general#time-dragging-resolution), or press {[} and {]} to change how finely the grid is drawn.
 
