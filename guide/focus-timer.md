@@ -7,7 +7,7 @@ When the time you planned for a task comes, its focus timer starts: 25 minutes o
 
 ![The focus timer at the top of the calendar](/guide/img/focus-timer.webp)
 
-It stands at the top of the calendar while it runs: the task, a ring that fills, and the minutes left. In a narrow window it has a row of its own. Katlendar never comes to the front for it, and it makes no sound.
+It stands at the top of the calendar while it runs: the task, a ring, the minutes left in this round, and when the planned time ends. In a narrow window it has a row of its own, and a very narrow one leaves out the end. Katlendar never comes to the front for it, and it makes no sound.
 
 ## While it runs
 
@@ -34,7 +34,7 @@ Right-click a task or its block and choose **Focus timer › Start the timer**. 
 - A block no longer than one round is all work, with no break.
 - Open Katlendar in the middle of a block, and the timer counts from then.
 - When two tasks overlap, the timer that runs stays until its block ends. When both start together, the one with the higher priority gets it.
-- Move or stretch the block and the timer follows, as long as the block is still on. Move it away and the timer ends.
+- Change the block's length and the timer ends with it, sooner or later. Move its start and the rounds count from the new start, unless you started the timer yourself after that. Move the block away from now and the timer ends.
 
 ## Settings
 
