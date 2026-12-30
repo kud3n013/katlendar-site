@@ -21,7 +21,7 @@ When you unschedule the task's last session, that due date goes too, and **Undo*
 
 ### Default block length
 
-How long a task's block is when the task has no duration of its own: 15 minutes up to 2 hours. A task with a duration always gets that much.
+How long a task's block is when the task has no duration of its own, and a new block you make with one click: 15 minutes up to 2 hours. A task with a duration always gets that much.
 
 ## The calendar
 

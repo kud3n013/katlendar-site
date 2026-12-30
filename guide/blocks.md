@@ -21,7 +21,7 @@ The difference between a task and an event matters: an event happens at its time
 
 ## Make a block
 
-- **Draw it.** Press and drag on an empty part of the calendar, then pick **Task**, **Event** or **Frame**, give it a name and **Save**. If you have typed something, closing the small window asks **Discard unsaved changes?** first.
+- **Draw it.** Press and drag on an empty part of the calendar, or click it once for a block of the [default length](settings-general#default-block-length). Then pick **Task**, **Event** or **Frame**, give it a name and **Save**. If you have typed something, closing the small window asks **Discard unsaved changes?** first.
 - **With the keyboard.** {C} makes an event, {B} a frame and {Ctrl+T} a task (see [Quick add](quick-add)).
 - **From the task panel.** Drag a task onto the calendar to give it a session. It gets a block as long as the task's duration, or [Default block length](settings-general#default-block-length) if it has none.
 
