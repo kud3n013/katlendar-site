@@ -86,7 +86,7 @@ The core, in `crates/katlendar-core/src/`:
 | `strings.rs` | `tr`, `trf`, `trn` and the translations |
 | `secrets.rs` | the keyring |
 | `platform.rs` | what differs per system: where files are kept, how a link is opened |
-| `icons.rs` | glyphs of the Lucide icon font (`assets/lucide/lucide.ttf`) |
+| `icons.rs` | glyphs of the icon font (`assets/tabler/tabler.ttf`), drawn by Tabler Icons and built by `assets/tabler/build.py`; the code points are the app's own and never change |
 | `worker.rs` | named background threads |
 
 ## Where to look first
