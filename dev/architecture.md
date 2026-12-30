@@ -60,6 +60,7 @@ The window, in `src/`:
 | `ids.rs` | egui IDs that are not scoped to one ui, with a test that none clash |
 | `guide.rs` | addresses in the guide, and the (i) buttons |
 | `tray.rs` | the icon in the system tray |
+| `activate.rs` | brings the open window forward on Wayland when another program passes on its leave to |
 | `notify/` | shows a system notification and hears what was pressed: `linux.rs`, `windows.rs`, `macos.rs`, and the clock that wakes the app |
 | `reminding.rs` | the reminders that are due, as notifications |
 | `update.rs` | the update check |
