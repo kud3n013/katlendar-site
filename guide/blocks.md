@@ -21,7 +21,7 @@ The difference between a task and an event matters: an event happens at its time
 
 ## Make a block
 
-- **Draw it.** Press and drag on an empty part of the calendar, then pick **Task**, **Event** or **Frame**, give it a name and **Save**.
+- **Draw it.** Press and drag on an empty part of the calendar, or click it once for a block of the [default length](settings-general#default-block-length). Then pick **Task**, **Event** or **Frame**, give it a name and **Save**. If you have typed something, closing the small window asks **Discard unsaved changes?** first.
 - **With the keyboard.** {C} makes an event, {B} a frame and {Ctrl+T} a task (see [Quick add](quick-add)).
 - **From the task panel.** Drag a task onto the calendar to give it a session. It gets a block as long as the task's duration, or [Default block length](settings-general#default-block-length) if it has none.
 
@@ -29,7 +29,9 @@ A new event goes into your [default calendar](calendars#default-calendar), a new
 
 ## Move and resize
 
-Drag a block to move it, also to another day; drag its top or bottom edge to change its length.
+Drag a block to move it, also to another day; drag its top or bottom edge to change its length. {Esc} while you drag puts it back.
+
+Drag a task session onto the task panel to unschedule it: the task stays in your list, and the message has **Undo**. An event let go there stays where it was.
 
 Blocks snap to 15 minutes. Change that with [Time dragging resolution](settings-general#time-dragging-resolution), or press {[} and {]} to change how finely the grid is drawn.
 

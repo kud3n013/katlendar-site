@@ -33,6 +33,10 @@ Each connected account is listed under **Manage integrations**. For each of its 
 
 **Sync now** fetches changes at once; {R} refreshes every account. **Sign out and remove** disconnects an account and forgets its sign-in. It asks first and says what goes from Katlendar, and whether some changes were not sent yet. What is in your account stays there. You can't undo signing out, but you can sign in again. An Obsidian vault has no sign-in, so there it is **Disconnect and remove**.
 
+## When a sync fails
+
+A warning sign stands at the top of the calendar, beside the layers button, until syncing works again. Hover over it to see which account or calendar is not up to date, why, and when it was last read. Click it to open **Settings › Calendars**.
+
 ## Where sign-ins are kept
 
 Passwords, tokens and private links go into your desktop's keyring (GNOME Keyring, KWallet, macOS Keychain or Windows Credential Manager), never into Katlendar's files. See [Privacy](privacy#where-your-data-is-kept).

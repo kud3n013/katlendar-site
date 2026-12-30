@@ -5,6 +5,10 @@ description: Add a few tasks, give them time on the calendar and let Katlendar p
 
 This walk-through takes five minutes and shows the main idea of Katlendar: your tasks get real time on your calendar.
 
+## Start with examples, or without
+
+The first time, the calendar and the task panel hold a few examples. A line in the window offers what to do with them: **Start empty** removes them, **Connect a calendar** opens **Settings › Calendars**, and **Keep them** leaves everything as it is.
+
 ## Add a task
 
 1. Press {Ctrl+T}.

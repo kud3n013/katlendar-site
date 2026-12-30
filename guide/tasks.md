@@ -26,7 +26,7 @@ A **task** is something you have to do. It lives in the task panel until you tic
 | **Earliest start** | See [below](#earliest-start). |
 | **Flexible** | See [Flexible tasks](planner#flexible-tasks). |
 
-Click a task in the panel to see its details beside it: its list, due date, length, when it is planned, priority, tags and notes. Click its three dots, or right-click it and choose **Edit…**, to open it. Opening another task while one has unsaved changes [asks first](blocks#the-editors). Tick its box to complete it.
+Click anywhere on a task's row in the panel to see its details beside it: its list, due date, length, when it is planned, priority, tags and notes. Click its three dots, or right-click it and choose **Edit…**, to open it. Opening another task while one has unsaved changes [asks first](blocks#the-editors). Tick its box to complete it.
 
 Double-click a task's name to rename it right there: type the new name and press {Enter}, or {Esc} to keep the old one. Clicking elsewhere keeps what you typed.
 
@@ -76,7 +76,7 @@ Subtasks are kept as plain text in the notes, so every service the task syncs wi
 
 ## Due dates and the calendar
 
-- An open task with a due date gets a flag even if it has no session. Look in the all-day row in Day and Week, or beside **Due** in Agenda. In Month, click the flag to open the day and see the tasks due. Turn that off with [Due dates on the calendar](settings-general#due-dates-on-the-calendar).
+- An open task with a due date gets a flag even if it has no session; the flag is red once the task is overdue. Look in the all-day row in Day and Week, or beside **Due** in Agenda. In Month, click the flag to open the day and see the tasks due. Turn that off with [Due dates on the calendar](settings-general#due-dates-on-the-calendar).
 - Drag that flag to another day to change the due date, or into the day's hours to book a session.
 - When you put a session after the due date, Katlendar can move the due date for you; see [Move task due date](settings-general#move-task-due-date).
 

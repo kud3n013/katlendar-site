@@ -14,11 +14,11 @@ Your open tasks, grouped two ways:
 - **By due date** at the top: **Overdue**, **Due today**, **Due tomorrow** and **Due soon**.
 - **By list** below: **Inbox** and the [task lists](tasks#task-lists) you make, such as **Work**.
 
-Each task shows its due date, length, priority and tags as small chips. A task that already has time on the calendar shows when, such as **Today 13:00**.
+Each task shows its due date, length, priority and tags as small chips. A task that already has time on the calendar shows when, such as **Today, 13:00**.
 
 The tags along the top filter the panel: click `#admin` to see only those tasks. The sliders button beside the title chooses which groups are shown and how tasks are sorted; the button beside it folds or unfolds every list.
 
-{Ctrl+S} folds the panel away and brings it back. In the folded panel, hover over a list or click its icon to keep it open. With the keyboard, use {Tab} to reach a list, {Enter} or {Space} to open it and {Esc} to return to its icon. In a task row, {Tab} reveals the edit and delete buttons. Its side of the window is set under [Task panel position](appearance#task-panel-position).
+{Ctrl+S} folds the panel away and brings it back. In the folded panel, hover over a list or click its icon to keep it open. With the keyboard, use {Tab} to reach a list, {Enter} or {Space} to open it and {Esc} to return to its icon. In a task row, {Tab} reveals the edit and delete buttons. {Left} and {Right} make the panel narrower or wider when its edge has the focus. In a narrow window the panel folds by itself when the days would get too narrow to read, and comes back when there is room. Its side of the window is set under [Task panel position](appearance#task-panel-position).
 
 ## The tool bar
 
@@ -28,8 +28,7 @@ Along the bottom of the task panel:
 |---|---|
 | **+** | Makes a new task list |
 | Shuffle | [Plan my tasks](planner): fits open tasks into free time |
-| Magnifier | [Search](command-bar#search) your events and tasks ({Ctrl+F}) |
-| Prompt | The [command bar](command-bar) ({Ctrl+K}) |
+| Magnifier | [Search](command-bar#search) your events and tasks, and run [commands](command-bar) ({Ctrl+F} or {Ctrl+K}) |
 | ? | Help: this guide, the [keyboard shortcuts](shortcuts) and [Send feedback](privacy#send-feedback) |
 | Cog | [Settings](settings-general) ({Ctrl+,}) |
 
