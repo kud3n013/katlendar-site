@@ -39,7 +39,7 @@ An undo button joins them while there is something to take back ({Ctrl+Z}).
 
 ## The calendar
 
-At the top: **Today** ({T}), between the arrows that move a week back or forward, and the dates you are looking at; click them to go to another date. On the right, the layers button shows and hides [calendars](calendars) and refreshes them from your [accounts](accounts), and the menu beside it switches between the [views](views).
+At the top: **Today** ({T}), between the arrows that move a week back or forward, and the dates you are looking at; click them to go to another date. On the right, the layers button shows and hides [calendars](calendars#the-calendars-menu) and refreshes them from your [accounts](accounts), and the menu beside it switches between the [views](views).
 
 On the calendar you see three kinds of [block](blocks):
 
