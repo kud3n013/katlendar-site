@@ -23,13 +23,15 @@ The difference between a task and an event matters: an event happens at its time
 
 - **Draw it.** Press and drag on an empty part of the calendar, or click it once for a block of the [default length](settings-general#default-block-length). Then pick **Task**, **Event** or **Frame**, give it a name and **Save**. If you have typed something, closing the small window asks **Discard unsaved changes?** first.
 - **With the keyboard.** {C} makes an event, {B} a frame and {Ctrl+T} a task (see [Quick add](quick-add)).
-- **From the task panel.** Drag a task onto the calendar to give it a session. It gets a block as long as the task's duration, or [Default block length](settings-general#default-block-length) if it has none.
+- **From the task panel.** Drag a task onto the calendar to give it a session. It gets a block as long as the task's duration, or [Default block length](settings-general#default-block-length) if it has none. Dragging a task that is already planned moves its session instead, at the length it has; the message has **Undo**.
 
 A new event goes into your [default calendar](calendars#default-calendar), a new task into your [default task list](tasks#default-task-list).
 
 ## Move and resize
 
 Drag a block to move it, also to another day; drag its top or bottom edge to change its length. {Esc} while you drag puts it back.
+
+Dragging the task from the panel moves its session too: the next one still to come, or the one that is on now if there is no other. A session that is over stays where it was, and so does one the [focus timer](focus-timer) is running for; the task then gets a new session. For a second session, copy the one it has ({Ctrl+C}), then right-click where you want the other and choose **Paste here**.
 
 Drag a task session onto the task panel to unschedule it: the task stays in your list, and the message has **Undo**. An event let go there stays where it was.
 

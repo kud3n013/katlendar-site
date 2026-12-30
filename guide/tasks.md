@@ -32,7 +32,7 @@ Double-click a task's name to rename it right there: type the new name and press
 
 ## Order your tasks
 
-Drag a task by its name up or down its list: it lifts out of its place and a space opens where it will land. Let go there and the list keeps that order. Let it go among another list's tasks to move it to that list, at that place; let it go on the list's name to just move it there. Drag it onto the calendar instead to book a session.
+Drag a task by its name up or down its list: it lifts out of its place and a space opens where it will land. Let go there and the list keeps that order. Let it go among another list's tasks to move it to that list, at that place; let it go on the list's name to just move it there. Drag it onto the calendar instead to book a session, or to move the one it has.
 
 Your order shows while the panel's options menu sorts by **My order**, the way it opens. Sorted by due date or importance, the lists follow those instead and dragging only moves tasks between lists and onto the calendar.
 
@@ -77,7 +77,7 @@ Subtasks are kept as plain text in the notes, so every service the task syncs wi
 ## Due dates and the calendar
 
 - An open task with a due date gets a flag even if it has no session; the flag is red once the task is overdue. Look in the all-day row in Day and Week, or beside **Due** in Agenda. In Month, click the flag to open the day and see the tasks due. Turn that off with [Due dates on the calendar](settings-general#due-dates-on-the-calendar).
-- Drag that flag to another day to change the due date, or into the day's hours to book a session.
+- Drag that flag to another day to change the due date, or into the day's hours to book a session, or to move the one it has.
 - When you put a session after the due date, Katlendar can move the due date for you; see [Move task due date](settings-general#move-task-due-date).
 
 ## Task lists
