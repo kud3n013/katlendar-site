@@ -15,7 +15,7 @@ description: How Katlendar fits your open tasks into free time, and the settings
 4. The rest goes into free working time (weekdays 08:00 to 18:00), the task due soonest first.
 5. It looks three days ahead (two weeks for a task's own frames). A task that does not fit stays in your list.
 
-Then Katlendar says how many sessions it planned or moved, how many of them come after their due date, and how many tasks did not fit. The due date decides the order. It does not keep a task from being planned later when the days before it are full.
+Then Katlendar says how many sessions it planned or moved, and how many tasks did not fit. If one comes after its due date, the message names it and says when it is planned, and **Show** takes you to it. The due date decides the order. It does not keep a task from being planned later when the days before it are full.
 
 Timed events from every calendar count as busy. Frames never do.
 
