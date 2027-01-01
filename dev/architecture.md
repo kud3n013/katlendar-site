@@ -86,7 +86,7 @@ The core, in `crates/katlendar-core/src/`:
 | `strings.rs` | `tr`, `trf`, `trn` and the translations |
 | `secrets.rs` | the keyring |
 | `platform.rs` | what differs per system: where files are kept, how a link is opened |
-| `autostart.rs` | the entry that starts Katlendar at login: a file, a registry value or a launch agent |
+| `autostart.rs` | the entry that starts Katlendar at login: a file and a systemd user unit, a registry value or a launch agent |
 | `icons.rs` | glyphs of the Lucide icon font (`assets/lucide/lucide.ttf`) |
 | `worker.rs` | named background threads |
 

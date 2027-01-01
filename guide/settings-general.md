@@ -93,4 +93,4 @@ Katlendar starts when you log in to your computer and waits behind its [tray ico
 
 If you have more than one copy, the one you opened last is the one that starts. You can also switch it off in your system's own settings.
 
-On Hyprland, Sway and other window managers that don't start programs by themselves, add this to what yours runs at the start: `katlendar --hidden`.
+This works by itself on GNOME, KDE Plasma and other full desktops, and on Hyprland (0.57 or later, or with UWSM) and niri. Plain Sway and older Hyprland start nothing by themselves: there, the setting shows a command to add to what your window manager runs at the start.
