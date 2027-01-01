@@ -17,6 +17,15 @@ A calendar is a set of events with a name and a colour: *Personal*, *Work*, *Fam
 
 Hidden calendars still count as busy when the [planner](planner) looks for free time.
 
+## The calendars menu
+
+The layers button above the calendar lists the same calendars, grouped by account, to show and hide them quickly. With 8 calendars or more there is a search at the top: type a part of a name or of the account, with or without accents. The arrow keys move through the list, **Space** or **Enter** shows or hides a calendar, and **Esc** clears the search, then closes the menu.
+
+Below the list:
+
+- **Refresh** ({R}) asks your accounts what changed.
+- **Re-sync** reads everything in your accounts again. Use it when something is missing here, or still here after it was deleted elsewhere. Changes you made in Katlendar are sent first.
+
 ## Default calendar
 
 A block drawn on the calendar and a new event start in this calendar. You can always pick another in the event's editor.
