@@ -88,7 +88,7 @@ The core, in `crates/katlendar-core/src/`:
 | `secrets.rs` | the keyring |
 | `platform.rs` | what differs per system: where files are kept, how a link is opened |
 | `autostart.rs` | the entry that starts Katlendar at login: a file and a systemd user unit, a registry value or a launch agent |
-| `icons.rs` | glyphs of the Lucide icon font (`assets/lucide/lucide.ttf`) |
+| `icons.rs` | glyphs of the icon font (`assets/tabler/tabler.ttf`), which `assets/tabler/build.py` builds from Tabler Icons and a few drawings of its own; the code points are the app's and never change |
 | `worker.rs` | named background threads |
 
 ## Where to look first
