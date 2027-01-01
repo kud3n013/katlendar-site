@@ -86,3 +86,11 @@ Show open tasks on their due dates in every calendar view. In Month, a flag coun
 ### Close to tray
 
 Closing the window keeps Katlendar running behind its [tray icon](window-tour#the-tray-icon). [Reminders](notifications) keep coming. Quit from the icon's menu. **No** makes closing the window quit, as does a desktop with no tray.
+
+### Start at login
+
+Katlendar starts when you log in to your computer and waits behind its [tray icon](window-tour#the-tray-icon), so [reminders](notifications) come without opening it first. Where there is no tray, its window opens after half a minute. Off unless you turn it on.
+
+If you have more than one copy, the one you opened last is the one that starts. You can also switch it off in your system's own settings.
+
+This works by itself on GNOME, KDE Plasma and other full desktops, and on Hyprland (0.57 or later, or with UWSM) and niri. Plain Sway and older Hyprland start nothing by themselves: there, the setting shows a command to add to what your window manager runs at the start.

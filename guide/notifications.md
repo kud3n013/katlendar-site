@@ -7,7 +7,7 @@ Katlendar reminds you before an event starts, before the time you planned for a 
 
 ![A reminder of a planned task on KDE Plasma, with the buttons Open, Snooze and Complete](/guide/img/notification.webp)
 
-> [!note] Reminders come while Katlendar runs. Closing the window is fine, as long as its [icon is in the tray](window-tour#the-tray-icon). After you quit Katlendar or restart the computer, open it again.
+> [!note] Reminders come while Katlendar runs. Closing the window is fine, as long as its [icon is in the tray](window-tour#the-tray-icon). After you quit Katlendar or restart the computer, open it again, or turn on [Start at login](settings-general#start-at-login).
 
 ## What you can do from a reminder
 

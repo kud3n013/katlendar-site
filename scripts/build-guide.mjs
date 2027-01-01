@@ -46,7 +46,7 @@ const REQUIRED = {
   obsidian: ["Notes as tasks", "Checkboxes as tasks", "Task tag", "Note for new tasks"],
   places: ["Open places in", "Find places with", "Photon server", "Google API key"],
   shortcuts: [],
-  "settings-general": ["Move task due date", "Automatically assign due dates", "Default block length", "Time format", "First day of the week", "Initial calendar view", "Time grid start", "Time grid end", "Time display resolution", "Time dragging resolution", "Limit events per day", "Undo grace period", "Show weekends", "Dim past events", "Show completed tasks", "Show scheduled tasks in the list", "Due dates on the calendar", "Close to tray"],
+  "settings-general": ["Move task due date", "Automatically assign due dates", "Default block length", "Time format", "First day of the week", "Initial calendar view", "Time grid start", "Time grid end", "Time display resolution", "Time dragging resolution", "Limit events per day", "Undo grace period", "Show weekends", "Dim past events", "Show completed tasks", "Show scheduled tasks in the list", "Due dates on the calendar", "Close to tray", "Start at login"],
   appearance: ["Theme", "Task panel position", "Font", "Size", "Main colour", "Animations"],
   privacy: ["Check for updates"],
   mcp: ["Agent", "Local HTTP API", "Serve the local HTTP API", "Port", "Token"],
