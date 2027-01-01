@@ -1,0 +1,21 @@
+# Builds the guide and the developer manual for a pull request, so a broken
+# link or a missing page shows before the merge, not in the deploy after it.
+
+name: Check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-guide.mjs
+      - run: node scripts/build-dev.mjs
