@@ -55,6 +55,21 @@ done
 
 A timer starts by the plan only while Katlendar runs, with its window open or in the tray.
 
+## Open an event or a task from a script
+
+A status bar, a launcher or a script of yours can bring the Katlendar window forward with one event or task open in its editor:
+
+| Command | Does |
+|---|---|
+| `katlendar-cli show event <id>` | opens that event; each time a repeating event happens has an id of its own |
+| `katlendar-cli show task <id>` | opens that task |
+
+The ids are in `katlendar-cli --json agenda`, `katlendar-cli --json task list` and the [local HTTP API](#local-http-api). If you have unsaved changes in an editor, Katlendar asks about them first.
+
+Katlendar has to be running, with its window open or in the tray. When it isn't, the command ends with exit code `5`, so a script can start Katlendar and ask again. `4` means that nothing has that id, or that you are filling in a new block, which stays as it is.
+
+On Wayland the desktop decides which window may come to the front. If Katlendar is on another workspace, some desktops only mark its window, and the event or task is open when you go there.
+
 ## Local HTTP API
 
 For scripts and desktop widgets that can't use MCP. While it is on, Katlendar answers `GET` requests on `127.0.0.1`, this computer only, with your events, tasks, calendars, lists and focus timer in JSON. Nothing can be changed through it.
