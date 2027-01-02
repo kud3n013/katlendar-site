@@ -60,6 +60,7 @@ The window, in `src/`:
 | `ids.rs` | egui IDs that are not scoped to one ui, with a test that none clash |
 | `guide.rs` | addresses in the guide, and the (i) buttons |
 | `tray.rs` | the icon in the system tray |
+| `activate.rs` | brings the open window forward on Wayland when another program passes on its leave to |
 | `notify/` | shows a system notification and hears what was pressed: `linux.rs`, `windows.rs`, `macos.rs`, and the clock that wakes the app |
 | `reminding.rs` | the reminders that are due, as notifications |
 | `update.rs` | the update check |
@@ -87,7 +88,7 @@ The core, in `crates/katlendar-core/src/`:
 | `secrets.rs` | the keyring |
 | `platform.rs` | what differs per system: where files are kept, how a link is opened |
 | `autostart.rs` | the entry that starts Katlendar at login: a file and a systemd user unit, a registry value or a launch agent |
-| `icons.rs` | glyphs of the Lucide icon font (`assets/lucide/lucide.ttf`) |
+| `icons.rs` | glyphs of the icon font (`assets/tabler/tabler.ttf`), which `assets/tabler/build.py` builds from Tabler Icons and a few drawings of its own; the code points are the app's and never change |
 | `worker.rs` | named background threads |
 
 ## Where to look first
